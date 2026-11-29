@@ -7,6 +7,7 @@ import HeartRateTrend from "../components/heart-rate-trend.vue";
 import VitalSignsDialog from "../components/vital-signs-dialog.vue";
 import MedicationSchedule from "../components/medication-schedule.vue";
 import UpcomingReminders from "../../../planning/presentation/components/upcoming-reminders.vue";
+import {featureFlags} from "../../../shared/infrastructure/feature-flags.js";
 
 const {iamStore, profilesStore, monitoringStore} = useMonitoringData();
 const {formatDate, formatTime, formatDateTime} = useDateFormat();
@@ -72,14 +73,14 @@ const today = computed(() => formatDate(new Date(), {weekday: 'long', day: 'nume
         </div>
 
         <div class="grid">
-          <div class="col-12 lg:col-7">
+          <div :class="['col-12', {'lg:col-7': featureFlags.monitoringExtended}]">
             <article class="vt-card h-full" aria-labelledby="trend-title">
               <h3 id="trend-title" class="text-lg">{{ $t('monitoring.summary.trend') }}</h3>
               <p class="text-sm text-600 mt-1">{{ $t('monitoring.summary.trend-subtitle') }}</p>
               <heart-rate-trend :signs="monitoringStore.heartRateTrend"/>
             </article>
           </div>
-          <div class="col-12 lg:col-5">
+          <div v-if="featureFlags.monitoringExtended" class="col-12 lg:col-5">
             <article class="vt-card h-full" aria-labelledby="activity-title">
               <h3 id="activity-title" class="text-lg mb-3">{{ $t('monitoring.summary.recent-activity') }}</h3>
               <ul class="list-none p-0 m-0 flex flex-column gap-3">
@@ -96,7 +97,7 @@ const today = computed(() => formatDate(new Date(), {weekday: 'long', day: 'nume
           </div>
         </div>
 
-        <article class="vt-card" aria-labelledby="next-appointment-title">
+        <article v-if="featureFlags.monitoringExtended" class="vt-card" aria-labelledby="next-appointment-title">
           <h3 id="next-appointment-title" class="text-lg mb-3">{{ $t('monitoring.summary.next-appointment') }}</h3>
           <div v-if="monitoringStore.nextAppointment" class="flex align-items-center gap-3">
             <div class="date-badge" aria-hidden="true">
@@ -117,7 +118,7 @@ const today = computed(() => formatDate(new Date(), {weekday: 'long', day: 'nume
 
       <div class="col-12 xl:col-4 flex flex-column gap-3">
         <medication-schedule :older-adult-id="patient?.id ?? null" :read-only="!iamStore.isCaregiver"/>
-        <upcoming-reminders :older-adult-id="patient?.id ?? null"/>
+        <upcoming-reminders v-if="featureFlags.planning" :older-adult-id="patient?.id ?? null"/>
       </div>
     </div>
 

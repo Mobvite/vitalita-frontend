@@ -5,6 +5,7 @@ import useDashboardStore from "../../application/dashboard.store.js";
 import useCareContextStore from "../../../shared/application/care-context.store.js";
 import {HistoryEntryType} from "../../domain/model/history-entry-type.js";
 import {useDateFormat} from "../../../shared/presentation/composables/use-date-format.js";
+import {featureFlags} from "../../../shared/infrastructure/feature-flags.js";
 
 const {t} = useI18n();
 const store = useDashboardStore();
@@ -16,7 +17,11 @@ const PAGE_SIZE = 8;
 const first = ref(0);
 const filters = reactive({types: [], range: null, keyword: ''});
 
-const typeOptions = computed(() => Object.values(HistoryEntryType)
+// Without the extended monitoring resources only these records exist.
+const availableTypes = featureFlags.monitoringExtended
+    ? Object.values(HistoryEntryType)
+    : [HistoryEntryType.DAILY_REPORT, HistoryEntryType.VITAL_SIGN];
+const typeOptions = computed(() => availableTypes
     .map(value => ({label: t(`dashboard.types.${value}`), value})));
 const results = computed(() => store.patientHistory.filter({
   types: filters.types,
@@ -46,7 +51,7 @@ watch(() => careContext.selectedOlderAdultId, store.load);
         <label for="history-keyword" class="text-sm font-medium">{{ $t('dashboard.history.keyword') }}</label>
         <pv-icon-field>
           <pv-input-icon class="pi pi-search"/>
-          <pv-input-text id="history-keyword" v-model="filters.keyword" class="w-full" :placeholder="$t('dashboard.history.keyword-placeholder')"/>
+          <pv-input-text id="history-keyword" v-model="filters.keyword" class="w-full" :placeholder="featureFlags.monitoringExtended ? $t('dashboard.history.keyword-placeholder') : ''"/>
         </pv-icon-field>
       </div>
       <div class="col-12 md:col-4 flex flex-column gap-2">

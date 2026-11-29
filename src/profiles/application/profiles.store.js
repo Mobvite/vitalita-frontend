@@ -207,11 +207,20 @@ const useProfilesStore = defineStore('profiles', () => {
 
     /**
      * Loads the family accesses of an older adult with the name of each family member.
+     * A family member gets only their own access.
      * @param {number} olderAdultId - Older adult identifier.
      */
     async function fetchFamilyAccesses(olderAdultId) {
         errors.value = [];
         try {
+            // The API only lets a family member read their own accesses.
+            if (familyMemberProfile.value) {
+                familyAccesses.value = ProfilesAssembler.toFamilyAccessesFromResponse(
+                    await profilesApi.getActiveAccessesByFamilyMemberId(familyMemberProfile.value.id))
+                    .filter(access => access.olderAdultId === olderAdultId);
+                familyMemberProfiles.value = [familyMemberProfile.value];
+                return;
+            }
             familyAccesses.value = ProfilesAssembler.toFamilyAccessesFromResponse(
                 await profilesApi.getFamilyAccessesByOlderAdultId(olderAdultId));
             const ids = familyAccesses.value.map(access => access.familyMemberId).filter(Boolean);

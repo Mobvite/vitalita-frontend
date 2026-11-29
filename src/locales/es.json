@@ -297,7 +297,8 @@
       "notes-today": "Notas registradas",
       "medications": "Medicación administrada",
       "tip-title": "Una buena nota es clara y breve",
-      "tip-text": "Incluye la hora, el hecho observado y cualquier acción realizada."
+      "tip-text": "Incluye la hora, el hecho observado y cualquier acción realizada.",
+      "subtitle-report": "Registra y revisa el reporte diario."
     },
     "medication": {
       "today": "Medicación de hoy",

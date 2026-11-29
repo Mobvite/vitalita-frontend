@@ -146,7 +146,7 @@ Every context also reads the signed-in user from `iam`, and the selected older a
 
 ### Design decisions worth knowing
 
-- **Swapping the fake API for the real one.** All HTTP traffic goes through one base client and one gateway class per context. Moving to the Vitalita API means changing `VITE_VITALITA_API_URL`, plus the simulated sign-in, which is isolated in `src/iam/infrastructure/iam-api.js`.
+- **One door to the API.** All HTTP traffic goes through one base client and one gateway class per context, so the API is chosen with `VITE_VITALITA_API_URL`. Screens whose resources the API does not have yet are behind [feature flags](#feature-flags).
 - **Plan limits are a question, not a dependency.** Profiles asks the Subscriptions store *"can this caregiver add another older adult?"* and gets yes or no. It never reads subscription data directly.
 - **Read models instead of duplicated state.** The family home, the patient history and the care calendar are projections built from data other contexts already loaded. They do not store anything of their own.
 - **External services behind adapters.** File storage (Cloudinary), payments (Culqi or the built-in simulator) and PDF generation (jsPDF) each live in a single infrastructure file, so the domain never sees a third-party object.
@@ -263,6 +263,7 @@ VITE_PRIME_UI_LICENSE_KEY="your-license-key"
 |---|:---:|---|
 | `VITE_VITALITA_API_URL` | Yes | Base URL of the API. In development it points to the deployed Vitalita API |
 | `VITE_*_ENDPOINT_PATH` | Yes | Resource path of each endpoint (users, older adults, reminders, plans, ...) |
+| `VITE_FEATURE_*` | No | Turns on the parts that need resources the API does not have yet. See [Feature flags](#feature-flags) |
 | `VITE_PRIME_UI_LICENSE_KEY` | Yes | PrimeUI community license key. Without it PrimeVue shows a license banner |
 | `VITE_LANDING_PAGE_URL` | Yes | Landing page, used for the legal links in the footer |
 | `VITE_CLOUDINARY_CLOUD_NAME` | No | Cloudinary cloud name for evidence uploads |
@@ -277,7 +278,7 @@ Without the Cloudinary variables, small files are kept locally for demos. Withou
 
 #### Choosing the API
 
-In development, `VITE_VITALITA_API_URL` points to the deployed [Vitalita API](https://vitalita-api.onrender.com/swagger). Production keeps using the fake API until every screen is integrated with the backend.
+In development and in production, `VITE_VITALITA_API_URL` points to the deployed [Vitalita API](https://vitalita-api.onrender.com/swagger).
 
 To work against a backend running on your machine, start [vitalita-backend](https://github.com/Mobvite/vitalita-backend) and override the URL in a `.env.development.local` file (ignored by Git, it takes precedence over `.env.development`):
 
@@ -287,16 +288,30 @@ VITE_VITALITA_API_URL="http://localhost:5240/api/v1"
 
 The local backend must allow the `http://localhost:5173` origin in its CORS configuration. Use `http://localhost:3000/api/v1` to go back to `json-server`.
 
+#### Feature flags
+
+The Vitalita API does not have every resource yet. A flag is on only when its value is `"true"`. With a flag off, its screens and cards are hidden and its endpoints are never called. They are `false` in `.env.production` and `true` in `.env.development`.
+
+| Flag | Resources | What it shows |
+|---|---|---|
+| `VITE_FEATURE_MONITORING_EXTENDED` | `medication-administrations`, `medical-appointments`, `medical-exams`, `care-activities` | Exams and appointments, patient notes, dose registration, next appointment, recent activity, family "at a glance" card and the matching history filters |
+| `VITE_FEATURE_PLANNING` | `reminders`, `notifications` | Calendar, upcoming reminders, notification bell and notices to family members |
+| `VITE_FEATURE_ASSET_MANAGEMENT` | `clinical-assets`, `exam-evidences`, `emergency-reports` | Exam evidences and the record of each emergency PDF |
+
+The daily report, the medication list, the history and the emergency summary (with its PDF) stay available with every flag off.
+
 ### Run locally
 
-The fake API and the web application run in two terminals.
+```bash
+# Web application  →  http://localhost:5173
+npm run dev
+```
+
+The fake API is only needed when `VITE_VITALITA_API_URL` points to it:
 
 ```bash
-# Terminal 1 · fake API  →  http://localhost:3000/api/v1
+# Fake API  →  http://localhost:3000/api/v1
 npm run server
-
-# Terminal 2 · web application  →  http://localhost:5173
-npm run dev
 ```
 
 ### Demo accounts
