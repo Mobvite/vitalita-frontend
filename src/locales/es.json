@@ -83,20 +83,23 @@
       "accept": "Acepto los",
       "submit": "Crear cuenta",
       "has-account": "¿Ya tienes una cuenta?",
-      "success": "Cuenta creada. Ya puedes iniciar sesión."
+      "success": "Cuenta creada. Te damos la bienvenida a Vitalita.",
+      "profile-pending": "Tu cuenta se creó, pero no pudimos guardar tu perfil. Complétalo aquí; también puedes hacerlo la próxima vez que inicies sesión."
     },
     "errors": {
       "invalid-credentials": "El correo o la contraseña no son correctos.",
       "role-mismatch": "Esta cuenta no corresponde al perfil seleccionado.",
       "email-in-use": "Ya existe una cuenta con este correo.",
-      "server": "No pudimos conectar con el servidor. Inténtalo en unos minutos."
+      "server": "No pudimos conectar con el servidor. Inténtalo en unos minutos.",
+      "invalid-data": "Revisa los datos e inténtalo de nuevo."
     },
     "family-sign-up": {
       "title": "Únete como familiar",
       "subtitle": "Ingresa el código que recibiste de la cuidadora.",
       "validate": "Validar",
       "invalid-invitation": "La invitación venció, fue revocada o no existe.",
-      "valid-invitation": "Invitación válida para {email}. Completa tus datos para crear tu cuenta."
+      "valid-invitation": "Invitación válida. Completa tus datos con el correo que la recibió para crear tu cuenta.",
+      "email-mismatch": "Usa el correo al que se envió la invitación."
     }
   },
   "common": {
@@ -125,7 +128,12 @@
       "empty": "Aún no registras adultos mayores.",
       "age": "{age} años",
       "active": "Activo",
-      "select": "Marcar como activo"
+      "select": "Marcar como activo",
+      "archive": "Archivar",
+      "archive-for": "Archivar a {name}",
+      "archive-header": "Archivar adulto mayor",
+      "archive-message": "{name} saldrá de tu lista y el seguimiento termina. Los registros se conservan. ¿Quieres continuar?",
+      "archived": "Se archivó a {name}."
     },
     "older-adult-form": {
       "new-title": "Registrar adulto mayor",
@@ -199,7 +207,8 @@
       "title": "Perfil profesional",
       "edit": "Editar mi perfil",
       "no-title": "Título profesional no registrado",
-      "saved": "Perfil actualizado."
+      "saved": "Perfil actualizado.",
+      "complete-profile": "Tu perfil aún no está completo. Guarda tus datos para empezar a registrar adultos mayores."
     },
     "errors": {
       "load": "No pudimos cargar los perfiles.",
@@ -207,7 +216,13 @@
       "plan-limit": "Tu plan no permite más adultos mayores. Mejora tu plan para registrar otro.",
       "family-limit": "Tu plan no permite más familiares para este adulto mayor.",
       "already-invited": "Este correo ya tiene una invitación.",
-      "required-data": "Completa los campos obligatorios."
+      "required-data": "Completa los campos obligatorios.",
+      "forbidden": "No tienes permiso para esta acción o esta información.",
+      "invalid-data": "Hay datos no válidos. Revisa el teléfono, las fechas y los demás campos."
+    },
+    "family-member": {
+      "edit": "Mis datos",
+      "saved": "Tus datos se actualizaron."
     }
   },
   "monitoring": {
@@ -282,7 +297,8 @@
       "notes-today": "Notas registradas",
       "medications": "Medicación administrada",
       "tip-title": "Una buena nota es clara y breve",
-      "tip-text": "Incluye la hora, el hecho observado y cualquier acción realizada."
+      "tip-text": "Incluye la hora, el hecho observado y cualquier acción realizada.",
+      "subtitle-report": "Registra y revisa el reporte diario."
     },
     "medication": {
       "today": "Medicación de hoy",
@@ -297,7 +313,15 @@
       "frequency": "Frecuencia",
       "times": "Horario",
       "times-help": "Horas en formato de 24 horas separadas por comas.",
-      "instructions": "Indicaciones"
+      "instructions": "Indicaciones",
+      "manage": "Gestionar medicamentos",
+      "edit": "Editar medicamento",
+      "edit-for": "Editar {name}",
+      "deactivate": "Desactivar",
+      "deactivate-for": "Desactivar {name}",
+      "deactivate-header": "Desactivar medicamento",
+      "deactivate-message": "{name} saldrá del horario diario. Su historial se conserva. ¿Quieres continuar?",
+      "deactivated": "Se desactivó {name}."
     },
     "records": {
       "title": "Exámenes y resultados",
@@ -356,7 +380,9 @@
       "invalid-medication": "Completa nombre, dosis y horario en formato HH:mm.",
       "duplicated-dose": "Esta dosis ya fue registrada hoy.",
       "invalid-appointment": "Completa la especialidad y la fecha.",
-      "invalid-exam": "Escribe el nombre del examen."
+      "invalid-exam": "Escribe el nombre del examen.",
+      "forbidden": "No tienes permiso para ver o cambiar los registros de este adulto mayor.",
+      "invalid-data": "Hay datos no válidos. Revisa los valores y la fecha, que no puede ser futura."
     }
   },
   "asset-management": {
@@ -545,7 +571,10 @@
       "secure": "Pago seguro. El cobro lo confirma la pasarela de pagos.",
       "change-plan": "Elegir otro plan",
       "approved": "Pago aprobado",
-      "approved-detail": "Tu plan {plan} ya está activo."
+      "approved-detail": "Tu plan {plan} ya está activo.",
+      "downgrade-warning": "La cancelación de tu plan de pago es inmediata, tu cuenta vuelve a Freemium y no hay reembolso del periodo no usado.",
+      "downgrade-confirm": "Cancelar plan de pago",
+      "downgrade-keep": "Conservar mi plan"
     },
     "mine": {
       "title": "Mi suscripción",
@@ -565,31 +594,31 @@
       "Active": "Activa",
       "Expired": "Vencida",
       "Cancelled": "Cancelada",
-      "PastDue": "Pago pendiente",
-      "Trial": "Prueba"
+      "Pending": "Pendiente"
     },
     "payment-status": {
       "Approved": "Aprobado",
-      "Rejected": "Rechazado",
-      "Pending": "Pendiente",
-      "Cancelled": "Cancelado"
+      "Rejected": "Rechazado"
     },
     "methods": {
-      "CreditCard": "Tarjeta de crédito",
-      "DebitCard": "Tarjeta de débito",
-      "Yape": "Yape",
-      "Plin": "Plin",
-      "BankTransfer": "Transferencia bancaria",
-      "CashAgent": "Agente en efectivo"
+      "CreditCard": "Tarjeta",
+      "Yape": "Yape"
     },
     "validation": {
       "card": "Ingresa un número de tarjeta válido de 16 dígitos.",
       "phone": "Ingresa un celular de 9 dígitos que empiece con 9."
     },
     "errors": {
-      "load": "No pudimos cargar tus pagos.",
+      "load": "No pudimos cargar la información de tu suscripción.",
       "rejected": "El pago fue rechazado. Tu plan actual no cambió.",
-      "gateway": "No pudimos conectar con la pasarela de pagos. Inténtalo de nuevo."
+      "gateway": "No pudimos conectar con la pasarela de pagos. Inténtalo de nuevo.",
+      "gateway-unavailable": "Culqi no está disponible en este momento. No se te cobró. Inténtalo más tarde.",
+      "not-payable": "Esta suscripción no se puede pagar. Vuelve a elegir el plan.",
+      "invalid-payment": "Los datos del pago no son válidos.",
+      "plan-unavailable": "Este plan ya no está disponible.",
+      "subscribe": "No pudimos cambiar tu plan. Inténtalo de nuevo.",
+      "forbidden": "No tienes permiso para realizar esta acción.",
+      "unconfirmed": "No pudimos confirmar el pago. Revisa tu historial de pagos antes de volver a intentarlo."
     }
   }
 }

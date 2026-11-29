@@ -8,6 +8,7 @@ import {ReminderType} from "../domain/model/reminder-type.js";
 import {CareCalendar} from "../domain/model/care-calendar.js";
 import useMonitoringStore from "../../monitoring/application/monitoring.store.js";
 import useProfilesStore from "../../profiles/application/profiles.store.js";
+import {featureFlags} from "../../shared/infrastructure/feature-flags.js";
 
 const planningApi = new PlanningApi();
 const NOTIFICATIONS_REFRESH_MS = 60 * 1000;
@@ -35,7 +36,7 @@ const usePlanningStore = defineStore('planning', () => {
      * @param {number} olderAdultId - Older adult identifier.
      */
     async function fetchReminders(olderAdultId) {
-        if (!olderAdultId) return;
+        if (!featureFlags.planning || !olderAdultId) return;
         try {
             reminders.value = PlanningAssembler.toReminders(await planningApi.getReminders(olderAdultId));
             remindersForOlderAdultId.value = olderAdultId;
@@ -65,6 +66,7 @@ const usePlanningStore = defineStore('planning', () => {
      * @param {number} userId - Caregiver that receives the reminders.
      */
     async function syncAutomaticReminders(userId) {
+        if (!featureFlags.planning) return;
         const monitoring = useMonitoringStore();
         const hasReminder = (type, recordId) => reminders.value.some(reminder =>
             reminder.type === type && reminder.relatedRecordId === recordId && reminder.status !== 'Cancelled');
@@ -169,6 +171,7 @@ const usePlanningStore = defineStore('planning', () => {
      * @param {number} userId - Signed-in user.
      */
     async function startNotifications(userId) {
+        if (!featureFlags.planning) return;
         const load = async () => {
             try {
                 notifications.value = PlanningAssembler.toNotifications(await planningApi.getNotifications(userId));
@@ -213,6 +216,7 @@ const usePlanningStore = defineStore('planning', () => {
      * @param {string} params.message - Detail.
      */
     async function notifyFamilyMembers({olderAdultId, type, title, message}) {
+        if (!featureFlags.planning) return;
         try {
             const recipientIds = await useProfilesStore().getActiveFamilyUserIds(olderAdultId);
             for (const recipientUserId of recipientIds) {

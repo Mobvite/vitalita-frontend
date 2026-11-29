@@ -12,6 +12,7 @@ import {AssetType} from "../domain/model/asset-type.js";
 import useProfilesStore from "../../profiles/application/profiles.store.js";
 import useMonitoringStore from "../../monitoring/application/monitoring.store.js";
 import useSubscriptionsStore from "../../subscriptions/application/subscriptions.store.js";
+import {featureFlags} from "../../shared/infrastructure/feature-flags.js";
 
 const assetManagementApi = new AssetManagementApi();
 const RECENT_EXAMS = 5;
@@ -36,7 +37,7 @@ const useAssetManagementStore = defineStore('asset-management', () => {
      * @param {number[]} examIds - Exams of the Monitoring context.
      */
     async function fetchEvidences(olderAdultId, examIds) {
-        if (!olderAdultId) return;
+        if (!featureFlags.assetManagement || !olderAdultId) return;
         try {
             clinicalAssets.value = AssetManagementAssembler.toClinicalAssets(await assetManagementApi.getClinicalAssets(olderAdultId));
             evidences.value = examIds.length > 0
@@ -118,9 +119,8 @@ const useAssetManagementStore = defineStore('asset-management', () => {
             if (isCaregiver) {
                 await subscriptions.fetchCurrentSubscription(userId);
             } else {
-                // The plan belongs to the caregiver, so the family member uses the caregiver plan
+                // The API does not show the caregiver plan to family members, so it is not requested
                 await profiles.fetchResponsibleCaregiver();
-                if (profiles.responsibleCaregiver) await subscriptions.fetchCurrentSubscription(profiles.responsibleCaregiver.userId);
             }
         } finally {
             isLoading.value = false;
@@ -186,7 +186,8 @@ const useAssetManagementStore = defineStore('asset-management', () => {
             report.markFailed();
             errors.value.push('asset-management.errors.pdf');
         }
-        try {
+        // The PDF is built in the browser; only its record needs the API.
+        if (featureFlags.assetManagement) try {
             const saved = await assetManagementApi.createEmergencyReport(AssetManagementAssembler.toResource(report));
             emergencyReports.value.push(AssetManagementAssembler.toEntity(EmergencyReport, saved));
         } catch (error) {

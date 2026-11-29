@@ -7,6 +7,7 @@ import ExamDialog from "../components/exam-dialog.vue";
 import AppointmentDialog from "../components/appointment-dialog.vue";
 import EvidenceDialog from "../../../asset-management/presentation/components/evidence-dialog.vue";
 import useAssetManagementStore from "../../../asset-management/application/asset-management.store.js";
+import {featureFlags} from "../../../shared/infrastructure/feature-flags.js";
 
 const {t} = useI18n();
 const {iamStore, profilesStore, monitoringStore} = useMonitoringData();
@@ -111,7 +112,7 @@ function openAppointmentOutcome(appointment) { selectedAppointment.value = appoi
           <pv-column :header="$t('profiles.family.status')">
             <template #body="{data}"><pv-tag :severity="examSeverity[data.status]" :value="$t(`monitoring.exam-status.${data.status}`)"/></template>
           </pv-column>
-          <pv-column :header="$t('asset-management.evidence.column')">
+          <pv-column v-if="featureFlags.assetManagement" :header="$t('asset-management.evidence.column')">
             <template #body="{data}">
               <pv-button icon="pi pi-images" text rounded :badge="String(assetStore.getEvidencesForExam(data.id).length)"
                          badge-severity="secondary" :aria-label="$t('asset-management.evidence.open-for', {name: data.examType, count: assetStore.getEvidencesForExam(data.id).length})"

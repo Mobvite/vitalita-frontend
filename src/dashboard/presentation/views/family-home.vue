@@ -7,6 +7,7 @@ import useMonitoringStore from "../../../monitoring/application/monitoring.store
 import useCareContextStore from "../../../shared/application/care-context.store.js";
 import {useDateFormat} from "../../../shared/presentation/composables/use-date-format.js";
 import VitalSignCard from "../../../monitoring/presentation/components/vital-sign-card.vue";
+import {featureFlags} from "../../../shared/infrastructure/feature-flags.js";
 
 const {t} = useI18n();
 const store = useDashboardStore();
@@ -76,7 +77,7 @@ watch(() => careContext.selectedOlderAdultId, store.load);
       </div>
 
       <div class="col-12 xl:col-4 flex flex-column gap-3">
-        <article class="vt-card">
+        <article v-if="featureFlags.monitoringExtended" class="vt-card">
           <h3 class="text-lg mb-3">{{ $t('dashboard.home.at-a-glance') }}</h3>
           <dl class="glance-list">
             <div><dt>{{ $t('dashboard.home.doses-today') }}</dt><dd>{{ dashboard.dosesGivenToday }} / {{ dashboard.dosesPlannedToday }}</dd></div>

@@ -14,11 +14,12 @@ const iamStore = useIamStore();
 const store = useSubscriptionsStore();
 
 const result = ref(null);
+const confirmingDowngrade = ref(false);
 const form = reactive({paymentMethod: PaymentMethod.CREDIT_CARD, cardNumber: '', cardHolder: '', expiry: '', cvv: '', phone: '', yapeCode: '', submitted: false});
 const usesCulqi = PaymentGateway.isCulqiConfigured();
 
 const plan = computed(() => store.plans.find(item => item.id === Number(route.params.planId)) ?? null);
-const methodOptions = computed(() => [PaymentMethod.CREDIT_CARD, PaymentMethod.DEBIT_CARD, PaymentMethod.YAPE]
+const methodOptions = computed(() => [PaymentMethod.CREDIT_CARD, PaymentMethod.YAPE]
     .map(value => ({label: t(`subscriptions.methods.${value}`), value})));
 const isYape = computed(() => form.paymentMethod === PaymentMethod.YAPE);
 const invalid = computed(() => ({
@@ -30,7 +31,15 @@ const invalid = computed(() => ({
   yapeCode: form.submitted && isYape.value && !/^\d{6}$/.test(form.yapeCode)
 }));
 
+// Moving to the free plan cancels the paid plan at once, so it needs a confirmation.
+const cancelsPaidPlan = computed(() => Boolean(plan.value) && !plan.value.isPaid() && store.currentPlan.isPaid());
+
 async function pay() {
+  if (cancelsPaidPlan.value && !confirmingDowngrade.value) {
+    confirmingDowngrade.value = true;
+    return;
+  }
+  confirmingDowngrade.value = false;
   form.submitted = true;
   if (!usesCulqi && plan.value.isPaid() && Object.values(invalid.value).some(Boolean)) return;
   const gatewayData = usesCulqi
@@ -40,7 +49,6 @@ async function pay() {
 }
 
 onMounted(async () => {
-  if (!store.plansLoaded) await store.fetchPlans();
   await store.fetchCurrentSubscription(iamStore.currentUserId);
   if (!plan.value) await router.replace({name: 'subscriptions-plans'});
 });
@@ -105,6 +113,7 @@ onMounted(async () => {
             </template>
             <div aria-live="assertive">
               <pv-message v-for="error in store.errors" :key="error" severity="error">{{ $t(error) }}</pv-message>
+              <pv-message v-if="store.errorDetail" severity="error">{{ store.errorDetail }}</pv-message>
             </div>
             <pv-button type="submit" :label="$t('subscriptions.checkout.pay', {amount: plan.formattedPrice})" icon="pi pi-lock" :loading="store.isProcessing"/>
           </form>
@@ -112,8 +121,14 @@ onMounted(async () => {
           <div v-else class="flex flex-column gap-3">
             <div aria-live="assertive">
               <pv-message v-for="error in store.errors" :key="error" severity="error">{{ $t(error) }}</pv-message>
+              <pv-message v-if="store.errorDetail" severity="error">{{ store.errorDetail }}</pv-message>
             </div>
-            <pv-button :label="plan.isPaid() ? $t('subscriptions.checkout.pay', {amount: plan.formattedPrice}) : $t('subscriptions.checkout.activate-free')"
+            <template v-if="confirmingDowngrade">
+              <pv-message severity="warn" role="alert">{{ $t('subscriptions.checkout.downgrade-warning') }}</pv-message>
+              <pv-button :label="$t('subscriptions.checkout.downgrade-confirm')" severity="danger" :loading="store.isProcessing" @click="pay"/>
+              <pv-button :label="$t('subscriptions.checkout.downgrade-keep')" outlined @click="confirmingDowngrade = false"/>
+            </template>
+            <pv-button v-else :label="plan.isPaid() ? $t('subscriptions.checkout.pay', {amount: plan.formattedPrice}) : $t('subscriptions.checkout.activate-free')"
                        icon="pi pi-lock" :loading="store.isProcessing" @click="pay"/>
           </div>
         </template>

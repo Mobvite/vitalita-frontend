@@ -3,6 +3,7 @@ import {computed} from "vue";
 import {useRoute} from "vue-router";
 import LanguageSwitcher from "./language-switcher.vue";
 import NotificationBell from "../../../planning/presentation/components/notification-bell.vue";
+import {featureFlags} from "../../infrastructure/feature-flags.js";
 
 defineEmits(['toggle-menu']);
 const route = useRoute();
@@ -17,7 +18,7 @@ const titleKey = computed(() => route.meta['title'] ?? 'navigation.home');
       <h1 class="text-xl font-semibold">{{ $t(titleKey) }}</h1>
     </div>
     <div class="flex align-items-center gap-2">
-      <notification-bell/>
+      <notification-bell v-if="featureFlags.planning"/>
       <language-switcher/>
     </div>
   </header>

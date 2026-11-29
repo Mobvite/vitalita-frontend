@@ -17,7 +17,8 @@ const periodOptions = computed(() => [
   {label: t('subscriptions.plans.monthly'), value: 'Monthly'},
   {label: t('subscriptions.plans.annual'), value: 'Annual'}
 ]);
-const visiblePlans = computed(() => store.plans.filter(plan => !plan.isPaid() || plan.billingPeriod === billingPeriod.value));
+const visiblePlans = computed(() => store.plans
+    .filter(plan => plan.active && (!plan.isPaid() || plan.billingPeriod === billingPeriod.value)));
 
 function features(plan) {
   return [
@@ -31,7 +32,7 @@ function features(plan) {
   ];
 }
 
-const isCurrent = (plan) => store.currentSubscription?.isActive() ? store.currentSubscription.planId === plan.id : !plan.isPaid();
+const isCurrent = (plan) => store.currentPlan.id === plan.id;
 const fits = (plan) => store.canChangeTo(plan, profilesStore.olderAdultsCount);
 
 onMounted(async () => {
@@ -48,6 +49,10 @@ onMounted(async () => {
       <pv-select-button v-model="billingPeriod" :options="periodOptions" option-label="label" option-value="value"
                         :allow-empty="false" class="mt-3" :aria-label="$t('subscriptions.plans.period')"/>
       <p v-if="billingPeriod === 'Annual'" class="text-sm text-primary font-semibold mt-2">{{ $t('subscriptions.plans.annual-saving') }}</p>
+    </div>
+
+    <div aria-live="assertive">
+      <pv-message v-for="error in store.errors" :key="error" severity="error" class="mb-3">{{ $t(error) }}</pv-message>
     </div>
 
     <ul class="grid list-none p-0 m-0">

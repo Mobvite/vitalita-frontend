@@ -8,6 +8,7 @@ import useSubscriptionsStore from "../../../subscriptions/application/subscripti
 import useCareContextStore from "../../../shared/application/care-context.store.js";
 import useMonitoringStore from "../../../monitoring/application/monitoring.store.js";
 import {useDateFormat} from "../../../shared/presentation/composables/use-date-format.js";
+import {featureFlags} from "../../../shared/infrastructure/feature-flags.js";
 
 const {t} = useI18n();
 const toast = useToast();
@@ -59,11 +60,11 @@ watch(() => careContext.selectedOlderAdultId, load);
         <h2 id="emergency-title" class="vt-page-title">{{ $t('asset-management.emergency.title') }}</h2>
         <p class="vt-page-subtitle">{{ $t('asset-management.emergency.subtitle') }}</p>
       </div>
-      <pv-button :label="$t('asset-management.emergency.export')" icon="pi pi-file-pdf" :loading="isExporting"
+      <pv-button v-if="iamStore.isCaregiver" :label="$t('asset-management.emergency.export')" icon="pi pi-file-pdf" :loading="isExporting"
                  :disabled="!summary || !subscriptionsStore.canExportPdf()" @click="exportPdf"/>
     </div>
 
-    <pv-message v-if="summary && !subscriptionsStore.canExportPdf()" severity="info" class="mb-3">
+    <pv-message v-if="iamStore.isCaregiver && summary && !subscriptionsStore.canExportPdf()" severity="info" class="mb-3">
       {{ $t('asset-management.errors.plan-pdf') }}
     </pv-message>
     <div aria-live="polite">
@@ -125,7 +126,7 @@ watch(() => careContext.selectedOlderAdultId, load);
           <p v-else class="text-600 m-0">{{ $t('common.no-records') }}</p>
         </article>
 
-        <article class="vt-card">
+        <article v-if="featureFlags.monitoringExtended" class="vt-card">
           <h3 class="text-lg mb-2">{{ $t('asset-management.emergency.recent-exams') }}</h3>
           <ul v-if="summary.recentExams.length" class="list-none p-0 m-0 flex flex-column gap-2">
             <li v-for="exam in summary.recentExams" :key="exam.examType + exam.performedAt">
