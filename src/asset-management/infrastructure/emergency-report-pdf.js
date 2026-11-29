@@ -1,4 +1,5 @@
 import {jsPDF} from "jspdf";
+import {featureFlags} from "../../shared/infrastructure/feature-flags.js";
 
 const PRIMARY = [15, 118, 110];
 const TEXT = [17, 24, 39];
@@ -79,8 +80,11 @@ export class EmergencyReportPdf {
         title(labels.vitalSigns);
         list(summary.vitalSigns.map(v => `${v.type}: ${v.value} ${v.unit} (${formatDate(v.measuredAt)})`), labels.noRecords);
 
-        title(labels.recentExams);
-        list(summary.recentExams.map(e => `${e.examType} (${formatDate(e.performedAt)}): ${e.result || labels.pendingResult}`), labels.noRecords);
+        // Without exams in the API, "no records" could be read as a clinical fact
+        if (featureFlags.monitoringExtended) {
+            title(labels.recentExams);
+            list(summary.recentExams.map(e => `${e.examType} (${formatDate(e.performedAt)}): ${e.result || labels.pendingResult}`), labels.noRecords);
+        }
 
         title(labels.emergencyContact);
         const contact = summary.emergencyContact;

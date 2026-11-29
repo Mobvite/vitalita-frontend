@@ -8,6 +8,7 @@ import useSubscriptionsStore from "../../../subscriptions/application/subscripti
 import useCareContextStore from "../../../shared/application/care-context.store.js";
 import useMonitoringStore from "../../../monitoring/application/monitoring.store.js";
 import {useDateFormat} from "../../../shared/presentation/composables/use-date-format.js";
+import {featureFlags} from "../../../shared/infrastructure/feature-flags.js";
 
 const {t} = useI18n();
 const toast = useToast();
@@ -125,7 +126,7 @@ watch(() => careContext.selectedOlderAdultId, load);
           <p v-else class="text-600 m-0">{{ $t('common.no-records') }}</p>
         </article>
 
-        <article class="vt-card">
+        <article v-if="featureFlags.monitoringExtended" class="vt-card">
           <h3 class="text-lg mb-2">{{ $t('asset-management.emergency.recent-exams') }}</h3>
           <ul v-if="summary.recentExams.length" class="list-none p-0 m-0 flex flex-column gap-2">
             <li v-for="exam in summary.recentExams" :key="exam.examType + exam.performedAt">
