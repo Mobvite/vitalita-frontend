@@ -1,7 +1,7 @@
 import {Plan} from "../domain/model/plan.entity.js";
 
 /**
- * Maps plan resources into domain entities.
+ * Maps plan resources into domain entities, field by field.
  *
  * @class PlanAssembler
  */
@@ -11,7 +11,19 @@ export class PlanAssembler {
      * @returns {Plan} Plan entity.
      */
     static toEntityFromResource(resource) {
-        return new Plan({...resource});
+        return new Plan({
+            id: resource.id,
+            name: resource.name,
+            type: resource.type,
+            price: resource.price,
+            billingPeriod: resource.billingPeriod,
+            maxOlderAdults: resource.maxOlderAdults,
+            maxFamilyMembers: resource.maxFamilyMembers,
+            maxStorageMb: resource.maxStorageMb,
+            pdfExport: resource.pdfExport,
+            emailReminders: resource.emailReminders,
+            active: resource.active
+        });
     }
 
     /**
@@ -19,11 +31,10 @@ export class PlanAssembler {
      * @returns {Plan[]} Plan entities.
      */
     static toEntitiesFromResponse(response) {
-        if (response.status !== 200) {
+        if (response.status !== 200 || !Array.isArray(response.data)) {
             console.error(`${response.status}, ${response.statusText}`);
             return [];
         }
-        const resources = response.data instanceof Array ? response.data : response.data['plans'];
-        return resources.map(resource => this.toEntityFromResource(resource));
+        return response.data.map(resource => this.toEntityFromResource(resource));
     }
 }

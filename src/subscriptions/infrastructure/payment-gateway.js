@@ -2,24 +2,21 @@ import {PaymentMethod} from "../domain/model/payment-method.js";
 
 const culqiPublicKey = import.meta.env.VITE_CULQI_PUBLIC_KEY;
 const CULQI_SCRIPT_URL = 'https://js.culqi.com/checkout-js';
-/** Test card of the simulated gateway that is always rejected. */
+/** Test card that the simulated gateway of the API always rejects. */
 const SIMULATED_REJECTED_CARD = '4000000000000002';
 
 /**
  * Result returned by any gateway, so the store does not know which one was used.
+ * The gateway only creates a token; the Vitalita API makes the charge.
  * @typedef {Object} GatewayResult
- * @property {boolean} approved - True when the payment was authorized.
- * @property {string} transactionId - Identifier of the token or transaction.
- * @property {string} paymentMethod - Method used.
+ * @property {string} token - "tkn_..." for cards or "ype_..." for Yape. Empty when it failed.
+ * @property {string} paymentMethod - CreditCard or Yape.
+ * @property {string} [message] - Message of the gateway when the token could not be created.
  */
 
 /**
  * Payment gateway adapter (IPaymentGateway in the class diagram).
  * It works as an anti-corruption layer: Culqi objects never leave this file.
- *
- * Important: the frontend only gets a token. The real charge needs the secret key,
- * so it will be done by the Vitalita API (TS10). With json-server we save the token
- * as the proof of the authorized payment.
  *
  * @class PaymentGateway
  */
@@ -64,10 +61,10 @@ export class PaymentGateway {
                 if (culqi.token) {
                     culqi.close();
                     const isYape = culqi.token.id?.startsWith('ype');
-                    resolve({approved: true, transactionId: culqi.token.id, paymentMethod: isYape ? PaymentMethod.YAPE : PaymentMethod.CREDIT_CARD});
+                    resolve({token: culqi.token.id, paymentMethod: isYape ? PaymentMethod.YAPE : PaymentMethod.CREDIT_CARD});
                 } else {
                     console.error(culqi.error);
-                    resolve({approved: false, transactionId: '', paymentMethod: PaymentMethod.CREDIT_CARD});
+                    resolve({token: '', paymentMethod: PaymentMethod.CREDIT_CARD, message: culqi.error?.user_message});
                 }
             };
             culqi.open();
@@ -75,24 +72,20 @@ export class PaymentGateway {
     }
 
     /**
-     * Simulated gateway for demos without a Culqi account.
-     * The card 4000 0000 0000 0002 and the Yape code 000000 are always rejected,
-     * so the rejected payment scenario can be shown in class (US29, scenario 2).
+     * Simulated tokens for demos without a Culqi public key. The API decides the result:
+     * its simulated gateway rejects tokens that contain 4000 0000 0000 0002,
+     * so that card and the Yape code 000000 show the rejected scenario (US29).
      * @param {Object} params - Payment data.
-     * @param {string} params.paymentMethod - CreditCard, DebitCard or Yape.
-     * @param {string} [params.cardNumber=''] - Card number.
+     * @param {string} params.paymentMethod - CreditCard or Yape.
+     * @param {string} [params.cardNumber=''] - Card number. It never leaves the browser.
      * @param {string} [params.yapeCode=''] - Six digit approval code.
-     * @returns {Promise<GatewayResult>} Result after a short delay, like a real gateway.
+     * @returns {Promise<GatewayResult>} Simulated token.
      */
     static async payWithSimulator({paymentMethod, cardNumber = '', yapeCode = ''}) {
-        await new Promise(resolve => setTimeout(resolve, 900));
-        const digits = cardNumber.replace(/\s/g, '');
-        const rejected = paymentMethod === PaymentMethod.YAPE ? yapeCode === '000000' : digits === SIMULATED_REJECTED_CARD;
-        return {
-            approved: !rejected,
-            transactionId: rejected ? '' : `sim_${crypto.randomUUID().slice(0, 12)}`,
-            paymentMethod
-        };
+        const isYape = paymentMethod === PaymentMethod.YAPE;
+        const rejected = isYape ? yapeCode === '000000' : cardNumber.replace(/\s/g, '') === SIMULATED_REJECTED_CARD;
+        const suffix = rejected ? SIMULATED_REJECTED_CARD : crypto.randomUUID().slice(0, 12);
+        return {token: `${isYape ? 'ype' : 'tkn'}_sim_${suffix}`, paymentMethod};
     }
 
     /**

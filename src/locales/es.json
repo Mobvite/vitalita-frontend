@@ -570,7 +570,10 @@
       "secure": "Pago seguro. El cobro lo confirma la pasarela de pagos.",
       "change-plan": "Elegir otro plan",
       "approved": "Pago aprobado",
-      "approved-detail": "Tu plan {plan} ya está activo."
+      "approved-detail": "Tu plan {plan} ya está activo.",
+      "downgrade-warning": "La cancelación de tu plan de pago es inmediata, tu cuenta vuelve a Freemium y no hay reembolso del periodo no usado.",
+      "downgrade-confirm": "Cancelar plan de pago",
+      "downgrade-keep": "Conservar mi plan"
     },
     "mine": {
       "title": "Mi suscripción",
@@ -590,31 +593,31 @@
       "Active": "Activa",
       "Expired": "Vencida",
       "Cancelled": "Cancelada",
-      "PastDue": "Pago pendiente",
-      "Trial": "Prueba"
+      "Pending": "Pendiente"
     },
     "payment-status": {
       "Approved": "Aprobado",
-      "Rejected": "Rechazado",
-      "Pending": "Pendiente",
-      "Cancelled": "Cancelado"
+      "Rejected": "Rechazado"
     },
     "methods": {
-      "CreditCard": "Tarjeta de crédito",
-      "DebitCard": "Tarjeta de débito",
-      "Yape": "Yape",
-      "Plin": "Plin",
-      "BankTransfer": "Transferencia bancaria",
-      "CashAgent": "Agente en efectivo"
+      "CreditCard": "Tarjeta",
+      "Yape": "Yape"
     },
     "validation": {
       "card": "Ingresa un número de tarjeta válido de 16 dígitos.",
       "phone": "Ingresa un celular de 9 dígitos que empiece con 9."
     },
     "errors": {
-      "load": "No pudimos cargar tus pagos.",
+      "load": "No pudimos cargar la información de tu suscripción.",
       "rejected": "El pago fue rechazado. Tu plan actual no cambió.",
-      "gateway": "No pudimos conectar con la pasarela de pagos. Inténtalo de nuevo."
+      "gateway": "No pudimos conectar con la pasarela de pagos. Inténtalo de nuevo.",
+      "gateway-unavailable": "Culqi no está disponible en este momento. No se te cobró. Inténtalo más tarde.",
+      "not-payable": "Esta suscripción no se puede pagar. Vuelve a elegir el plan.",
+      "invalid-payment": "Los datos del pago no son válidos.",
+      "plan-unavailable": "Este plan ya no está disponible.",
+      "subscribe": "No pudimos cambiar tu plan. Inténtalo de nuevo.",
+      "forbidden": "No tienes permiso para realizar esta acción.",
+      "unconfirmed": "No pudimos confirmar el pago. Revisa tu historial de pagos antes de volver a intentarlo."
     }
   }
 }
