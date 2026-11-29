@@ -5,6 +5,7 @@ import {useConfirm, useToast} from "primevue";
 import useMonitoringStore from "../../application/monitoring.store.js";
 import {Medication} from "../../domain/model/medication.entity.js";
 import {MedicationAdministration} from "../../domain/model/medication-administration.entity.js";
+import {featureFlags} from "../../../shared/infrastructure/feature-flags.js";
 
 const props = defineProps({olderAdultId: {type: Number, default: null}, readOnly: {type: Boolean, default: false}});
 const {t} = useI18n();
@@ -103,11 +104,14 @@ async function saveMedication() {
           <p class="m-0 font-semibold text-sm">{{ dose.medication.name }} {{ dose.medication.dosage }}</p>
           <p class="m-0 text-xs text-600">{{ dose.medication.instructions }}</p>
         </div>
+        <!-- Without administrations the API cannot tell if a dose was given -->
+        <template v-if="featureFlags.monitoringExtended">
         <pv-tag v-if="dose.given" severity="success" :value="$t('monitoring.medication.given')"/>
         <pv-button v-else-if="!readOnly" :label="$t('monitoring.medication.register-dose')" size="small" outlined
                    :aria-label="$t('monitoring.medication.register-dose-for', {name: dose.medication.name, time: dose.time})"
                    @click="registerDose(dose)"/>
         <pv-tag v-else severity="warn" :value="$t('profiles.status.Pending')"/>
+        </template>
       </li>
     </ul>
 

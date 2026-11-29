@@ -297,7 +297,8 @@
       "notes-today": "Notes registered",
       "medications": "Medications given",
       "tip-title": "A good note is clear and short",
-      "tip-text": "Include the time, the observed fact and any action taken."
+      "tip-text": "Include the time, the observed fact and any action taken.",
+      "subtitle-report": "Register and review the daily report."
     },
     "medication": {
       "today": "Today's medication",

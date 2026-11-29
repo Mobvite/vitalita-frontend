@@ -7,6 +7,7 @@ import {useDateFormat} from "../../../shared/presentation/composables/use-date-f
 import {CareActivity} from "../../domain/model/care-activity.entity.js";
 import {CareActivityType} from "../../domain/model/care-activity-type.js";
 import DailyReportDialog from "../components/daily-report-dialog.vue";
+import {featureFlags} from "../../../shared/infrastructure/feature-flags.js";
 
 const {t} = useI18n();
 const toast = useToast();
@@ -45,10 +46,10 @@ async function saveNote() {
 <template>
   <section aria-labelledby="notes-title">
     <h2 id="notes-title" class="vt-page-title">{{ $t('monitoring.notes.heading') }}</h2>
-    <p class="vt-page-subtitle mb-4">{{ $t('monitoring.notes.subtitle') }}</p>
+    <p class="vt-page-subtitle mb-4">{{ $t(featureFlags.monitoringExtended ? 'monitoring.notes.subtitle' : 'monitoring.notes.subtitle-report') }}</p>
 
     <div class="grid">
-      <div class="col-12 xl:col-8 flex flex-column gap-3">
+      <div v-if="featureFlags.monitoringExtended" class="col-12 xl:col-8 flex flex-column gap-3">
         <form v-if="iamStore.isCaregiver" class="vt-card flex flex-column gap-3" novalidate @submit.prevent="saveNote">
           <h3 class="text-lg">{{ $t('monitoring.notes.new') }}</h3>
           <div class="flex flex-column gap-2 md:w-4">
@@ -93,8 +94,8 @@ async function saveNote() {
         <article class="vt-card" aria-labelledby="today-title">
           <h3 id="today-title" class="text-lg mb-3">{{ $t('monitoring.notes.today-summary') }}</h3>
           <dl class="summary-list">
-            <div><dt>{{ $t('monitoring.notes.notes-today') }}</dt><dd>{{ notesToday }}</dd></div>
-            <div><dt>{{ $t('monitoring.notes.medications') }}</dt><dd>{{ dosesGiven }} / {{ monitoringStore.todayDoses.length }}</dd></div>
+            <div v-if="featureFlags.monitoringExtended"><dt>{{ $t('monitoring.notes.notes-today') }}</dt><dd>{{ notesToday }}</dd></div>
+            <div v-if="featureFlags.monitoringExtended"><dt>{{ $t('monitoring.notes.medications') }}</dt><dd>{{ dosesGiven }} / {{ monitoringStore.todayDoses.length }}</dd></div>
             <div>
               <dt>{{ $t('monitoring.report.condition') }}</dt>
               <dd>{{ monitoringStore.latestDailyReport ? $t(`monitoring.conditions.${monitoringStore.latestDailyReport.generalCondition}`) : '—' }}</dd>
@@ -107,7 +108,7 @@ async function saveNote() {
           <pv-button v-if="iamStore.isCaregiver" :label="$t('monitoring.report.title')" icon="pi pi-clipboard"
                      outlined class="w-full mt-3" @click="reportVisible = true"/>
         </article>
-        <aside class="tip-card" aria-labelledby="tip-title">
+        <aside v-if="featureFlags.monitoringExtended" class="tip-card" aria-labelledby="tip-title">
           <h3 id="tip-title" class="text-base text-primary">{{ $t('monitoring.notes.tip-title') }}</h3>
           <p class="m-0 mt-2 text-sm">{{ $t('monitoring.notes.tip-text') }}</p>
         </aside>

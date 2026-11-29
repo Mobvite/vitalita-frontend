@@ -10,6 +10,7 @@ import {MedicalAppointment} from "../domain/model/medical-appointment.entity.js"
 import {MedicalExam} from "../domain/model/medical-exam.entity.js";
 import {CareActivity} from "../domain/model/care-activity.entity.js";
 import {VitalSignType} from "../domain/model/vital-sign-type.js";
+import {featureFlags} from "../../shared/infrastructure/feature-flags.js";
 
 const monitoringApi = new MonitoringApi();
 
@@ -100,12 +101,13 @@ const useMonitoringStore = defineStore('monitoring', () => {
             const [reports, signs, meds] = await Promise.all([
                 monitoringApi.getDailyReports(id), monitoringApi.getVitalSigns(id), monitoringApi.getMedications(id)
             ]);
-            const optional = await Promise.allSettled([
+            const empty = {status: 200, data: []};
+            const optional = featureFlags.monitoringExtended ? await Promise.allSettled([
                 monitoringApi.getAdministrations(id), monitoringApi.getAppointments(id), monitoringApi.getExams(id),
                 monitoringApi.getCareActivities(id)
-            ]);
-            const [admins, appts, examList, activities] = optional.map(result =>
-                result.status === 'fulfilled' ? result.value : {status: 200, data: []});
+            ]) : [];
+            const [admins, appts, examList, activities] = [0, 1, 2, 3].map(index =>
+                optional[index]?.status === 'fulfilled' ? optional[index].value : empty);
             dailyReports.value = MonitoringAssembler.toDailyReports(reports);
             vitalSigns.value = MonitoringAssembler.toVitalSigns(signs);
             medications.value = MonitoringAssembler.toMedications(meds);
