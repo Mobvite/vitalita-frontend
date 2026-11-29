@@ -10,8 +10,8 @@ export class Subscription {
      * @param {?number} [params.userId=null] - Owner user.
      * @param {?number} [params.planId=null] - Contracted plan.
      * @param {?string} [params.startDate=null] - Start date.
-     * @param {?string} [params.endDate=null] - End date. Null for the free plan.
-     * @param {string} [params.status='Active'] - Trial, Active, PastDue, Cancelled or Expired.
+     * @param {?string} [params.endDate=null] - End date. Null for the free plan and while Pending.
+     * @param {string} [params.status='Active'] - Pending, Active, Cancelled or Expired.
      */
     constructor({id = null, userId = null, planId = null, startDate = null, endDate = null, status = 'Active'}) {
         this.id = id;
@@ -37,30 +37,9 @@ export class Subscription {
         return this.status === 'Active' && this.endDate && new Date(this.endDate) <= new Date() ? 'Expired' : this.status;
     }
 
-    /** Cancels the subscription, for example when the caregiver changes plan. */
-    cancel() {
-        this.status = 'Cancelled';
-    }
-
-    /**
-     * Starts a subscription for a plan. Paid plans end after one month or one year;
-     * the free plan has no end date.
-     * @param {number} userId - Owner user.
-     * @param {import('./plan.entity.js').Plan} plan - Chosen plan.
-     * @returns {Subscription} New active subscription.
-     */
-    static start(userId, plan) {
-        const startDate = new Date();
-        let endDate = null;
-        if (plan.price > 0) {
-            endDate = new Date(startDate);
-            if (plan.billingPeriod === 'Annual') endDate.setFullYear(endDate.getFullYear() + 1);
-            else endDate.setMonth(endDate.getMonth() + 1);
-        }
-        return new Subscription({
-            userId, planId: plan.id, startDate: startDate.toISOString(),
-            endDate: endDate?.toISOString() ?? null, status: 'Active'
-        });
+    /** @returns {boolean} True while the paid plan waits for an approved payment. */
+    isPending() {
+        return this.status === 'Pending';
     }
 
     /** @returns {boolean} True when the subscription can be used today. */

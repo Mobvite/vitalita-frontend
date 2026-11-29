@@ -15,8 +15,8 @@ const {formatDate, formatDateTime} = useDateFormat();
 const subscription = computed(() => store.currentSubscription);
 const status = computed(() => subscription.value?.effectiveStatus ?? 'Active');
 const usage = computed(() => Math.min(100, Math.round((profilesStore.olderAdultsCount / store.currentPlan.maxOlderAdults) * 100)));
-const statusSeverity = {Active: 'success', Expired: 'danger', Cancelled: 'secondary', PastDue: 'warn', Trial: 'info'};
-const paymentSeverity = {Approved: 'success', Rejected: 'danger', Pending: 'warn', Cancelled: 'secondary'};
+const statusSeverity = {Active: 'success', Expired: 'danger', Cancelled: 'secondary', Pending: 'warn'};
+const paymentSeverity = {Approved: 'success', Rejected: 'danger'};
 
 onMounted(async () => {
   await profilesStore.initialize(iamStore.currentUserId, iamStore.isCaregiver);
@@ -33,6 +33,10 @@ onMounted(async () => {
         <p class="vt-page-subtitle">{{ $t('subscriptions.mine.subtitle') }}</p>
       </div>
       <pv-button :label="$t('subscriptions.mine.change')" icon="pi pi-sync" outlined @click="router.push({name: 'subscriptions-plans'})"/>
+    </div>
+
+    <div aria-live="assertive">
+      <pv-message v-for="error in store.errors" :key="error" severity="error" class="mb-3">{{ $t(error) }}</pv-message>
     </div>
 
     <div class="grid">

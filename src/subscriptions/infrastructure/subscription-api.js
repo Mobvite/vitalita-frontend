@@ -23,31 +23,47 @@ export class SubscriptionsApi extends BaseApi {
         this.#paymentsEndpoint = new BaseEndpoint(this, paymentsEndpointPath);
     }
 
-    /** @returns {Promise<import('axios').AxiosResponse>} Active plans. */
+    /** @returns {Promise<import('axios').AxiosResponse>} Active plans. This endpoint is public. */
     getPlans() {
         return this.#plansEndpoint.getAll({active: true});
     }
 
     /**
-     * @param {number} userId - Owner user.
+     * @param {number} id - Plan identifier, also of a plan that is not sold anymore.
+     * @returns {Promise<import('axios').AxiosResponse>} One plan.
+     */
+    getPlanById(id) {
+        return this.#plansEndpoint.getById(id);
+    }
+
+    /**
+     * @param {number} userId - Signed-in user.
      * @returns {Promise<import('axios').AxiosResponse>} Subscriptions of the user.
      */
     getSubscriptionsByUserId(userId) {
         return this.#subscriptionsEndpoint.getAll({userId});
     }
 
+    /**
+     * @param {{planId: number}} resource - Chosen plan. A paid plan starts as Pending.
+     * @returns {Promise<import('axios').AxiosResponse>} Created subscription.
+     */
     createSubscription(resource) {
         return this.#subscriptionsEndpoint.create(resource);
     }
 
-    updateSubscription(resource) {
-        return this.#subscriptionsEndpoint.update(resource.id, resource);
-    }
-
+    /**
+     * @param {number[]} ids - Subscription identifiers.
+     * @returns {Promise<import('axios').AxiosResponse>} Payments, the most recent first.
+     */
     getPaymentsBySubscriptionIds(ids) {
         return this.#paymentsEndpoint.getAll(new URLSearchParams(ids.map(id => ['subscriptionId', String(id)])));
     }
 
+    /**
+     * @param {{subscriptionId: number, paymentMethod: string, token: string}} resource - Payment with the gateway token.
+     * @returns {Promise<import('axios').AxiosResponse>} Approved payment.
+     */
     createPayment(resource) {
         return this.#paymentsEndpoint.create(resource);
     }

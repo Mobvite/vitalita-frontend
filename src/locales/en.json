@@ -570,7 +570,10 @@
       "secure": "Secure payment. The charge is confirmed by the payment gateway.",
       "change-plan": "Choose another plan",
       "approved": "Payment approved",
-      "approved-detail": "Your {plan} plan is active now."
+      "approved-detail": "Your {plan} plan is active now.",
+      "downgrade-warning": "Your paid plan is cancelled immediately, your account goes back to Freemium and the unused period is not refunded.",
+      "downgrade-confirm": "Cancel paid plan",
+      "downgrade-keep": "Keep my plan"
     },
     "mine": {
       "title": "My subscription",
@@ -590,31 +593,31 @@
       "Active": "Active",
       "Expired": "Expired",
       "Cancelled": "Cancelled",
-      "PastDue": "Past due",
-      "Trial": "Trial"
+      "Pending": "Pending"
     },
     "payment-status": {
       "Approved": "Approved",
-      "Rejected": "Rejected",
-      "Pending": "Pending",
-      "Cancelled": "Cancelled"
+      "Rejected": "Rejected"
     },
     "methods": {
-      "CreditCard": "Credit card",
-      "DebitCard": "Debit card",
-      "Yape": "Yape",
-      "Plin": "Plin",
-      "BankTransfer": "Bank transfer",
-      "CashAgent": "Cash agent"
+      "CreditCard": "Card",
+      "Yape": "Yape"
     },
     "validation": {
       "card": "Enter a valid 16 digit card number.",
       "phone": "Enter a 9 digit phone number that starts with 9."
     },
     "errors": {
-      "load": "We could not load your payments.",
+      "load": "We could not load your subscription information.",
       "rejected": "The payment was rejected. Your current plan did not change.",
-      "gateway": "We could not connect with the payment gateway. Try again."
+      "gateway": "We could not connect with the payment gateway. Try again.",
+      "gateway-unavailable": "Culqi is not available right now. You were not charged. Try again later.",
+      "not-payable": "This subscription cannot be paid. Choose the plan again.",
+      "invalid-payment": "The payment data is not valid.",
+      "plan-unavailable": "This plan is not available anymore.",
+      "subscribe": "We could not change your plan. Try again.",
+      "forbidden": "You do not have permission to do this.",
+      "unconfirmed": "We could not confirm the payment. Check your payment history before trying again."
     }
   }
 }
