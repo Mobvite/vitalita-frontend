@@ -119,9 +119,8 @@ const useAssetManagementStore = defineStore('asset-management', () => {
             if (isCaregiver) {
                 await subscriptions.fetchCurrentSubscription(userId);
             } else {
-                // The plan belongs to the caregiver, so the family member uses the caregiver plan
+                // The API does not show the caregiver plan to family members, so it is not requested
                 await profiles.fetchResponsibleCaregiver();
-                if (profiles.responsibleCaregiver) await subscriptions.fetchCurrentSubscription(profiles.responsibleCaregiver.userId);
             }
         } finally {
             isLoading.value = false;
