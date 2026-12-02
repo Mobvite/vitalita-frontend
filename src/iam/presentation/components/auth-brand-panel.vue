@@ -7,10 +7,7 @@ const features = ['iam.brand.feature-follow-up', 'iam.brand.feature-family', 'ia
   <!-- On phones the panel is a compact green bar (logo, short title and language), so the form shows without scrolling. -->
   <section class="brand-panel" aria-labelledby="brand-title">
     <div class="brand-top">
-      <div class="flex align-items-center gap-2">
-        <span class="brand-logo" aria-hidden="true">V</span>
-        <span class="brand-name">Vitalita</span>
-      </div>
+      <img src="/brand/vitalita-logo-white.png" alt="Vitalita" class="brand-logo"/>
       <language-switcher class="mobile-only" variant="inverted"/>
     </div>
     <div>
@@ -40,12 +37,7 @@ const features = ['iam.brand.feature-follow-up', 'iam.brand.feature-family', 'ia
   min-height: 100vh;
 }
 .brand-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.brand-name { font-size: 1.5rem; font-weight: 700; }
-.brand-logo {
-  width: 2.25rem; height: 2.25rem; border-radius: 8px;
-  background: #fff; color: var(--vt-primary);
-  display: grid; place-items: center; font-weight: 700;
-}
+.brand-logo { height: 3rem; width: auto; max-width: 60%; }
 .brand-chip {
   display: inline-block; background: var(--vt-secondary); color: #fff;
   font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 999px;
@@ -60,8 +52,7 @@ const features = ['iam.brand.feature-follow-up', 'iam.brand.feature-family', 'ia
 }
 @media (max-width: 768px) {
   .brand-panel { padding: 0.75rem 1rem 1rem; gap: 0.5rem; }
-  .brand-logo { width: 1.85rem; height: 1.85rem; }
-  .brand-name { font-size: 1.15rem; }
+  .brand-logo { height: 2.25rem; }
   .brand-title { font-size: 1.1rem; margin: 0.25rem 0 0; font-weight: 600; }
   .desktop-only { display: none !important; }
   .mobile-only { display: inline-flex; }

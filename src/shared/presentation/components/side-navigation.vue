@@ -42,9 +42,8 @@ const visibleItems = computed(() => items.map(item => ({
 
 <template>
   <div class="side-navigation">
-    <router-link to="/home" class="flex align-items-center gap-2 mb-5" :aria-label="$t('navigation.go-home')">
-      <span class="brand-logo" aria-hidden="true">V</span>
-      <span class="text-2xl font-bold">Vitalita</span>
+    <router-link to="/home" class="brand-link mb-5" :aria-label="$t('navigation.go-home')">
+      <img src="/brand/vitalita-logo-green.png" alt="Vitalita" class="brand-logo"/>
     </router-link>
     <nav :aria-label="$t('navigation.main')" class="flex-1">
       <ul class="list-none p-0 m-0 flex flex-column gap-1">
@@ -64,10 +63,8 @@ const visibleItems = computed(() => items.map(item => ({
 
 <style scoped>
 .side-navigation { display: flex; flex-direction: column; height: 100%; padding: 1.5rem 1rem; }
-.brand-logo {
-  width: 2.25rem; height: 2.25rem; border-radius: 8px; background: var(--vt-primary);
-  color: #fff; display: grid; place-items: center; font-weight: 700;
-}
+.brand-link { display: inline-flex; align-items: center; align-self: flex-start; border-radius: 8px; }
+.brand-logo { height: 2.375rem; width: auto; max-width: 100%; }
 .nav-link {
   display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0.9rem;
   border-radius: 10px; color: var(--vt-text-secondary); font-weight: 500;
