@@ -261,14 +261,15 @@
     "photo": {
       "change": "Cambiar foto",
       "remove": "Quitar foto",
-      "save": "Guardar foto",
-      "preview": "Vista previa de la nueva foto",
-      "formats": "JPG, PNG o WEBP, hasta 2 MB.",
+      "formats": "Formatos permitidos: JPG, PNG o WEBP, hasta 2 MB.",
       "invalid-type": "Elige una imagen JPG, PNG o WEBP.",
       "too-big": "La foto pesa más de 2 MB.",
       "upload-failed": "No pudimos subir la foto. Inténtalo de nuevo.",
-      "saved": "Foto de perfil actualizada.",
-      "removed": "Se quitó la foto de perfil."
+      "saved": "Foto actualizada",
+      "removed": "Se quitó la foto de perfil.",
+      "change-aria": "Cambiar foto de perfil",
+      "remove-header": "Quitar foto",
+      "remove-message": "Se mostrarán tus iniciales en lugar de la foto. ¿Quieres quitarla?"
     }
   },
   "monitoring": {

@@ -261,14 +261,15 @@
     "photo": {
       "change": "Change photo",
       "remove": "Remove photo",
-      "save": "Save photo",
-      "preview": "Preview of the new photo",
-      "formats": "JPG, PNG or WEBP, up to 2 MB.",
+      "formats": "Allowed formats: JPG, PNG or WEBP, up to 2 MB.",
       "invalid-type": "Choose a JPG, PNG or WEBP image.",
       "too-big": "The photo is larger than 2 MB.",
       "upload-failed": "We could not upload the photo. Please try again.",
-      "saved": "Profile photo updated.",
-      "removed": "The profile photo was removed."
+      "saved": "Photo updated",
+      "removed": "The profile photo was removed.",
+      "change-aria": "Change profile photo",
+      "remove-header": "Remove photo",
+      "remove-message": "Your initials will be shown instead of the photo. Do you want to remove it?"
     }
   },
   "monitoring": {
