@@ -196,7 +196,8 @@ const useAssetManagementStore = defineStore('asset-management', () => {
             })),
             emergencyContact: {...olderAdult.emergencyContact},
             caregiver: caregiver ? {
-                fullName: caregiver.fullName, professionalTitle: caregiver.professionalTitle, phoneNumber: caregiver.phoneNumber
+                fullName: caregiver.fullName, professionalTitle: caregiver.professionalTitle, phoneNumber: caregiver.phoneNumber,
+                photoUrl: caregiver.photoUrl, initials: caregiver.initials
             } : {},
             observations: olderAdult.observations
         });

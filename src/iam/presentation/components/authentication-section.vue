@@ -2,16 +2,21 @@
 import {computed} from "vue";
 import {useRouter} from "vue-router";
 import useIamStore from "../../application/iam.store.js";
+import useProfilesStore from "../../../profiles/application/profiles.store.js";
+import CaregiverAvatar from "../../../profiles/presentation/components/caregiver-avatar.vue";
 
 const router = useRouter();
 const store = useIamStore();
-const initials = computed(() => (store.currentUser?.email ?? '?').slice(0, 2).toUpperCase());
+const profilesStore = useProfilesStore();
+/** The caregiver shows her photo and initials; a family member keeps the initials of the email. */
+const caregiverProfile = computed(() => store.isCaregiver ? profilesStore.caregiverProfile : null);
+const initials = computed(() => caregiverProfile.value?.initials || (store.currentUser?.email ?? '?').slice(0, 2).toUpperCase());
 const roleKey = computed(() => store.isCaregiver ? 'iam.roles.caregiver' : 'iam.roles.family-member');
 </script>
 
 <template>
   <div v-if="store.isSignedIn" class="flex align-items-center gap-2">
-    <pv-avatar :label="initials" shape="circle" class="user-avatar" aria-hidden="true"/>
+    <caregiver-avatar :photo-url="caregiverProfile?.photoUrl" :initials="initials"/>
     <div class="flex-1 overflow-hidden">
       <p class="m-0 text-sm font-semibold white-space-nowrap overflow-hidden text-overflow-ellipsis">{{ store.currentUser.email }}</p>
       <p class="m-0 text-xs text-600">{{ $t(roleKey) }}</p>
@@ -21,7 +26,3 @@ const roleKey = computed(() => store.isCaregiver ? 'iam.roles.caregiver' : 'iam.
                @click="store.signOut(router)"/>
   </div>
 </template>
-
-<style scoped>
-.user-avatar { background: var(--vt-primary); color: #fff; }
-</style>

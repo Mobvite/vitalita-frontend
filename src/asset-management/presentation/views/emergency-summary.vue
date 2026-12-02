@@ -10,6 +10,7 @@ import useMonitoringStore from "../../../monitoring/application/monitoring.store
 import {useDateFormat} from "../../../shared/presentation/composables/use-date-format.js";
 import {featureFlags} from "../../../shared/infrastructure/feature-flags.js";
 import ContactActions from "../../../shared/presentation/components/contact-actions.vue";
+import CaregiverAvatar from "../../../profiles/presentation/components/caregiver-avatar.vue";
 import ViewPlansButton from "../../../subscriptions/presentation/components/view-plans-button.vue";
 
 const {t} = useI18n();
@@ -169,8 +170,13 @@ watch(() => careContext.selectedOlderAdultId, load);
         <article class="vt-card">
           <h3 class="text-lg mb-2">{{ $t('asset-management.emergency.caregiver') }}</h3>
           <template v-if="summary.caregiver.fullName">
-            <p class="m-0 font-semibold">{{ summary.caregiver.fullName }}</p>
-            <p class="m-0 text-sm text-600">{{ summary.caregiver.professionalTitle }}</p>
+            <div class="flex align-items-center gap-2">
+              <caregiver-avatar :photo-url="summary.caregiver.photoUrl" :initials="summary.caregiver.initials" size="large"/>
+              <div class="min-w-0">
+                <p class="m-0 font-semibold">{{ summary.caregiver.fullName }}</p>
+                <p class="m-0 text-sm text-600">{{ summary.caregiver.professionalTitle }}</p>
+              </div>
+            </div>
             <a v-if="summary.caregiver.phoneNumber" :href="`tel:${summary.caregiver.phoneNumber}`" class="text-primary text-sm font-semibold">
               {{ summary.caregiver.phoneNumber }}
             </a>

@@ -27,6 +27,8 @@ import {
     FileUpload,
     FloatLabel,
     IconField,
+    InputGroup,
+    InputGroupAddon,
     InputIcon,
     InputNumber,
     InputText,
@@ -75,6 +77,8 @@ createApp(App)
     .component('pv-file-upload',      FileUpload)
     .component('pv-float-label',      FloatLabel)
     .component('pv-icon-field',       IconField)
+    .component('pv-input-group',      InputGroup)
+    .component('pv-input-group-addon', InputGroupAddon)
     .component('pv-input-icon',       InputIcon)
     .component('pv-input-number',     InputNumber)
     .component('pv-input-text',       InputText)

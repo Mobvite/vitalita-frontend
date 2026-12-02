@@ -22,15 +22,16 @@ export class FileStorage {
     /**
      * Uploads a file and returns its public URL.
      * @param {File} file - File to upload.
+     * @param {{folder?: string}} [options] - Cloudinary folder (exam evidences by default).
      * @returns {Promise<string>} URL of the stored file.
      * @throws {Error} When the upload fails or the local file is too big.
      */
-    static async upload(file) {
+    static async upload(file, {folder = 'vitalita/evidences'} = {}) {
         if (this.isCloudConfigured()) {
             const formData = new FormData();
             formData.append('file', file);
             formData.append('upload_preset', uploadPreset);
-            formData.append('folder', 'vitalita/evidences');
+            formData.append('folder', folder);
             // Cloudinary uses 'auto' to accept images and PDF files in the same endpoint
             const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/auto/upload`, {method: 'POST', body: formData});
             if (!response.ok) throw new Error(`Upload failed with status ${response.status}`);

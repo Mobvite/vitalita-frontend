@@ -166,10 +166,17 @@
       "professional-title": "Título profesional",
       "bio": "Sobre mí",
       "certifications": "Certificaciones",
-      "certifications-placeholder": "Escribe una certificación y presiona Enter"
+      "certifications-placeholder": "Escribe una certificación y presiona Enter",
+      "phone-peru": "Teléfono celular (9 dígitos, sin +51)",
+      "phone-help": "Celular de 9 dígitos. El +51 se agrega solo.",
+      "professional-title-placeholder": "Escribe o elige tu título",
+      "certifications-suggest": "Escribe o elige una certificación",
+      "bio-placeholder": "Cuéntales a las familias sobre tu experiencia y tu forma de cuidar.",
+      "characters": "{count}/{max} caracteres"
     },
     "validation": {
-      "document": "El DNI debe tener 8 dígitos."
+      "document": "El DNI debe tener 8 dígitos.",
+      "phone": "El celular debe tener 9 dígitos."
     },
     "family": {
       "title": "Familiares",
@@ -221,7 +228,21 @@
       "edit": "Editar mi perfil",
       "no-title": "Título profesional no registrado",
       "saved": "Perfil actualizado.",
-      "complete-profile": "Tu perfil aún no está completo. Guarda tus datos para empezar a registrar adultos mayores."
+      "complete-profile": "Tu perfil aún no está completo. Guarda tus datos para empezar a registrar adultos mayores.",
+      "completion": "Perfil completado {percent}%",
+      "missing": "Te falta:",
+      "parts": {
+        "photo": "Foto",
+        "professional-title": "Título profesional",
+        "phone": "Teléfono",
+        "bio": "Sobre mí",
+        "certifications": "Certificaciones"
+      },
+      "sections": {
+        "personal": "Datos personales",
+        "professional": "Información profesional",
+        "about": "Sobre mí"
+      }
     },
     "errors": {
       "load": "No pudimos cargar los perfiles.",
@@ -236,6 +257,18 @@
     "family-member": {
       "edit": "Mis datos",
       "saved": "Tus datos se actualizaron."
+    },
+    "photo": {
+      "change": "Cambiar foto",
+      "remove": "Quitar foto",
+      "save": "Guardar foto",
+      "preview": "Vista previa de la nueva foto",
+      "formats": "JPG, PNG o WEBP, hasta 2 MB.",
+      "invalid-type": "Elige una imagen JPG, PNG o WEBP.",
+      "too-big": "La foto pesa más de 2 MB.",
+      "upload-failed": "No pudimos subir la foto. Inténtalo de nuevo.",
+      "saved": "Foto de perfil actualizada.",
+      "removed": "Se quitó la foto de perfil."
     }
   },
   "monitoring": {

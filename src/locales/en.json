@@ -166,10 +166,17 @@
       "professional-title": "Professional title",
       "bio": "About me",
       "certifications": "Certifications",
-      "certifications-placeholder": "Type a certification and press Enter"
+      "certifications-placeholder": "Type a certification and press Enter",
+      "phone-peru": "Mobile phone (9 digits, without +51)",
+      "phone-help": "9-digit mobile number. +51 is added for you.",
+      "professional-title-placeholder": "Type or choose your title",
+      "certifications-suggest": "Type or choose a certification",
+      "bio-placeholder": "Tell families about your experience and how you give care.",
+      "characters": "{count}/{max} characters"
     },
     "validation": {
-      "document": "The DNI must have 8 digits."
+      "document": "The DNI must have 8 digits.",
+      "phone": "The mobile number must have 9 digits."
     },
     "family": {
       "title": "Family members",
@@ -221,7 +228,21 @@
       "edit": "Edit my profile",
       "no-title": "Professional title not registered",
       "saved": "Profile updated.",
-      "complete-profile": "Your profile is not complete yet. Save your data to start registering older adults."
+      "complete-profile": "Your profile is not complete yet. Save your data to start registering older adults.",
+      "completion": "Profile completed {percent}%",
+      "missing": "Missing:",
+      "parts": {
+        "photo": "Photo",
+        "professional-title": "Professional title",
+        "phone": "Phone",
+        "bio": "About me",
+        "certifications": "Certifications"
+      },
+      "sections": {
+        "personal": "Personal data",
+        "professional": "Professional information",
+        "about": "About me"
+      }
     },
     "errors": {
       "load": "We could not load the profiles.",
@@ -236,6 +257,18 @@
     "family-member": {
       "edit": "My data",
       "saved": "Your data was updated."
+    },
+    "photo": {
+      "change": "Change photo",
+      "remove": "Remove photo",
+      "save": "Save photo",
+      "preview": "Preview of the new photo",
+      "formats": "JPG, PNG or WEBP, up to 2 MB.",
+      "invalid-type": "Choose a JPG, PNG or WEBP image.",
+      "too-big": "The photo is larger than 2 MB.",
+      "upload-failed": "We could not upload the photo. Please try again.",
+      "saved": "Profile photo updated.",
+      "removed": "The profile photo was removed."
     }
   },
   "monitoring": {
