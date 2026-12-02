@@ -45,7 +45,7 @@ onMounted(async () => {
 
 <template>
   <section aria-labelledby="subscription-title">
-    <div class="flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
+    <div class="vt-page-header mb-4">
       <div>
         <h2 id="subscription-title" class="vt-page-title">{{ $t('subscriptions.mine.title') }}</h2>
         <p class="vt-page-subtitle">{{ $t('subscriptions.mine.subtitle') }}</p>

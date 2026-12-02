@@ -141,6 +141,17 @@ h1, h2, h3, h4 {
 /* ---------- Responsive and touch (360 px to 1280 px) ---------- */
 html, body { overflow-x: clip; }
 
+/* Page header: title on the left, actions on the right; on phones the actions go below at full width */
+.vt-page-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem 1rem; }
+.vt-page-header > :first-child { min-width: 0; }
+.vt-page-header > :not(:first-child):not(.p-button) { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* Rows of filters or tabs that do not fit scroll on their own, with the scrollbar hidden */
+.vt-scroll-x { display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.vt-scroll-x::-webkit-scrollbar { display: none; }
+.vt-scroll-x > * { flex-shrink: 0; }
+.vt-scroll-x .p-togglebutton { white-space: nowrap; flex-shrink: 0; }
+
 /* Empty states: icon, text and an action */
 .vt-empty {
   display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
@@ -153,7 +164,10 @@ html, body { overflow-x: clip; }
 .p-button.p-button-text.p-button-warn { color: #B45309; }
 
 @media (max-width: 768px) {
-  .vt-page-title { font-size: 1.4rem; }
+  .vt-page-title { font-size: 1.5rem; }
+  .vt-page-header { flex-direction: column; align-items: stretch; }
+  .vt-page-header > :not(:first-child):not(.p-button) { flex-direction: column; align-items: stretch; width: 100%; }
+  .vt-page-header > .p-button, .vt-page-header > :not(:first-child) > .p-button { width: 100%; justify-content: center; }
   .vt-card { padding: 1rem; }
 
   /* Dialogs use 95% of the width */

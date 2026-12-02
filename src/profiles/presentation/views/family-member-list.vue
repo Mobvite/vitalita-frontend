@@ -45,7 +45,7 @@ watch(() => careContext.selectedOlderAdultId, load);
 
 <template>
   <section aria-labelledby="family-title">
-    <div class="flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
+    <div class="vt-page-header mb-4">
       <div>
         <h2 id="family-title" class="vt-page-title">{{ $t('profiles.family.title') }}</h2>
         <p class="vt-page-subtitle">{{ $t('profiles.family.subtitle', {name: store.selectedOlderAdult?.fullName ?? ''}) }}</p>

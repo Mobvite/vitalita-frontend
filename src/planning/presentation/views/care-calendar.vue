@@ -41,7 +41,7 @@ function isSelected(date) {
 
 <template>
   <section aria-labelledby="calendar-title">
-    <div class="flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
+    <div class="vt-page-header mb-4">
       <div>
         <h2 id="calendar-title" class="vt-page-title">{{ $t('planning.calendar.heading', {name: profilesStore.selectedOlderAdult?.fullName ?? ''}) }}</h2>
         <p class="vt-page-subtitle">{{ $t('planning.calendar.subtitle') }}</p>
@@ -54,7 +54,7 @@ function isSelected(date) {
       <div class="col-12 xl:col-8">
         <article class="vt-card">
           <div class="flex align-items-center justify-content-between mb-3">
-            <h3 class="text-xl capitalize" aria-live="polite">{{ monthLabel }}</h3>
+            <h3 class="text-xl first-capital" aria-live="polite">{{ monthLabel }}</h3>
             <div class="flex gap-2">
               <pv-button icon="pi pi-chevron-left" outlined rounded :aria-label="$t('planning.calendar.previous')" @click="moveMonth(-1)"/>
               <pv-button :label="$t('planning.calendar.today')" outlined @click="goToday"/>
@@ -86,7 +86,7 @@ function isSelected(date) {
         </article>
 
         <article class="vt-card mt-3" aria-labelledby="day-title">
-          <h3 id="day-title" class="text-lg mb-3 capitalize">{{ formatDate(selectedDay, {weekday: 'long', day: 'numeric', month: 'long'}) }}</h3>
+          <h3 id="day-title" class="text-lg mb-3 first-capital">{{ formatDate(selectedDay, {weekday: 'long', day: 'numeric', month: 'long'}) }}</h3>
           <p v-if="!selectedEvents.length" class="m-0 text-600">{{ $t('planning.calendar.no-events') }}</p>
           <ul v-else class="list-none p-0 m-0 flex flex-column gap-2">
             <li v-for="event in selectedEvents" :key="event.id" class="flex align-items-center gap-3">
@@ -144,4 +144,16 @@ function isSelected(date) {
 .event--gray { background: #F1F5F9; color: #475569; }
 .upcoming-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem; border-radius: 10px; background: var(--vt-background); }
 .upcoming-date { font-size: 0.7rem; font-weight: 700; padding: 0.5rem; border-radius: 8px; text-align: center; min-width: 3.5rem; }
+/* Phones: the month fits the screen; events are shown as dots and listed under the calendar */
+@media (max-width: 768px) {
+  .calendar { min-width: 0; border-spacing: 0.15rem; }
+  .calendar th { text-align: center; padding: 0; font-size: 0.65rem; }
+  .day { min-height: 2.75rem; padding: 0.2rem; align-items: center; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0.15rem; }
+  .day-number { width: 100%; text-align: center; font-size: 0.8rem; }
+  .event-chip { font-size: 0; width: 0.4rem; height: 0.4rem; padding: 0; border-radius: 50%; }
+  .event--orange { background: #EA580C; } .event--purple { background: #7C3AED; } .event--blue { background: #0284C7; }
+  .event--teal { background: var(--vt-primary); } .event--gray { background: #64748B; }
+  .day > .text-xs { display: none; }
+}
+.first-capital::first-letter { text-transform: uppercase; }
 </style>

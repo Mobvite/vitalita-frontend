@@ -1,7 +1,6 @@
 {
   "navigation": {
     "main": "Navegación principal",
-    "menu": "Menú",
     "open-menu": "Abrir menú",
     "go-home": "Ir al inicio",
     "skip-to-content": "Saltar al contenido principal",
@@ -15,7 +14,8 @@
     "profile": "Mi perfil",
     "caregiver-profile": "Perfil de la cuidadora",
     "patients": "Adultos mayores",
-    "history": "Historial"
+    "history": "Historial",
+    "close-menu": "Cerrar menú"
   },
   "footer": {
     "rights": "Todos los derechos reservados.",

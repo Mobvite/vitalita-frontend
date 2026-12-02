@@ -90,7 +90,7 @@ const saveNote = () => guard(async () => {
         </form>
 
         <pv-select-button v-model="filter" :options="filterOptions" option-label="label" option-value="value"
-                          :allow-empty="false" class="flex-wrap" :aria-label="$t('monitoring.notes.filter')" @change="first = 0"/>
+                          :allow-empty="false" class="vt-scroll-x" :aria-label="$t('monitoring.notes.filter')" @change="first = 0"/>
 
         <article class="vt-card" aria-labelledby="history-title">
           <h3 id="history-title" class="text-lg mb-3">{{ $t('monitoring.notes.history') }}</h3>

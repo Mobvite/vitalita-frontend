@@ -1,7 +1,6 @@
 {
   "navigation": {
     "main": "Main navigation",
-    "menu": "Menu",
     "open-menu": "Open menu",
     "go-home": "Go to home",
     "skip-to-content": "Skip to main content",
@@ -15,7 +14,8 @@
     "profile": "My profile",
     "caregiver-profile": "Caregiver profile",
     "patients": "Older adults",
-    "history": "History"
+    "history": "History",
+    "close-menu": "Close menu"
   },
   "footer": {
     "rights": "All rights reserved.",

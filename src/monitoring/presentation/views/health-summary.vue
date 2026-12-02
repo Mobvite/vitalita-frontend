@@ -25,17 +25,16 @@ const today = computed(() => formatDate(new Date(), {weekday: 'long', day: 'nume
 
 <template>
   <section aria-labelledby="summary-title">
-    <div class="flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
-      <div>
+    <div class="vt-page-header mb-4">
+      <div class="min-w-0">
         <h2 id="summary-title" class="vt-page-title">
-          {{ $t(greetingKey, {name: profilesStore.caregiverProfile?.firstName ?? ''}) }}
+          {{ $t(greetingKey, {name: profilesStore.caregiverProfile?.fullName ?? ''}) }}
         </h2>
         <p class="vt-page-subtitle">{{ $t('monitoring.summary.subtitle') }}</p>
+        <p class="summary-date"><i class="pi pi-calendar" aria-hidden="true"/> <time>{{ today }}</time></p>
       </div>
-      <div class="flex align-items-center gap-2">
-        <span class="vt-chip">{{ today }}</span>
-        <pv-button :label="$t('monitoring.vitals.title')" icon="pi pi-heart" :disabled="!patient" @click="vitalsVisible = true"/>
-      </div>
+      <pv-button :label="$t('monitoring.vitals.title')" icon="pi pi-heart" class="white-space-nowrap" :disabled="!patient"
+                 @click="vitalsVisible = true"/>
     </div>
 
     <getting-started v-if="iamStore.isCaregiver" class="mb-3"/>
@@ -148,4 +147,6 @@ const today = computed(() => formatDate(new Date(), {weekday: 'long', day: 'nume
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   width: 4rem; height: 4rem; border-radius: 12px; background: var(--vt-primary); color: #fff;
 }
+.summary-date { margin: 0.35rem 0 0; font-size: 0.85rem; color: var(--vt-text-secondary); text-transform: none; }
+.summary-date::first-letter { text-transform: uppercase; }
 </style>

@@ -1,5 +1,5 @@
 <script setup>
-import {computed, watch} from "vue";
+import {computed, ref, watch} from "vue";
 import {useI18n} from "vue-i18n";
 import {LOCALE_STORAGE_KEY} from "../../../i18n.js";
 
@@ -8,11 +8,18 @@ import {LOCALE_STORAGE_KEY} from "../../../i18n.js";
  * - variant "light": on white surfaces (app header, white side of the sign-in pages).
  * - variant "dark": on the green brand panel.
  * - size "small": about 30 px high, for the mobile header.
+ * - compact: only a globe button that opens a menu with Español and English, for very narrow screens.
  */
 const props = defineProps({
   variant: {type: String, default: 'light', validator: value => ['light', 'dark'].includes(value)},
-  size: {type: String, default: 'normal', validator: value => ['normal', 'small'].includes(value)}
+  size: {type: String, default: 'normal', validator: value => ['normal', 'small'].includes(value)},
+  compact: {type: Boolean, default: false}
 });
+const LANGUAGE_NAMES = {es: 'Español', en: 'English'};
+const menu = ref(null);
+const menuItems = computed(() => options.value.map(code => ({
+  label: LANGUAGE_NAMES[code], code, icon: locale.value === code ? 'pi pi-check' : 'pi pi-fw', command: () => { locale.value = code; }
+})));
 const {locale, availableLocales} = useI18n();
 /** Spanish first. */
 const options = computed(() => ['es', 'en'].filter(code => availableLocales.includes(code)));
@@ -48,7 +55,18 @@ const pt = {
 </script>
 
 <template>
-  <div class="language-switcher" :class="[`language-switcher--${props.variant}`, `language-switcher--${props.size}`]"
+  <span v-if="compact" class="language-compact">
+    <pv-button icon="pi pi-globe" text rounded severity="secondary" aria-label="Idioma / Language" aria-haspopup="menu"
+               class="language-globe" @click="menu.toggle($event)"/>
+    <pv-menu ref="menu" :model="menuItems" popup>
+      <template #item="{item, props: itemProps}">
+        <a v-bind="itemProps.action" role="menuitemradio" :aria-checked="String(locale === item.code)" :lang="item.code">
+          <i :class="item.icon" aria-hidden="true"/> <span>{{ item.label }}</span>
+        </a>
+      </template>
+    </pv-menu>
+  </span>
+  <div v-else class="language-switcher" :class="[`language-switcher--${props.variant}`, `language-switcher--${props.size}`]"
        @keydown="onKeydown">
     <i class="pi pi-globe language-switcher__icon" aria-hidden="true"/>
     <pv-select-button v-model="locale" :options="options" :allow-empty="false" :pt="pt" class="language-switcher__options">
@@ -60,6 +78,7 @@ const pt = {
 </template>
 
 <style scoped>
+.language-compact { display: inline-flex; }
 .language-switcher {
   --ls-height: 34px;
   display: inline-flex; align-items: center; gap: 0.15rem; flex-shrink: 0;

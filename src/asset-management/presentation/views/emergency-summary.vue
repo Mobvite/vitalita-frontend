@@ -63,7 +63,7 @@ watch(() => careContext.selectedOlderAdultId, load);
 
 <template>
   <section aria-labelledby="emergency-title">
-    <div class="flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
+    <div class="vt-page-header mb-4">
       <div>
         <h2 id="emergency-title" class="vt-page-title">{{ $t('asset-management.emergency.title') }}</h2>
         <p class="vt-page-subtitle">{{ $t('asset-management.emergency.subtitle') }}</p>
@@ -190,7 +190,7 @@ watch(() => careContext.selectedOlderAdultId, load);
 </template>
 
 <style scoped>
-.patient-banner { background: var(--vt-primary); color: #D1FAE5; border: none; position: relative; }
+.patient-banner { background: var(--vt-primary); color: #D1FAE5; border: none; position: relative; padding-right: 6.5rem; overflow-wrap: anywhere; }
 .blood-type {
   position: absolute; top: 1.25rem; right: 1.25rem; background: #fff; color: #DC2626;
   font-size: 1.5rem; font-weight: 800; border-radius: 12px; padding: 0.5rem 0.9rem;

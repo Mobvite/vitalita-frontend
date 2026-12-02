@@ -55,7 +55,7 @@ onMounted(() => store.initialize(iamStore.currentUserId, iamStore.isCaregiver));
 
 <template>
   <section aria-labelledby="older-adults-title">
-    <div class="flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
+    <div class="vt-page-header mb-4">
       <div>
         <h2 id="older-adults-title" class="vt-page-title">{{ $t('profiles.older-adults.title') }}</h2>
         <p class="vt-page-subtitle">

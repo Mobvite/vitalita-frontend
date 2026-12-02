@@ -60,7 +60,7 @@ function openAppointmentOutcome(appointment) { selectedAppointment.value = appoi
 
 <template>
   <section aria-labelledby="records-title">
-    <div class="flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
+    <div class="vt-page-header mb-4">
       <div>
         <h2 id="records-title" class="vt-page-title">{{ $t('monitoring.records.heading') }}</h2>
         <p class="vt-page-subtitle">{{ $t('monitoring.records.subtitle', {name: profilesStore.selectedOlderAdult?.fullName ?? ''}) }}</p>
@@ -72,7 +72,7 @@ function openAppointmentOutcome(appointment) { selectedAppointment.value = appoi
     </div>
 
     <pv-select-button v-model="section" :options="sectionOptions" option-label="label" option-value="value"
-                      :allow-empty="false" class="mb-3" :aria-label="$t('monitoring.records.section')"/>
+                      :allow-empty="false" class="mb-3 vt-scroll-x" :aria-label="$t('monitoring.records.section')"/>
 
     <template v-if="section === 'exams'">
       <div class="grid mb-2">

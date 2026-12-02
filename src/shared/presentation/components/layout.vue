@@ -16,8 +16,19 @@ const drawer = ref(false);
         <template #context><patient-selector/></template>
       </side-navigation>
     </aside>
-    <pv-drawer id="mobile-navigation" v-model:visible="drawer" :header="$t('navigation.menu')">
-      <side-navigation @navigate="drawer = false">
+    <!-- Closes when an option is chosen, when the backdrop is touched and with Esc -->
+    <pv-drawer id="mobile-navigation" v-model:visible="drawer" :show-close-icon="false" dismissable close-on-escape
+               class="mobile-drawer" :pt="{root: {style: 'width: min(85vw, 320px)'}, content: {class: 'mobile-drawer-content'}}">
+      <template #header>
+        <div class="mobile-drawer-header">
+          <router-link to="/home" :aria-label="$t('navigation.go-home')" class="flex" @click="drawer = false">
+            <img src="/brand/vitalita-logo-green.png" alt="Vitalita" class="mobile-drawer-logo"/>
+          </router-link>
+          <pv-button icon="pi pi-times" text rounded severity="secondary" class="mobile-drawer-close"
+                     :aria-label="$t('navigation.close-menu')" @click="drawer = false"/>
+        </div>
+      </template>
+      <side-navigation :show-brand="false" class="mobile-side-navigation" @navigate="drawer = false">
         <template #context><patient-selector/></template>
       </side-navigation>
     </pv-drawer>
@@ -47,4 +58,10 @@ const drawer = ref(false);
   background: var(--vt-primary); color: #fff; padding: 0.5rem 1rem; border-radius: 8px;
 }
 .skip-link:focus { left: 0.5rem; }
+.mobile-drawer-header { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 0.5rem; }
+.mobile-drawer-logo { height: 32px; width: auto; }
+.mobile-drawer-close { width: 40px !important; height: 40px !important; min-height: 40px !important; min-width: 40px !important; }
+.mobile-side-navigation { padding: 0.25rem 0.75rem 1rem; }
+:global(.mobile-drawer-content) { padding: 0 !important; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+:global(.mobile-drawer .p-drawer-header) { padding: 0.75rem 0.75rem 0.5rem 1rem; }
 </style>
