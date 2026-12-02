@@ -71,8 +71,8 @@
       "security-note": "Your health data is protected and shown according to the permissions of your profile.",
       "no-account": "Don't have an account?",
       "create-account": "Create caregiver account",
-      "family-hint": "Family members get access through the invitation sent by the caregiver.",
-      "use-invitation": "I have an invitation"
+      "family-hint": "First time here? Family members create their account with the invitation code sent by the caregiver.",
+      "use-invitation": "Sign up with my invitation"
     },
     "sign-up": {
       "title": "Create your caregiver account",
@@ -96,7 +96,8 @@
       "validate": "Validate",
       "invalid-invitation": "The invitation is expired, revoked or does not exist.",
       "valid-invitation": "Valid invitation. Complete your data with the email that received it to create your account.",
-      "email-mismatch": "Use the email address the invitation was sent to."
+      "email-mismatch": "Use the email address the invitation was sent to.",
+      "intro": "Use the invitation code you received. Afterwards you will sign in with your email and password."
     }
   },
   "common": {

@@ -71,8 +71,8 @@
       "security-note": "Tus datos de salud están protegidos y se muestran según los permisos de tu perfil.",
       "no-account": "¿No tienes una cuenta?",
       "create-account": "Crear cuenta de cuidadora",
-      "family-hint": "Los familiares acceden mediante la invitación que envía la cuidadora.",
-      "use-invitation": "Tengo una invitación"
+      "family-hint": "¿Es tu primera vez? Los familiares crean su cuenta con el código de invitación que les envía la cuidadora.",
+      "use-invitation": "Registrarme con mi invitación"
     },
     "sign-up": {
       "title": "Crea tu cuenta de cuidadora",
@@ -96,7 +96,8 @@
       "validate": "Validar",
       "invalid-invitation": "La invitación venció, fue revocada o no existe.",
       "valid-invitation": "Invitación válida. Completa tus datos con el correo que la recibió para crear tu cuenta.",
-      "email-mismatch": "Usa el correo al que se envió la invitación."
+      "email-mismatch": "Usa el correo al que se envió la invitación.",
+      "intro": "Usa el código de invitación que recibiste. Después ingresarás con tu correo y contraseña."
     }
   },
   "common": {
