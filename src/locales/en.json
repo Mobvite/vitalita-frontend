@@ -420,7 +420,10 @@
       "upload": "We could not upload the file. Try again.",
       "local-size": "Without Cloudinary configured, files must be smaller than 1 MB.",
       "plan-pdf": "Your plan shows the summary on screen. PDF export is included in the Pro and Agency plans.",
-      "pdf": "We could not generate the PDF."
+      "pdf": "We could not generate the PDF.",
+      "invalid-data": "The file is not valid for this older adult. Upload it again.",
+      "forbidden": "You do not have permission to attach evidences to the exams of this older adult.",
+      "duplicated-evidence": "This file is already attached to this exam."
     }
   },
   "dashboard": {

@@ -420,7 +420,10 @@
       "upload": "No pudimos subir el archivo. Inténtalo de nuevo.",
       "local-size": "Sin Cloudinary configurado, los archivos deben pesar menos de 1 MB.",
       "plan-pdf": "Tu plan muestra el resumen en pantalla. La exportación a PDF está incluida en los planes Pro y Agencia.",
-      "pdf": "No pudimos generar el PDF."
+      "pdf": "No pudimos generar el PDF.",
+      "invalid-data": "El archivo no es válido para este adulto mayor. Súbelo de nuevo.",
+      "forbidden": "No tienes permiso para adjuntar evidencias a los exámenes de este adulto mayor.",
+      "duplicated-evidence": "Este archivo ya está adjunto a este examen."
     }
   },
   "dashboard": {
