@@ -6,6 +6,7 @@ import VitalSignCard from "../components/vital-sign-card.vue";
 import HeartRateTrend from "../components/heart-rate-trend.vue";
 import VitalSignsDialog from "../components/vital-signs-dialog.vue";
 import MedicationSchedule from "../components/medication-schedule.vue";
+import GettingStarted from "../components/getting-started.vue";
 import UpcomingReminders from "../../../planning/presentation/components/upcoming-reminders.vue";
 import {featureFlags} from "../../../shared/infrastructure/feature-flags.js";
 
@@ -36,6 +37,8 @@ const today = computed(() => formatDate(new Date(), {weekday: 'long', day: 'nume
         <pv-button :label="$t('monitoring.vitals.title')" icon="pi pi-heart" :disabled="!patient" @click="vitalsVisible = true"/>
       </div>
     </div>
+
+    <getting-started v-if="iamStore.isCaregiver" class="mb-3"/>
 
     <p v-if="!patient && !profilesStore.isLoading" class="vt-card text-600">{{ $t('profiles.selector.register-first') }}</p>
 

@@ -10,6 +10,7 @@ import {copyToClipboard} from "../../../shared/infrastructure/clipboard.js";
 import {useDateFormat} from "../../../shared/presentation/composables/use-date-format.js";
 import {useSubmitGuard} from "../../../shared/presentation/composables/use-submit-guard.js";
 import FieldError from "../../../shared/presentation/components/field-error.vue";
+import ViewPlansButton from "../../../subscriptions/presentation/components/view-plans-button.vue";
 
 const visible = defineModel('visible', {type: Boolean, default: false});
 const {t} = useI18n();
@@ -77,7 +78,12 @@ function close() {
                    option-label="label" option-value="value"/>
       </div>
       <div aria-live="polite">
-        <pv-message v-for="error in store.errors" :key="error" severity="error">{{ $t(error) }}</pv-message>
+        <pv-message v-for="error in store.errors" :key="error" severity="error">
+          <div class="flex flex-wrap align-items-center justify-content-between gap-2 w-full">
+            <span>{{ $t(error) }}</span>
+            <view-plans-button v-if="['profiles.errors.plan-limit', 'profiles.errors.family-limit'].includes(error)"/>
+          </div>
+        </pv-message>
       </div>
       <div class="flex justify-content-end gap-2">
         <pv-button :label="$t('common.cancel')" text severity="secondary" @click="close"/>

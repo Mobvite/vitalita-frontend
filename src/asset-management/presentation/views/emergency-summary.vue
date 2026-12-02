@@ -9,6 +9,8 @@ import useCareContextStore from "../../../shared/application/care-context.store.
 import useMonitoringStore from "../../../monitoring/application/monitoring.store.js";
 import {useDateFormat} from "../../../shared/presentation/composables/use-date-format.js";
 import {featureFlags} from "../../../shared/infrastructure/feature-flags.js";
+import ContactActions from "../../../shared/presentation/components/contact-actions.vue";
+import ViewPlansButton from "../../../subscriptions/presentation/components/view-plans-button.vue";
 
 const {t} = useI18n();
 const toast = useToast();
@@ -49,6 +51,11 @@ async function exportPdf() {
   isExporting.value = false;
 }
 
+/** Prints the summary as it is on screen; the menu and the buttons are hidden by the print styles. */
+function printSummary() {
+  window.print();
+}
+
 onMounted(load);
 watch(() => careContext.selectedOlderAdultId, load);
 </script>
@@ -60,12 +67,19 @@ watch(() => careContext.selectedOlderAdultId, load);
         <h2 id="emergency-title" class="vt-page-title">{{ $t('asset-management.emergency.title') }}</h2>
         <p class="vt-page-subtitle">{{ $t('asset-management.emergency.subtitle') }}</p>
       </div>
-      <pv-button v-if="iamStore.isCaregiver" :label="$t('asset-management.emergency.export')" icon="pi pi-file-pdf" :loading="isExporting"
-                 :disabled="!summary || !subscriptionsStore.canExportPdf()" @click="exportPdf"/>
+      <div class="flex flex-wrap gap-2 no-print">
+        <pv-button :label="$t('asset-management.emergency.print')" icon="pi pi-print" severity="secondary" outlined
+                   :disabled="!summary" @click="printSummary"/>
+        <pv-button v-if="iamStore.isCaregiver" :label="$t('asset-management.emergency.export')" icon="pi pi-file-pdf" :loading="isExporting"
+                   :disabled="!summary || !subscriptionsStore.canExportPdf()" @click="exportPdf"/>
+      </div>
     </div>
 
-    <pv-message v-if="iamStore.isCaregiver && summary && !subscriptionsStore.canExportPdf()" severity="info" class="mb-3">
-      {{ $t('asset-management.errors.plan-pdf') }}
+    <pv-message v-if="iamStore.isCaregiver && summary && !subscriptionsStore.canExportPdf()" severity="info" class="mb-3 no-print">
+      <div class="flex flex-wrap align-items-center justify-content-between gap-2 w-full">
+        <span>{{ $t('asset-management.errors.plan-pdf') }}</span>
+        <view-plans-button/>
+      </div>
     </pv-message>
     <div aria-live="polite">
       <pv-message v-for="error in store.errors" :key="error" severity="error" class="mb-3">{{ $t(error) }}</pv-message>
@@ -90,7 +104,9 @@ watch(() => careContext.selectedOlderAdultId, load);
           <div class="col-12 md:col-6">
             <article class="vt-card h-full alert-card">
               <h3 class="text-lg"><i class="pi pi-exclamation-triangle mr-2" aria-hidden="true"/>{{ $t('profiles.fields.allergies') }}</h3>
-              <ul v-if="summary.allergies.length" class="mt-2 mb-0 pl-3"><li v-for="item in summary.allergies" :key="item" class="font-semibold">{{ item }}</li></ul>
+              <ul v-if="summary.allergies.length" class="list-none p-0 mt-2 mb-0 flex flex-wrap gap-2">
+                <li v-for="item in summary.allergies" :key="item" class="allergy-chip">{{ item }}</li>
+              </ul>
               <p v-else class="text-600 mb-0">{{ $t('common.no-records') }}</p>
             </article>
           </div>
@@ -144,10 +160,9 @@ watch(() => careContext.selectedOlderAdultId, load);
           <template v-if="summary.emergencyContact.name">
             <p class="m-0 font-semibold">{{ summary.emergencyContact.name }}</p>
             <p class="m-0 text-sm text-600">{{ relationshipLabel }}</p>
-            <a :href="`tel:${summary.emergencyContact.phoneNumber}`" class="call-link mt-3"
-               :aria-label="$t('asset-management.emergency.call', {name: summary.emergencyContact.name})">
-              <i class="pi pi-phone" aria-hidden="true"/> {{ summary.emergencyContact.phoneNumber }}
-            </a>
+            <p class="m-0 mt-2 text-lg font-bold">{{ summary.emergencyContact.phoneNumber }}</p>
+            <contact-actions class="mt-3 no-print" prominent :name="summary.emergencyContact.name"
+                             :phone-number="summary.emergencyContact.phoneNumber"/>
           </template>
           <p v-else class="text-600 m-0">{{ $t('common.no-records') }}</p>
         </article>
@@ -174,9 +189,14 @@ watch(() => careContext.selectedOlderAdultId, load);
   position: absolute; top: 1.25rem; right: 1.25rem; background: #fff; color: #DC2626;
   font-size: 1.5rem; font-weight: 800; border-radius: 12px; padding: 0.5rem 0.9rem;
 }
-.alert-card { border-left: 4px solid #DC2626; }
-.call-link {
-  display: inline-flex; align-items: center; gap: 0.5rem; background: #DC2626; color: #fff;
-  font-weight: 700; padding: 0.65rem 1rem; border-radius: 10px;
+.alert-card { border-left: 6px solid #B91C1C; background: #FEF2F2; }
+.alert-card h3 { color: #991B1B; }
+.allergy-chip {
+  background: #B91C1C; color: #fff; font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.95rem;
+}
+@media print {
+  .no-print { display: none !important; }
+  .allergy-chip { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .patient-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 </style>

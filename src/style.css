@@ -129,3 +129,11 @@ h1, h2, h3, h4 {
     transition: none !important;
   }
 }
+
+/* Print: only the page content (used by "Print" in the emergency summary). */
+@media print {
+  .app-sidebar, .app-header, .app-footer, .skip-link, .p-toast { display: none !important; }
+  .app-main { padding: 0 !important; }
+  body { background: #fff !important; }
+  .vt-card { break-inside: avoid; box-shadow: none !important; }
+}

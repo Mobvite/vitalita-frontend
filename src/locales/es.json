@@ -112,7 +112,11 @@
     "actions": "Acciones",
     "loading": "Cargando...",
     "no-records": "Sin registros",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "add-value": "Agregar \"{value}\"",
+    "call": "Llamar",
+    "call-to": "Llamar a {name}",
+    "whatsapp-to": "Escribir a {name} por WhatsApp"
   },
   "profiles": {
     "selector": {
@@ -135,7 +139,10 @@
       "archive-header": "Archivar adulto mayor",
       "archive-message": "{name} saldrá de tu lista y el seguimiento termina. Los registros se conservan. ¿Quieres continuar?",
       "archived": "Se archivó a {name}.",
-      "selected": "Paciente seleccionado"
+      "selected": "Paciente seleccionado",
+      "medications": "Medicamentos",
+      "detail-links": "Accesos del paciente",
+      "open-detail": "Ver todos los datos de {name}"
     },
     "older-adult-form": {
       "new-title": "Registrar adulto mayor",
@@ -439,6 +446,19 @@
       "every-6h": "Cada 6 horas",
       "bedtime": "Antes de dormir",
       "custom": "Horario personalizado"
+    },
+    "getting-started": {
+      "title": "Primeros pasos",
+      "progress": "{done} de {total}",
+      "done": "Hecho",
+      "pending": "Pendiente",
+      "go": "Ir",
+      "steps": {
+        "profile": "Completa tu perfil",
+        "patient": "Registra a tu paciente",
+        "medication": "Agrega un medicamento",
+        "family": "Invita a un familiar"
+      }
     }
   },
   "asset-management": {
@@ -466,7 +486,8 @@
       "recent-exams": "Exámenes recientes",
       "caregiver": "Cuidadora responsable",
       "call": "Llamar a {name}",
-      "disclaimer": "Resumen generado por Vitalita con los registros de la cuidadora. No reemplaza una evaluación médica."
+      "disclaimer": "Resumen generado por Vitalita con los registros de la cuidadora. No reemplaza una evaluación médica.",
+      "print": "Imprimir"
     },
     "errors": {
       "load": "No pudimos cargar las evidencias.",

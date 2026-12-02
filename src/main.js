@@ -34,6 +34,7 @@ import {
     Paginator,
     Panel,
     Password,
+    ProgressBar,
     ProgressSpinner,
     Select,
     SelectButton,
@@ -81,6 +82,7 @@ createApp(App)
     .component('pv-paginator',        Paginator)
     .component('pv-panel',            Panel)
     .component('pv-password',         Password)
+    .component('pv-progress-bar',     ProgressBar)
     .component('pv-progress-spinner', ProgressSpinner)
     .component('pv-select',           Select)
     .component('pv-select-button',    SelectButton)

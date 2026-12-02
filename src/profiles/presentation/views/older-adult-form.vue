@@ -7,10 +7,13 @@ import useIamStore from "../../../iam/application/iam.store.js";
 import useProfilesStore from "../../application/profiles.store.js";
 import {OlderAdult} from "../../domain/model/older-adult.entity.js";
 import {FamilyRelationship} from "../../domain/model/family-relationship.js";
-import TagListInput from "../components/tag-list-input.vue";
+import SuggestionTagsInput from "../components/suggestion-tags-input.vue";
+import {COMMON_ALLERGIES, COMMON_CHRONIC_CONDITIONS} from "../constants/health-suggestions.js";
 import {useSubmitGuard} from "../../../shared/presentation/composables/use-submit-guard.js";
+import ViewPlansButton from "../../../subscriptions/presentation/components/view-plans-button.vue";
 
-const {t} = useI18n();
+const {t, locale} = useI18n();
+const lang = computed(() => locale.value === 'es' ? 'es' : 'en');
 const route = useRoute();
 const router = useRouter();
 const toast = useToast();
@@ -129,11 +132,11 @@ const save = () => guard(async () => {
       <div class="grid">
         <div class="col-12 md:col-6 flex flex-column gap-2">
           <label for="allergies">{{ $t('profiles.fields.allergies') }}</label>
-          <tag-list-input v-model="form.allergies" input-id="allergies" :placeholder="$t('profiles.fields.allergies-placeholder')"/>
+          <suggestion-tags-input v-model="form.allergies" input-id="allergies" :options="COMMON_ALLERGIES[lang]" :placeholder="$t('profiles.fields.allergies-placeholder')"/>
         </div>
         <div class="col-12 md:col-6 flex flex-column gap-2">
           <label for="chronic-conditions">{{ $t('profiles.fields.chronic-conditions') }}</label>
-          <tag-list-input v-model="form.chronicConditions" input-id="chronic-conditions" :placeholder="$t('profiles.fields.conditions-placeholder')"/>
+          <suggestion-tags-input v-model="form.chronicConditions" input-id="chronic-conditions" :options="COMMON_CHRONIC_CONDITIONS[lang]" :placeholder="$t('profiles.fields.conditions-placeholder')"/>
         </div>
         <div class="col-12 flex flex-column gap-2">
           <label for="observations">{{ $t('profiles.fields.observations') }}</label>
@@ -162,7 +165,12 @@ const save = () => guard(async () => {
     </fieldset>
 
     <div aria-live="polite">
-      <pv-message v-for="error in store.errors" :key="error" severity="error" class="mb-3">{{ $t(error) }}</pv-message>
+      <pv-message v-for="error in store.errors" :key="error" severity="error" class="mb-3">
+          <div class="flex flex-wrap align-items-center justify-content-between gap-2 w-full">
+            <span>{{ $t(error) }}</span>
+            <view-plans-button v-if="['profiles.errors.plan-limit', 'profiles.errors.family-limit'].includes(error)"/>
+          </div>
+        </pv-message>
     </div>
 
     <div class="flex justify-content-end gap-2">
