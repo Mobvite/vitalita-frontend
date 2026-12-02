@@ -102,9 +102,9 @@ const pt = {
 .language-switcher :deep(.p-togglebutton:focus-visible) { outline: 3px solid var(--vt-secondary); outline-offset: 2px; }
 
 /* Light: on white */
-.language-switcher--light { background: var(--vt-surface); border-color: var(--vt-border); color: var(--p-surface-700, #334155); }
+.language-switcher--light { background: var(--vt-surface); border-color: var(--vt-border); color: var(--vt-text); }
 .language-switcher--light .language-switcher__icon { color: var(--vt-text-secondary); }
-.language-switcher--light :deep(.p-togglebutton) { color: var(--p-surface-700, #334155); }
+.language-switcher--light :deep(.p-togglebutton) { color: var(--vt-text); }
 .language-switcher--light :deep(.p-togglebutton:not(.p-togglebutton-checked):hover) { background: var(--vt-mint); color: var(--vt-primary); }
 .language-switcher--light :deep(.p-togglebutton.p-togglebutton-checked) { background: var(--vt-primary) !important; color: #fff !important; }
 

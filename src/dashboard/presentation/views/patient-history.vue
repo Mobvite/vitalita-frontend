@@ -69,7 +69,11 @@ watch(() => careContext.selectedOlderAdultId, store.load);
 
     <article class="vt-card" aria-live="polite">
       <p class="text-sm text-600 mt-0">{{ $t('dashboard.history.count', {count: results.length}, results.length) }}</p>
-      <p v-if="!results.length" class="m-0">{{ $t('dashboard.history.empty') }}</p>
+      <div v-if="!results.length" class="vt-empty">
+        <i class="pi pi-history" aria-hidden="true"/>
+        <p>{{ $t('dashboard.history.empty') }}</p>
+        <pv-button :label="$t('dashboard.history.clear')" icon="pi pi-filter-slash" outlined size="small" @click="clearFilters"/>
+      </div>
       <ol v-else class="list-none p-0 m-0 flex flex-column gap-2">
         <li v-for="entry in pagedResults" :key="entry.id" class="history-row">
           <span class="history-icon" aria-hidden="true"><i :class="['pi', typeIcon[entry.type]]"/></span>

@@ -38,11 +38,11 @@ const features = ['iam.brand.feature-follow-up', 'iam.brand.feature-family', 'ia
 .brand-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .brand-logo { height: 3rem; width: auto; max-width: 60%; }
 .brand-chip {
-  display: inline-block; background: var(--vt-secondary); color: #fff;
+  display: inline-block; background: rgba(255, 255, 255, 0.16); color: #fff;
   font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 999px;
 }
 .brand-title { color: #fff; font-size: 2.5rem; line-height: 1.15; margin-top: 1rem; }
-.brand-text { color: #d1fae5; font-size: 1.05rem; max-width: 26rem; }
+.brand-text { color: var(--vt-mint-strong); font-size: 1.05rem; max-width: 26rem; }
 .features { display: flex; }
 .mobile-only { display: none; }
 @media (max-width: 991px) {

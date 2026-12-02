@@ -80,6 +80,6 @@ watch(() => monitoringStore.olderAdultId, load);
 
 <style scoped>
 .reminder-row { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.75rem; border-radius: 10px; background: var(--vt-background); border-left: 3px solid var(--vt-secondary); }
-.reminder-row--overdue { border-left-color: var(--vt-alert); background: #FFF7ED; }
-.overdue-label { color: #C2410C; }
+.reminder-row--overdue { border-left-color: var(--vt-warn-strong); background: #FFFBEB; }
+.overdue-label { color: var(--vt-warn); }
 </style>

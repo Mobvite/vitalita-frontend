@@ -20,11 +20,11 @@ const roleKey = computed(() => store.isCaregiver ? 'iam.roles.caregiver' : 'iam.
   <div v-if="store.isSignedIn" class="flex align-items-center gap-2">
     <caregiver-avatar :photo-url="caregiverProfile?.photoUrl" :initials="initials"/>
     <div class="flex-1 overflow-hidden">
-      <p class="m-0 text-sm font-semibold white-space-nowrap overflow-hidden text-overflow-ellipsis" :title="displayName"
+      <p class="m-0 text-sm font-semibold white-space-nowrap overflow-hidden text-overflow-ellipsis user-name" :title="displayName"
          v-tooltip.top="displayName">{{ displayName }}</p>
-      <p class="m-0 text-xs text-600">{{ $t(roleKey) }}</p>
+      <p class="m-0 text-xs text-600 user-role">{{ $t(roleKey) }}</p>
     </div>
-    <pv-button icon="pi pi-sign-out" text rounded severity="secondary"
+    <pv-button icon="pi pi-sign-out" text rounded severity="secondary" class="sign-out-button"
                :aria-label="$t('iam.sign-out')" v-tooltip.top="$t('iam.sign-out')"
                @click="store.signOut(router)"/>
   </div>

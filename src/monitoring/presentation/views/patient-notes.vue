@@ -42,7 +42,8 @@ const pagedNotes = computed(() => filteredNotes.value.slice(first.value, first.v
 const notesToday = computed(() => monitoringStore.careActivities
     .filter(activity => new Date(activity.performedAt).toDateString() === new Date().toDateString()).length);
 const dosesGiven = computed(() => monitoringStore.todayDoses.filter(dose => dose.given).length);
-const typeColor = {Observation: 'teal', Medication: 'orange', Feeding: 'blue', Symptom: 'red', Therapy: 'purple'};
+// Brand tones only; a symptom uses the warning tone
+const typeColor = {Observation: 'teal', Medication: 'teal-strong', Feeding: 'mint', Symptom: 'amber', Therapy: 'teal-strong'};
 
 const saveNote = () => guard(async () => {
   const activity = new CareActivity({
@@ -153,11 +154,10 @@ const saveNote = () => guard(async () => {
 .timeline-item { position: relative; padding: 0 0 1.25rem 0.75rem; }
 .timeline-dot { position: absolute; left: -1.95rem; top: 0.25rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; }
 .type-chip { font-size: 0.7rem; font-weight: 600; padding: 0.15rem 0.55rem; border-radius: 999px; }
-.dot--teal { background: var(--vt-primary); } .chip--teal { background: var(--vt-mint); color: var(--vt-primary); }
-.dot--orange { background: var(--vt-alert); } .chip--orange { background: #FFEDD5; color: #C2410C; }
-.dot--blue { background: #0284C7; } .chip--blue { background: var(--vt-info); color: #0369A1; }
-.dot--red { background: #DC2626; } .chip--red { background: #FEE2E2; color: #B91C1C; }
-.dot--purple { background: #7C3AED; } .chip--purple { background: #EDE9FE; color: #6D28D9; }
+.dot--teal { background: var(--vt-primary); } .chip--teal { background: var(--vt-mint); color: var(--vt-primary-dark); }
+.dot--teal-strong { background: var(--vt-primary-dark); } .chip--teal-strong { background: var(--vt-primary); color: #fff; }
+.dot--mint { background: var(--vt-secondary); } .chip--mint { background: var(--vt-mint-strong); color: var(--vt-primary-dark); }
+.dot--amber { background: var(--vt-warn-strong); } .chip--amber { background: var(--vt-warn-soft); color: var(--vt-warn); }
 .summary-list { margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
 .summary-list div { display: flex; justify-content: space-between; background: var(--vt-background); border-radius: 10px; padding: 0.6rem 0.8rem; }
 .summary-list dt { color: var(--vt-text-secondary); font-size: 0.875rem; }

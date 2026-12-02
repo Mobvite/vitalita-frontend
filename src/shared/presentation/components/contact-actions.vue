@@ -34,8 +34,8 @@ const whatsAppUrl = computed(() => PhoneLinks.whatsApp(props.phoneNumber));
 }
 .contact-link:hover { background: var(--vt-mint); }
 .contact-link:focus-visible { outline: 3px solid var(--vt-secondary); outline-offset: 2px; }
-.contact-link--whatsapp { color: #15803D; }
+.contact-link--whatsapp { color: var(--vt-primary); }
 .contact-actions--prominent .contact-link { flex: 1; font-size: 1rem; }
-.contact-actions--prominent .contact-link--call { background: #DC2626; border-color: #DC2626; color: #fff; }
-.contact-actions--prominent .contact-link--call:hover { background: #B91C1C; }
+.contact-actions--prominent .contact-link--call { background: var(--vt-danger); border-color: var(--vt-danger); color: #fff; }
+.contact-actions--prominent .contact-link--call:hover { background: #991B1B; }
 </style>

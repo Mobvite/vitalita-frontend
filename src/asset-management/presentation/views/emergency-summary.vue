@@ -76,7 +76,7 @@ watch(() => careContext.selectedOlderAdultId, load);
       </div>
     </div>
 
-    <pv-message v-if="iamStore.isCaregiver && summary && !subscriptionsStore.canExportPdf()" severity="info" class="mb-3 no-print">
+    <pv-message v-if="iamStore.isCaregiver && summary && !subscriptionsStore.canExportPdf()" severity="secondary" class="mb-3 no-print">
       <div class="flex flex-wrap align-items-center justify-content-between gap-2 w-full">
         <span>{{ $t('asset-management.errors.plan-pdf') }}</span>
         <view-plans-button/>
@@ -190,15 +190,15 @@ watch(() => careContext.selectedOlderAdultId, load);
 </template>
 
 <style scoped>
-.patient-banner { background: var(--vt-primary); color: #D1FAE5; border: none; position: relative; padding-right: 6.5rem; overflow-wrap: anywhere; }
+.patient-banner { background: var(--vt-primary); color: var(--vt-mint-strong); border: none; position: relative; padding-right: 6.5rem; overflow-wrap: anywhere; }
 .blood-type {
-  position: absolute; top: 1.25rem; right: 1.25rem; background: #fff; color: #DC2626;
+  position: absolute; top: 1.25rem; right: 1.25rem; background: #fff; color: var(--vt-danger);
   font-size: 1.5rem; font-weight: 800; border-radius: 12px; padding: 0.5rem 0.9rem;
 }
-.alert-card { border-left: 6px solid #B91C1C; background: #FEF2F2; }
+.alert-card { border-left: 6px solid var(--vt-danger); background: #FEF2F2; }
 .alert-card h3 { color: #991B1B; }
 .allergy-chip {
-  background: #B91C1C; color: #fff; font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.95rem;
+  background: var(--vt-danger); color: #fff; font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.95rem;
 }
 @media print {
   .no-print { display: none !important; }

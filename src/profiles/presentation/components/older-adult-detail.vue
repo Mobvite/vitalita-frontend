@@ -56,7 +56,7 @@ function go(link) {
       <section aria-labelledby="detail-conditions">
         <h3 id="detail-conditions" class="detail-title">{{ $t('profiles.fields.chronic-conditions') }}</h3>
         <div class="flex flex-wrap gap-1">
-          <pv-tag v-for="item in olderAdult.chronicConditions" :key="item" severity="info" :value="item"/>
+          <pv-tag v-for="item in olderAdult.chronicConditions" :key="item" severity="primary" :value="item"/>
           <span v-if="!olderAdult.chronicConditions.length" class="text-sm text-600">{{ $t('common.no-records') }}</span>
         </div>
       </section>
@@ -90,7 +90,7 @@ function go(link) {
 .patient-avatar { background: var(--vt-mint); color: var(--vt-primary); font-weight: 700; flex-shrink: 0; }
 .detail-list { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.875rem; }
 .detail-list div { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-.detail-list dt { color: var(--p-text-muted-color, #6B7280); }
+.detail-list dt { color: var(--vt-text-secondary); }
 .detail-list dd { margin: 0; }
 .detail-title { font-size: 0.8rem; font-weight: 700; color: var(--vt-primary); margin: 0 0 0.4rem; }
 .white-space-prewrap { white-space: pre-wrap; }

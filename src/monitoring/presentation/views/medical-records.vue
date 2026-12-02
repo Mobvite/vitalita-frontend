@@ -49,8 +49,8 @@ const stats = computed(() => {
     pending: monitoringStore.exams.filter(exam => exam.isPending()).length
   };
 });
-const examSeverity = {Completed: 'success', PendingResult: 'warn', Requested: 'info'};
-const appointmentSeverity = {Completed: 'success', Scheduled: 'info', Cancelled: 'secondary'};
+const examSeverity = {Completed: 'success', PendingResult: 'warn', Requested: 'secondary'};
+const appointmentSeverity = {Completed: 'success', Scheduled: 'primary', Cancelled: 'secondary'};
 
 function openNewExam() { selectedExam.value = null; examDialog.value = true; }
 function openExamResult(exam) { selectedExam.value = exam; examDialog.value = true; }
@@ -196,13 +196,13 @@ function openAppointmentOutcome(appointment) { selectedAppointment.value = appoi
 <style scoped>
 .stat-number { width: 2.75rem; height: 2.75rem; border-radius: 10px; display: grid; place-items: center; font-weight: 700; font-size: 1.25rem; }
 .stat--teal { background: var(--vt-mint); color: var(--vt-primary); }
-.stat--blue { background: var(--vt-info); color: #0369A1; }
-.stat--orange { background: #FFEDD5; color: #C2410C; }
+.stat--blue { background: var(--vt-mint-strong); color: var(--vt-primary-dark); }
+.stat--orange { background: var(--vt-warn-soft); color: var(--vt-warn); }
 .evidence-thumbs { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem; min-height: 44px; border: none; border-radius: 8px; background: transparent; cursor: pointer; }
 .evidence-thumbs:hover { background: var(--vt-mint); }
 .evidence-thumbs:focus-visible { outline: 3px solid var(--vt-secondary); outline-offset: 2px; }
 .evidence-thumb { width: 2.25rem; height: 2.25rem; border-radius: 6px; object-fit: cover; display: inline-grid; place-items: center; border: 1px solid var(--vt-border); background: var(--vt-surface); }
-.evidence-thumb--pdf { color: #DC2626; }
+.evidence-thumb--pdf { color: var(--vt-danger); }
 .evidence-thumb--empty { color: var(--vt-secondary); border-style: dashed; }
 .evidence-more { font-size: 0.75rem; font-weight: 600; color: var(--vt-primary); }
 </style>

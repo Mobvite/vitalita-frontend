@@ -344,9 +344,14 @@ watch(() => careContext.selectedOlderAdultId, () => { if (iamStore.isFamilyMembe
 .avatar-picker--busy { cursor: progress; }
 .avatar-overlay {
   position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center;
-  background: rgba(15, 23, 42, 0.5); color: #fff; opacity: 0; transition: opacity 0.15s;
+  background: rgba(11, 31, 28, 0.45); color: #fff; opacity: 0; transition: opacity 0.15s;
 }
-.avatar-picker:hover .avatar-overlay, .avatar-picker:focus-visible .avatar-overlay, .avatar-picker--busy .avatar-overlay { opacity: 1; }
+/* At rest the initials or the photo stay clear: the layer shows on mouse hover, keyboard focus or while uploading.
+   On touch screens only the camera badge is shown. */
+@media (hover: hover) and (pointer: fine) {
+  .avatar-picker:hover .avatar-overlay { opacity: 1; }
+}
+.avatar-picker:focus-visible .avatar-overlay, .avatar-picker--busy .avatar-overlay { opacity: 1; }
 .avatar-overlay-text { font-size: 0.75rem; font-weight: 600; padding: 0 0.5rem; }
 .avatar-spinner { width: 2.25rem; height: 2.25rem; }
 .avatar-spinner :deep(circle) { stroke: #fff !important; }
@@ -357,7 +362,7 @@ watch(() => careContext.selectedOlderAdultId, () => { if (iamStore.isFamilyMembe
 }
 .remove-photo-link {
   border: none; background: none; padding: 0.25rem; cursor: pointer; font-size: 0.8rem;
-  color: #B91C1C; text-decoration: underline;
+  color: var(--vt-danger); text-decoration: underline;
 }
 .remove-photo-link:disabled { opacity: 0.5; cursor: default; }
 .bio-text { white-space: pre-wrap; overflow-wrap: anywhere; }

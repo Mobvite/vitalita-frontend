@@ -3,7 +3,7 @@ import './style.css'
 import App from './app.vue'
 import i18n from "./i18n.js";
 import PrimeVue from 'primevue/config';
-import VitalitaTheme from "./theme.js";
+import VitalitaPreset from "./shared/infrastructure/theme/vitalita-preset.js";
 import {stackTable} from "./shared/presentation/directives/stack-table.js";
 import 'primeflex/primeflex.css';
 import 'primeicons/primeicons.css';
@@ -57,7 +57,7 @@ const primeUiLicenseKey = import.meta.env.VITE_PRIME_UI_LICENSE_KEY;
 // noinspection JSCheckFunctionSignatures
 createApp(App)
     .use(i18n)
-    .use(PrimeVue, {theme: {preset: VitalitaTheme, options: {darkModeSelector: false}}, ripple: true, license: primeUiLicenseKey})
+    .use(PrimeVue, {theme: {preset: VitalitaPreset, options: {darkModeSelector: false}}, ripple: true, license: primeUiLicenseKey})
     .use(ConfirmationService)
     .use(ToastService)
     .component('pv-auto-complete',    AutoComplete)

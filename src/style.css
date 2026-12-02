@@ -1,17 +1,37 @@
-/* Vitalita design tokens (see 4.1 Style Guidelines) */
+/* Vitalita design tokens. They match the PrimeVue preset (shared/infrastructure/theme/vitalita-preset.js). */
 :root {
-  --vt-primary: #0F766E;
-  --vt-secondary: #14B8A6;
-  --vt-mint: #ECFDF5;
-  --vt-info: #E0F2FE;
-  --vt-alert: #F97316;
+  /* Brand */
+  --vt-primary: #0B6B63;
+  --vt-primary-dark: #0B5F59;
+  --vt-secondary: #17887A;
+  --vt-mint: #E8F6F2;
+  --vt-mint-strong: #D3EFE7;
+  /* Surfaces */
   --vt-surface: #FFFFFF;
-  --vt-background: #F8FAFC;
-  --vt-border: #E2E8F0;
-  --vt-text: #111827;
-  --vt-text-secondary: #475569;
+  --vt-background: #F4FAF8;
+  --vt-border: #DCEFE9;
+  /* Text (AA on white and on the background) */
+  --vt-heading: #0B1F1C;
+  --vt-text: #2F4A46;
+  --vt-text-secondary: #5B7470;
+  /* States only: danger (red), warning (amber), success (teal) */
+  --vt-danger: #B91C1C;
+  --vt-danger-soft: #FEE2E2;
+  --vt-warn: #92400E;
+  --vt-warn-strong: #D97706;
+  --vt-warn-soft: #FEF3C7;
+  --vt-success: #0B5F59;
+  --vt-success-soft: #E8F6F2;
+  /* Older names kept as aliases of the palette */
+  --vt-info: var(--vt-mint);
+  --vt-alert: var(--vt-warn-strong);
+  /* Spacing scale 8/16/24/32 */
+  --vt-space-1: 0.5rem;
+  --vt-space-2: 1rem;
+  --vt-space-3: 1.5rem;
+  --vt-space-4: 2rem;
   --vt-radius: 14px;
-  --vt-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --vt-shadow: 0 1px 2px rgba(11, 31, 28, 0.04), 0 2px 8px rgba(11, 31, 28, 0.04);
 
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 16px;
@@ -60,7 +80,7 @@ svg {
 
 h1, h2, h3, h4 {
   margin: 0;
-  color: var(--vt-text);
+  color: var(--vt-heading);
   font-weight: 700;
 }
 
@@ -89,12 +109,20 @@ h1, h2, h3, h4 {
   border: 1px solid var(--vt-border);
   border-radius: var(--vt-radius);
   box-shadow: var(--vt-shadow);
-  padding: 1.25rem;
+  padding: var(--vt-space-3);
 }
 
+/* Type scale: page title 1.75rem/700, card title 1.125rem/600 */
 .vt-page-title {
   font-size: 1.75rem;
+  font-weight: 700;
   line-height: 1.2;
+}
+
+.vt-card-title, .vt-card h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .vt-page-subtitle {
@@ -114,13 +142,18 @@ h1, h2, h3, h4 {
 }
 
 .vt-chip--info {
-  background: var(--vt-info);
-  color: #0369A1;
+  background: var(--vt-mint);
+  color: var(--vt-primary-dark);
 }
 
 .vt-chip--alert {
-  background: #FFEDD5;
-  color: #C2410C;
+  background: var(--vt-warn-soft);
+  color: var(--vt-warn);
+}
+
+.vt-chip--danger {
+  background: var(--vt-danger-soft);
+  color: var(--vt-danger);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -157,11 +190,14 @@ html, body { overflow-x: clip; }
   display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
   text-align: center; padding: 1.5rem 1rem; color: var(--vt-text-secondary);
 }
-.vt-empty > .pi { font-size: 1.9rem; color: var(--vt-secondary); }
+.vt-empty > .pi {
+  font-size: 1.5rem; color: var(--vt-primary); background: var(--vt-mint);
+  width: 3.5rem; height: 3.5rem; border-radius: 50%; display: grid; place-items: center;
+}
 .vt-empty p { margin: 0; }
 
 /* Destructive and suspend actions use the warning and danger tones of the theme; text buttons keep them readable */
-.p-button.p-button-text.p-button-warn { color: #B45309; }
+.p-button.p-button-text.p-button-warn { color: var(--vt-warn); }
 
 @media (max-width: 768px) {
   .vt-page-title { font-size: 1.5rem; }

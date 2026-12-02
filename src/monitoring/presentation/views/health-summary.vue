@@ -68,7 +68,7 @@ const today = computed(() => formatDate(new Date(), {weekday: 'long', day: 'nume
               <span v-if="monitoringStore.latestDailyReport" class="vt-chip">
                 {{ $t(`monitoring.conditions.${monitoringStore.latestDailyReport.generalCondition}`) }}
               </span>
-              <span v-if="monitoringStore.latestDailyReport" class="vt-chip vt-chip--info">
+              <span v-if="monitoringStore.latestDailyReport" class="vt-chip">
                 {{ $t('monitoring.summary.last-report', {date: formatDate(monitoringStore.latestDailyReport.reportDate)}) }}
               </span>
             </div>
@@ -78,15 +78,15 @@ const today = computed(() => formatDate(new Date(), {weekday: 'long', day: 'nume
         <!-- Phones: two compact columns and blood pressure at full width; 3 columns from 768 px -->
         <div class="grid vital-grid">
           <div class="col-6 md:col-4">
-            <vital-sign-card type="HeartRate" icon="pi pi-heart-fill" tone="red" :sign="monitoringStore.latestVitalSigns.HeartRate"
+            <vital-sign-card type="HeartRate" icon="pi pi-heart-fill" :sign="monitoringStore.latestVitalSigns.HeartRate"
                              @register="vitalsVisible = true"/>
           </div>
           <div class="col-6 md:col-4">
-            <vital-sign-card type="Temperature" icon="pi pi-sun" tone="orange" :sign="monitoringStore.latestVitalSigns.Temperature"
+            <vital-sign-card type="Temperature" icon="pi pi-sun" :sign="monitoringStore.latestVitalSigns.Temperature"
                              @register="vitalsVisible = true"/>
           </div>
           <div class="col-12 md:col-4">
-            <vital-sign-card type="BloodPressure" icon="pi pi-gauge" tone="blue" :sign="monitoringStore.latestVitalSigns.BloodPressure"
+            <vital-sign-card type="BloodPressure" icon="pi pi-gauge" :sign="monitoringStore.latestVitalSigns.BloodPressure"
                              @register="vitalsVisible = true"/>
           </div>
         </div>

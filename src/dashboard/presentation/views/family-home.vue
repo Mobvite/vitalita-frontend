@@ -38,7 +38,7 @@ watch(() => careContext.selectedOlderAdultId, store.load);
         <article class="vt-card" aria-live="polite">
           <div class="flex flex-wrap align-items-center justify-content-between gap-2">
             <h3 class="text-xl">{{ dashboard.olderAdultName }}</h3>
-            <span v-if="dashboard.lastUpdateAt" class="vt-chip vt-chip--info">
+            <span v-if="dashboard.lastUpdateAt" class="vt-chip">
               {{ $t('dashboard.home.last-update', {date: formatDateTime(dashboard.lastUpdateAt)}) }}
             </span>
           </div>
@@ -51,15 +51,15 @@ watch(() => careContext.selectedOlderAdultId, store.load);
 
         <div class="grid">
           <div class="col-6 md:col-4">
-            <vital-sign-card type="HeartRate" icon="pi pi-heart-fill" tone="red" :sign="monitoringStore.latestVitalSigns.HeartRate"
+            <vital-sign-card type="HeartRate" icon="pi pi-heart-fill" :sign="monitoringStore.latestVitalSigns.HeartRate"
                              :can-register="false"/>
           </div>
           <div class="col-6 md:col-4">
-            <vital-sign-card type="OxygenSaturation" icon="pi pi-cloud" tone="teal" :sign="monitoringStore.latestVitalSigns.OxygenSaturation"
+            <vital-sign-card type="OxygenSaturation" icon="pi pi-cloud" :sign="monitoringStore.latestVitalSigns.OxygenSaturation"
                              :can-register="false"/>
           </div>
           <div class="col-12 md:col-4">
-            <vital-sign-card type="BloodPressure" icon="pi pi-gauge" tone="blue" :sign="monitoringStore.latestVitalSigns.BloodPressure"
+            <vital-sign-card type="BloodPressure" icon="pi pi-gauge" :sign="monitoringStore.latestVitalSigns.BloodPressure"
                              :can-register="false"/>
           </div>
         </div>
@@ -107,7 +107,7 @@ watch(() => careContext.selectedOlderAdultId, store.load);
 .glance-list dd { margin: 0; font-weight: 700; }
 .emergency-link {
   display: flex; align-items: center; gap: 0.9rem; padding: 1rem 1.25rem; border-radius: var(--vt-radius);
-  background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA;
+  background: #FEF2F2; color: var(--vt-danger); border: 1px solid #FECACA;
 }
-.emergency-link:hover { background: #FEE2E2; }
+.emergency-link:hover { background: var(--vt-danger-soft); }
 </style>

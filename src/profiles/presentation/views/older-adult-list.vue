@@ -112,7 +112,7 @@ onMounted(() => store.initialize(iamStore.currentUserId, iamStore.isCaregiver));
           <div>
             <p class="m-0 text-xs font-semibold text-600 mb-1">{{ $t('profiles.fields.chronic-conditions') }}</p>
             <div class="flex flex-wrap gap-1">
-              <pv-tag v-for="condition in olderAdult.chronicConditions" :key="condition" severity="info" :value="condition"/>
+              <pv-tag v-for="condition in olderAdult.chronicConditions" :key="condition" severity="primary" :value="condition"/>
               <span v-if="!olderAdult.chronicConditions.length" class="text-sm text-600">{{ $t('common.no-records') }}</span>
             </div>
           </div>

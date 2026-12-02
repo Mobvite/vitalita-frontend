@@ -93,12 +93,12 @@ function onDrop(event) {
 <style scoped>
 .evidence-card { border: 1px solid var(--vt-border); border-radius: 12px; overflow: hidden; background: var(--vt-surface); }
 .evidence-image { width: 100%; height: 9rem; object-fit: cover; }
-.evidence-file { display: grid; place-items: center; height: 9rem; background: var(--vt-background); color: #DC2626; }
+.evidence-file { display: grid; place-items: center; height: 9rem; background: var(--vt-background); color: var(--vt-danger); }
 .drop-zone {
   display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 1.5rem;
   border: 2px dashed var(--vt-secondary); border-radius: 12px; background: var(--vt-mint);
   color: var(--vt-primary); cursor: pointer; text-align: center;
 }
-.drop-zone--active { background: #CCFBF1; }
+.drop-zone--active { background: var(--vt-mint-strong); }
 .drop-zone:focus-within { outline: 3px solid var(--vt-secondary); outline-offset: 2px; }
 </style>

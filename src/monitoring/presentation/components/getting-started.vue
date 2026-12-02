@@ -73,6 +73,6 @@ function go(step) {
 .step { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.6rem; border-radius: 10px; background: var(--vt-background); }
 .step-icon { font-size: 1.15rem; color: var(--vt-secondary); }
 .step--done { opacity: 0.75; }
-.step--done .step-icon { color: #15803D; }
+.step--done .step-icon { color: var(--vt-primary); }
 .step--done span.flex-1 { text-decoration: line-through; }
 </style>

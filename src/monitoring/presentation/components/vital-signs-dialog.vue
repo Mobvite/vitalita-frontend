@@ -169,8 +169,8 @@ label { font-size: 0.875rem; font-weight: 500; }
 .pressure-group legend { font-size: 0.875rem; font-weight: 500; padding: 0; margin-bottom: 0.25rem; float: left; width: 100%; }
 .pressure-row { display: flex; align-items: flex-end; gap: 0.5rem; }
 .pressure-slash { font-size: 1.5rem; font-weight: 300; color: var(--vt-text-secondary); padding-bottom: 0.45rem; }
-:deep(.vital-input--normal) { border-color: #16A34A !important; background: #F0FDF4; }
-:deep(.vital-input--attention) { border-color: #CA8A04 !important; background: #FEFCE8; }
+:deep(.vital-input--normal) { border-color: var(--vt-secondary) !important; background: var(--vt-mint); }
+:deep(.vital-input--attention) { border-color: var(--vt-warn-strong) !important; background: #FFFBEB; }
 :deep(.vital-input--alert) { border-color: #DC2626 !important; background: #FEF2F2; }
 @media (max-width: 768px) {
   .vitals-actions > .p-button { flex: 1; }

@@ -219,5 +219,5 @@ const save = () => guard(async () => {
 .evidence-fieldset legend { padding: 0 0.25rem; }
 .evidence-preview { display: flex; align-items: center; gap: 0.5rem; min-width: 0; max-width: 100%; }
 .evidence-preview img { width: 3rem; height: 3rem; object-fit: cover; border-radius: 8px; }
-.evidence-preview .pi-file-pdf { font-size: 2rem; color: #DC2626; }
+.evidence-preview .pi-file-pdf { font-size: 2rem; color: var(--vt-danger); }
 </style>
