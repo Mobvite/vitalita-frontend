@@ -114,9 +114,20 @@ function openAppointmentOutcome(appointment) { selectedAppointment.value = appoi
           </pv-column>
           <pv-column v-if="featureFlags.assetManagement" :header="$t('asset-management.evidence.column')">
             <template #body="{data}">
-              <pv-button icon="pi pi-images" text rounded :badge="String(assetStore.getEvidencesForExam(data.id).length)"
-                         badge-severity="secondary" :aria-label="$t('asset-management.evidence.open-for', {name: data.examType, count: assetStore.getEvidencesForExam(data.id).length})"
-                         v-tooltip.top="$t('asset-management.evidence.column')" @click="openEvidences(data)"/>
+              <button type="button" class="evidence-thumbs"
+                      :aria-label="$t('asset-management.evidence.open-for', {name: data.examType, count: assetStore.getEvidencesForExam(data.id).length})"
+                      v-tooltip.top="$t('asset-management.evidence.column')" @click="openEvidences(data)">
+                <template v-for="item in assetStore.getEvidencesForExam(data.id).slice(0, 3)" :key="item.evidence.id">
+                  <img v-if="item.asset.isImage()" :src="item.asset.storageUrl" alt="" class="evidence-thumb"/>
+                  <span v-else class="evidence-thumb evidence-thumb--pdf" aria-hidden="true"><i class="pi pi-file-pdf"/></span>
+                </template>
+                <span v-if="assetStore.getEvidencesForExam(data.id).length > 3" class="evidence-more" aria-hidden="true">
+                  +{{ assetStore.getEvidencesForExam(data.id).length - 3 }}
+                </span>
+                <span v-if="!assetStore.getEvidencesForExam(data.id).length" class="evidence-thumb evidence-thumb--empty" aria-hidden="true">
+                  <i class="pi pi-images"/>
+                </span>
+              </button>
             </template>
           </pv-column>
           <pv-column v-if="iamStore.isCaregiver" :header="$t('common.actions')">
@@ -175,4 +186,11 @@ function openAppointmentOutcome(appointment) { selectedAppointment.value = appoi
 .stat--teal { background: var(--vt-mint); color: var(--vt-primary); }
 .stat--blue { background: var(--vt-info); color: #0369A1; }
 .stat--orange { background: #FFEDD5; color: #C2410C; }
+.evidence-thumbs { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem; min-height: 44px; border: none; border-radius: 8px; background: transparent; cursor: pointer; }
+.evidence-thumbs:hover { background: var(--vt-mint); }
+.evidence-thumbs:focus-visible { outline: 3px solid var(--vt-secondary); outline-offset: 2px; }
+.evidence-thumb { width: 2.25rem; height: 2.25rem; border-radius: 6px; object-fit: cover; display: inline-grid; place-items: center; border: 1px solid var(--vt-border); background: var(--vt-surface); }
+.evidence-thumb--pdf { color: #DC2626; }
+.evidence-thumb--empty { color: var(--vt-secondary); border-style: dashed; }
+.evidence-more { font-size: 0.75rem; font-weight: 600; color: var(--vt-primary); }
 </style>

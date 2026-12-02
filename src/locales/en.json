@@ -111,7 +111,8 @@
     "close": "Close",
     "actions": "Actions",
     "loading": "Loading...",
-    "no-records": "No records"
+    "no-records": "No records",
+    "retry": "Retry"
   },
   "profiles": {
     "selector": {
@@ -258,7 +259,14 @@
       "hint": "Fill only the values you measured.",
       "systolic": "Systolic (mmHg)",
       "diastolic": "Diastolic (mmHg)",
-      "saved": "Vital signs saved."
+      "saved": "Vital signs saved.",
+      "reference": "Normal: {min}–{max} {unit}",
+      "reference-hint": "The ranges are a guide; they do not replace medical advice.",
+      "levels": {
+        "normal": "Normal",
+        "attention": "Attention",
+        "alert": "Alert"
+      }
     },
     "moods": {
       "VeryGood": "Very good",
@@ -302,7 +310,8 @@
       "medications": "Medications given",
       "tip-title": "A good note is clear and short",
       "tip-text": "Include the time, the observed fact and any action taken.",
-      "subtitle-report": "Register and review the daily report."
+      "subtitle-report": "Register and review the daily report.",
+      "templates": "Quick texts"
     },
     "medication": {
       "today": "Today's medication",
@@ -326,7 +335,25 @@
       "deactivate-header": "Deactivate medication",
       "deactivate-message": "{name} will leave the daily schedule. Its history is kept. Do you want to continue?",
       "deactivated": "{name} was deactivated.",
-      "saved": "{name} saved."
+      "saved": "{name} saved.",
+      "name-placeholder": "Type or choose a medication",
+      "dosage-help": "Choose a dose or type a number and its unit, for example 50 mg.",
+      "first-dose": "First dose",
+      "custom-frequency": "Frequency (optional)",
+      "custom-frequency-placeholder": "For example: Mondays and Thursdays",
+      "no-times": "There are no times yet. Add at least one.",
+      "new-time": "New time",
+      "quick-instructions": "Quick instructions",
+      "suspend": "Suspend treatment",
+      "suspend-for": "Suspend the treatment with {name}",
+      "suspend-header": "Suspend treatment",
+      "suspend-message": "{name} will no longer appear in the daily schedule. The dose history is kept and you can reactivate it at any time. Do you want to continue?",
+      "suspended": "The treatment with {name} was suspended.",
+      "suspended-title": "Suspended treatments ({count})",
+      "suspended-help": "They do not appear in the daily schedule. Their clinical history is kept.",
+      "reactivate": "Reactivate",
+      "reactivate-for": "Reactivate the treatment with {name}",
+      "reactivated": "{name} is back in the daily schedule."
     },
     "records": {
       "title": "Exams and results",
@@ -359,7 +386,13 @@
         "total": "Registered exams",
         "recent": "Results in the last 30 days",
         "pending": "Pending results"
-      }
+      },
+      "quick-dates": "Quick dates",
+      "tomorrow-nine": "Tomorrow 09:00",
+      "in-a-week": "In a week",
+      "attach-file": "Attach a photo or PDF (optional)",
+      "choose-file": "Choose file",
+      "evidence-failed": "The exam {name} was saved, but we could not save the file. You can retry now or attach it later from the Evidences column."
     },
     "exam-categories": {
       "Laboratory": "Laboratory",
@@ -396,7 +429,16 @@
       "description-min": "Write at least 3 characters.",
       "out-of-range": "It must be between {min} and {max} {unit}.",
       "systolic-greater": "The systolic must be higher than the diastolic.",
-      "one-value": "Enter at least one value."
+      "one-value": "Enter at least one value.",
+      "future-date": "Choose a future date and time."
+    },
+    "frequencies": {
+      "every-24h": "Every 24 hours",
+      "every-12h": "Every 12 hours",
+      "every-8h": "Every 8 hours",
+      "every-6h": "Every 6 hours",
+      "bedtime": "At bedtime",
+      "custom": "Custom schedule"
     }
   },
   "asset-management": {
@@ -508,7 +550,9 @@
       "saved": "Reminder scheduled.",
       "overdue": "Overdue",
       "mark-reviewed": "Mark as reviewed",
-      "review": "Mark {name} as reviewed"
+      "review": "Mark {name} as reviewed",
+      "templates": "Quick texts",
+      "quick-times": "Quick times"
     },
     "notifications": {
       "title": "Notifications",
@@ -536,6 +580,16 @@
       "forbidden": "You do not have permission to see or change the reminders or notifications of this older adult.",
       "invalid-data": "Some data is not valid. Check the detail and the date, which cannot be in the past.",
       "conflict": "This reminder or notification is already in a final status and cannot be changed."
+    },
+    "templates": {
+      "give": "Give {name}"
+    },
+    "quick-times": {
+      "in-15-min": "In 15 min",
+      "in-30-min": "In 30 min",
+      "in-1-hour": "In 1 h",
+      "in-3-hours": "In 3 h",
+      "tomorrow-eight": "Tomorrow 08:00"
     }
   },
   "subscriptions": {

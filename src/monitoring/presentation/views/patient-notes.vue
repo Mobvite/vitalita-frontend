@@ -10,8 +10,9 @@ import DailyReportDialog from "../components/daily-report-dialog.vue";
 import {featureFlags} from "../../../shared/infrastructure/feature-flags.js";
 import {useSubmitGuard} from "../../../shared/presentation/composables/use-submit-guard.js";
 import FieldError from "../../../shared/presentation/components/field-error.vue";
+import {NOTE_TEMPLATES, inLocale} from "../constants/form-suggestions.js";
 
-const {t} = useI18n();
+const {t, locale} = useI18n();
 const toast = useToast();
 const {iamStore, profilesStore, monitoringStore} = useMonitoringData();
 const {formatDateTime} = useDateFormat();
@@ -24,6 +25,13 @@ const note = reactive({activityType: CareActivityType.OBSERVATION, description: 
 /** Errors of the note, by field. */
 const fieldErrors = ref({});
 const {isSubmitting, guard} = useSubmitGuard();
+const noteTemplates = computed(() => inLocale(NOTE_TEMPLATES[note.activityType] ?? {es: [], en: []}, locale.value));
+
+/** @param {string} text - Quick text added to the note. */
+function useTemplate(text) {
+  const current = note.description.trim();
+  note.description = current ? `${current} ${text}` : text;
+}
 
 const typeOptions = computed(() => Object.values(CareActivityType)
     .map(value => ({label: t(`monitoring.activity-types.${value}`), value})));
@@ -63,6 +71,10 @@ const saveNote = () => guard(async () => {
           <div class="flex flex-column gap-2 md:w-4">
             <label for="note-category" class="text-sm font-medium">{{ $t('monitoring.records.category') }}</label>
             <pv-select input-id="note-category" v-model="note.activityType" :options="typeOptions" option-label="label" option-value="value"/>
+          </div>
+          <div class="flex flex-wrap gap-2" role="group" :aria-label="$t('monitoring.notes.templates')">
+            <pv-button v-for="text in noteTemplates" :key="text" :label="text" size="small" rounded outlined
+                       severity="secondary" icon="pi pi-plus" @click="useTemplate(text)"/>
           </div>
           <label for="note-description" class="sr-only">{{ $t('monitoring.notes.placeholder') }}</label>
           <pv-textarea id="note-description" v-model="note.description" rows="3" auto-resize

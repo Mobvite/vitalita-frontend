@@ -8,11 +8,13 @@ import 'primeflex/primeflex.css';
 import 'primeicons/primeicons.css';
 import Tooltip from 'primevue/tooltip';
 import {
+    AutoComplete,
     Avatar,
     Badge,
     Button,
     Card,
     Checkbox,
+    Chip,
     Column,
     ConfirmationService,
     ConfirmDialog,
@@ -30,6 +32,7 @@ import {
     Menu,
     Message,
     Paginator,
+    Panel,
     Password,
     ProgressSpinner,
     Select,
@@ -53,11 +56,13 @@ createApp(App)
     .use(PrimeVue, {theme: {preset: VitalitaTheme, options: {darkModeSelector: false}}, ripple: true, license: primeUiLicenseKey})
     .use(ConfirmationService)
     .use(ToastService)
+    .component('pv-auto-complete',    AutoComplete)
     .component('pv-avatar',           Avatar)
     .component('pv-badge',            Badge)
     .component('pv-button',           Button)
     .component('pv-card',             Card)
     .component('pv-checkbox',         Checkbox)
+    .component('pv-chip',             Chip)
     .component('pv-column',           Column)
     .component('pv-confirm-dialog',   ConfirmDialog)
     .component('pv-data-table',       DataTable)
@@ -74,6 +79,7 @@ createApp(App)
     .component('pv-menu',             Menu)
     .component('pv-message',          Message)
     .component('pv-paginator',        Paginator)
+    .component('pv-panel',            Panel)
     .component('pv-password',         Password)
     .component('pv-progress-spinner', ProgressSpinner)
     .component('pv-select',           Select)

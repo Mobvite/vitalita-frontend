@@ -6,13 +6,14 @@ import useMonitoringStore from "../../application/monitoring.store.js";
 import {MedicalAppointment} from "../../domain/model/medical-appointment.entity.js";
 import {useSubmitGuard} from "../../../shared/presentation/composables/use-submit-guard.js";
 import FieldError from "../../../shared/presentation/components/field-error.vue";
+import {SPECIALTIES, filterSuggestions, inLocale} from "../constants/form-suggestions.js";
 
 const props = defineProps({
   olderAdultId: {type: Number, default: null},
   appointment: {type: Object, default: null}
 });
 const visible = defineModel('visible', {type: Boolean, default: false});
-const {t} = useI18n();
+const {t, locale} = useI18n();
 const toast = useToast();
 const store = useMonitoringStore();
 
@@ -21,6 +22,24 @@ const form = reactive({specialty: '', doctorName: '', location: '', scheduledAt:
 /** Errors of the form, by field. */
 const fieldErrors = ref({});
 const {isSubmitting, guard} = useSubmitGuard();
+const specialtySuggestions = ref([]);
+/** A new appointment cannot be in the past; the date picker starts at this minute. */
+const minDate = ref(new Date());
+
+function searchSpecialties(event) {
+  specialtySuggestions.value = filterSuggestions(inLocale(SPECIALTIES, locale.value), event.query);
+}
+
+/**
+ * Quick dates of a new appointment.
+ * @param {'tomorrow'|'next-week'} option - Quick value.
+ */
+function setQuickDate(option) {
+  const date = new Date();
+  date.setDate(date.getDate() + (option === 'tomorrow' ? 1 : 7));
+  date.setHours(9, 0, 0, 0);
+  form.scheduledAt = date;
+}
 
 // Errors of an earlier attempt or of another screen are cleared, so they never show with valid data.
 watch(visible, (open) => {
@@ -28,6 +47,7 @@ watch(visible, (open) => {
   Object.assign(form, {specialty: '', doctorName: '', location: '', scheduledAt: null, result: '', observations: ''});
   fieldErrors.value = {};
   store.errors = [];
+  minDate.value = new Date();
 });
 
 /**
@@ -49,6 +69,9 @@ const save = () => guard(async () => {
       location: form.location.trim(), scheduledAt: toInstant(form.scheduledAt)
     });
     fieldErrors.value = appointment.validate();
+    if (!fieldErrors.value.scheduledAt && new Date(appointment.scheduledAt) < new Date(Date.now() - 60 * 1000)) {
+      fieldErrors.value.scheduledAt = 'monitoring.validation.future-date';
+    }
     if (Object.keys(fieldErrors.value).length > 0) return;
     saved = await store.addAppointment(appointment);
   }
@@ -66,8 +89,9 @@ const save = () => guard(async () => {
       <template v-if="!isResultMode">
         <div class="flex flex-column gap-2">
           <label for="specialty" class="text-sm font-medium">{{ $t('monitoring.records.specialty') }} *</label>
-          <pv-input-text id="specialty" v-model="form.specialty" aria-required="true" :invalid="Boolean(fieldErrors.specialty)"
-                         aria-describedby="specialty-error"/>
+          <pv-auto-complete input-id="specialty" v-model="form.specialty" :suggestions="specialtySuggestions" dropdown fluid
+                            aria-required="true" :invalid="Boolean(fieldErrors.specialty)" aria-describedby="specialty-error"
+                            @complete="searchSpecialties"/>
           <field-error id="specialty-error" :error="fieldErrors.specialty"/>
         </div>
         <div class="grid">
@@ -82,9 +106,15 @@ const save = () => guard(async () => {
         </div>
         <div class="flex flex-column gap-2">
           <label for="scheduled-at" class="text-sm font-medium">{{ $t('monitoring.records.date') }} *</label>
-          <pv-date-picker input-id="scheduled-at" v-model="form.scheduledAt" show-time hour-format="24"
-                          date-format="dd/mm/yy" show-icon aria-required="true" :invalid="Boolean(fieldErrors.scheduledAt)"
-                          aria-describedby="scheduled-at-error"/>
+          <div class="flex flex-wrap gap-2" role="group" :aria-label="$t('monitoring.records.quick-dates')">
+            <pv-button :label="$t('monitoring.records.tomorrow-nine')" icon="pi pi-calendar-plus" size="small" outlined
+                       severity="secondary" @click="setQuickDate('tomorrow')"/>
+            <pv-button :label="$t('monitoring.records.in-a-week')" icon="pi pi-calendar-plus" size="small" outlined
+                       severity="secondary" @click="setQuickDate('next-week')"/>
+          </div>
+          <pv-date-picker input-id="scheduled-at" v-model="form.scheduledAt" show-time hour-format="24" :step-minute="5"
+                          :min-date="minDate" date-format="dd/mm/yy" show-icon aria-required="true"
+                          :invalid="Boolean(fieldErrors.scheduledAt)" aria-describedby="scheduled-at-error"/>
           <field-error id="scheduled-at-error" :error="fieldErrors.scheduledAt"/>
         </div>
       </template>

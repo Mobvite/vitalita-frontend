@@ -73,6 +73,8 @@ const useMonitoringStore = defineStore('monitoring', () => {
         .filter(appointment => appointment.isUpcoming())
         .sort((a, b) => new Date(a.scheduledAt) - new Date(b.scheduledAt))[0] ?? null);
     const activeMedications = computed(() => medications.value.filter(medication => medication.active));
+    /** Suspended treatments: they leave the daily schedule but keep their history and can be reactivated. */
+    const suspendedMedications = computed(() => medications.value.filter(medication => !medication.active));
 
     /** Doses of today with their state, used by the medication schedule. */
     const todayDoses = computed(() => {
@@ -236,6 +238,16 @@ const useMonitoringStore = defineStore('monitoring', () => {
     }
 
     /**
+     * Reactivates a suspended treatment with PUT active true: it comes back to today's schedule.
+     * @param {Medication} medication - Suspended medication.
+     * @returns {Promise<boolean>} True when it was reactivated.
+     */
+    async function reactivateMedication(medication) {
+        const active = new Medication({...medication, active: true});
+        return (await updateMedication(active)) !== null;
+    }
+
+    /**
      * Registers a dose. The same dose cannot be registered twice on the same day (US15).
      * @param {MedicationAdministration} administration - Dose given.
      * @returns {Promise<MedicationAdministration|null>} Saved dose or null.
@@ -320,7 +332,7 @@ const useMonitoringStore = defineStore('monitoring', () => {
         latestVitalSigns, heartRateTrend, sortedCareActivities, latestDailyReport, sortedExams, sortedAppointments,
         nextAppointment, activeMedications, todayDoses,
         fetchForOlderAdult, addDailyReport, addVitalSigns, addCareActivity, addMedication, updateMedication,
-        deactivateMedication, administerMedication,
+        deactivateMedication, reactivateMedication, administerMedication, suspendedMedications,
         addAppointment, completeAppointment, addExam, registerExamResult
     };
 });

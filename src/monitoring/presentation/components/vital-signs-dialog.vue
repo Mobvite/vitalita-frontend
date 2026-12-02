@@ -7,6 +7,7 @@ import {VitalSign} from "../../domain/model/vital-sign.entity.js";
 import {VitalSignType} from "../../domain/model/vital-sign-type.js";
 import {useSubmitGuard} from "../../../shared/presentation/composables/use-submit-guard.js";
 import FieldError from "../../../shared/presentation/components/field-error.vue";
+import VitalReference from "./vital-reference.vue";
 
 const props = defineProps({olderAdultId: {type: Number, default: null}});
 const visible = defineModel('visible', {type: Boolean, default: false});
@@ -75,41 +76,47 @@ const save = () => guard(async () => {
 <template>
   <pv-dialog v-model:visible="visible" modal :header="$t('monitoring.vitals.title')" :style="{width: '34rem'}" :breakpoints="{'640px': '95vw'}">
     <form novalidate class="grid" @submit.prevent="save">
-      <p class="col-12 m-0 text-600 text-sm">{{ $t('monitoring.vitals.hint') }}</p>
+      <p class="col-12 m-0 text-600 text-sm">{{ $t('monitoring.vitals.hint') }} {{ $t('monitoring.vitals.reference-hint') }}</p>
       <div class="col-12 md:col-6 flex flex-column gap-2">
         <label for="heart-rate">{{ $t('monitoring.vital-types.HeartRate') }} (bpm)</label>
         <pv-input-number input-id="heart-rate" v-model="values.heartRate" :invalid="Boolean(fieldErrors.heartRate)"
-                         aria-describedby="heart-rate-error" :use-grouping="false"/>
+                         aria-describedby="heart-rate-reference heart-rate-error" :use-grouping="false"/>
+        <vital-reference id="heart-rate-reference" reference-key="HeartRate" :value="values.heartRate"/>
         <field-error id="heart-rate-error" :error="fieldErrors.heartRate"/>
       </div>
       <div class="col-12 md:col-6 flex flex-column gap-2">
         <label for="temperature">{{ $t('monitoring.vital-types.Temperature') }} (°C)</label>
         <pv-input-number input-id="temperature" v-model="values.temperature" :invalid="Boolean(fieldErrors.temperature)"
-                         aria-describedby="temperature-error" :min-fraction-digits="1" :max-fraction-digits="1"/>
+                         aria-describedby="temperature-reference temperature-error" :min-fraction-digits="1" :max-fraction-digits="1"/>
+        <vital-reference id="temperature-reference" reference-key="Temperature" :value="values.temperature"/>
         <field-error id="temperature-error" :error="fieldErrors.temperature"/>
       </div>
       <div class="col-6 flex flex-column gap-2">
         <label for="systolic">{{ $t('monitoring.vitals.systolic') }}</label>
         <pv-input-number input-id="systolic" v-model="values.systolic" :invalid="Boolean(fieldErrors.systolic)"
-                         aria-describedby="systolic-error" :use-grouping="false"/>
+                         aria-describedby="systolic-reference systolic-error" :use-grouping="false"/>
+        <vital-reference id="systolic-reference" reference-key="BloodPressure" :value="values.systolic"/>
         <field-error id="systolic-error" :error="fieldErrors.systolic"/>
       </div>
       <div class="col-6 flex flex-column gap-2">
         <label for="diastolic">{{ $t('monitoring.vitals.diastolic') }}</label>
         <pv-input-number input-id="diastolic" v-model="values.diastolic" :invalid="Boolean(fieldErrors.diastolic)"
-                         aria-describedby="diastolic-error" :use-grouping="false"/>
+                         aria-describedby="diastolic-reference diastolic-error" :use-grouping="false"/>
+        <vital-reference id="diastolic-reference" reference-key="BloodPressureDiastolic" :value="values.diastolic"/>
         <field-error id="diastolic-error" :error="fieldErrors.diastolic"/>
       </div>
       <div class="col-12 md:col-6 flex flex-column gap-2">
         <label for="saturation">{{ $t('monitoring.vital-types.OxygenSaturation') }} (%)</label>
         <pv-input-number input-id="saturation" v-model="values.saturation" :invalid="Boolean(fieldErrors.saturation)"
-                         aria-describedby="saturation-error" :use-grouping="false"/>
+                         aria-describedby="saturation-reference saturation-error" :use-grouping="false"/>
+        <vital-reference id="saturation-reference" reference-key="OxygenSaturation" :value="values.saturation"/>
         <field-error id="saturation-error" :error="fieldErrors.saturation"/>
       </div>
       <div class="col-12 md:col-6 flex flex-column gap-2">
         <label for="glucose">{{ $t('monitoring.vital-types.Glucose') }} (mg/dL)</label>
         <pv-input-number input-id="glucose" v-model="values.glucose" :invalid="Boolean(fieldErrors.glucose)"
-                         aria-describedby="glucose-error" :use-grouping="false"/>
+                         aria-describedby="glucose-reference glucose-error" :use-grouping="false"/>
+        <vital-reference id="glucose-reference" reference-key="Glucose" :value="values.glucose"/>
         <field-error id="glucose-error" :error="fieldErrors.glucose"/>
       </div>
       <div class="col-12" aria-live="polite">

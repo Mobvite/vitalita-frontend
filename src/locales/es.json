@@ -111,7 +111,8 @@
     "close": "Cerrar",
     "actions": "Acciones",
     "loading": "Cargando...",
-    "no-records": "Sin registros"
+    "no-records": "Sin registros",
+    "retry": "Reintentar"
   },
   "profiles": {
     "selector": {
@@ -258,7 +259,14 @@
       "hint": "Completa solo los valores que mediste.",
       "systolic": "Sistólica (mmHg)",
       "diastolic": "Diastólica (mmHg)",
-      "saved": "Signos vitales guardados."
+      "saved": "Signos vitales guardados.",
+      "reference": "Normal: {min}–{max} {unit}",
+      "reference-hint": "Los rangos son una guía; no reemplazan la indicación médica.",
+      "levels": {
+        "normal": "Normal",
+        "attention": "Atención",
+        "alert": "Alerta"
+      }
     },
     "moods": {
       "VeryGood": "Muy bien",
@@ -302,7 +310,8 @@
       "medications": "Medicación administrada",
       "tip-title": "Una buena nota es clara y breve",
       "tip-text": "Incluye la hora, el hecho observado y cualquier acción realizada.",
-      "subtitle-report": "Registra y revisa el reporte diario."
+      "subtitle-report": "Registra y revisa el reporte diario.",
+      "templates": "Textos rápidos"
     },
     "medication": {
       "today": "Medicación de hoy",
@@ -326,7 +335,25 @@
       "deactivate-header": "Desactivar medicamento",
       "deactivate-message": "{name} saldrá del horario diario. Su historial se conserva. ¿Quieres continuar?",
       "deactivated": "Se desactivó {name}.",
-      "saved": "{name} guardado."
+      "saved": "{name} guardado.",
+      "name-placeholder": "Escribe o elige un medicamento",
+      "dosage-help": "Elige una dosis o escribe un número y su unidad, por ejemplo 50 mg.",
+      "first-dose": "Primera toma",
+      "custom-frequency": "Frecuencia (opcional)",
+      "custom-frequency-placeholder": "Por ejemplo: lunes y jueves",
+      "no-times": "Aún no hay horas. Agrega al menos una.",
+      "new-time": "Nueva hora",
+      "quick-instructions": "Indicaciones rápidas",
+      "suspend": "Suspender tratamiento",
+      "suspend-for": "Suspender el tratamiento con {name}",
+      "suspend-header": "Suspender tratamiento",
+      "suspend-message": "{name} dejará de aparecer en el horario diario. El historial de dosis se conserva y puedes volver a activarlo cuando quieras. ¿Quieres continuar?",
+      "suspended": "Se suspendió el tratamiento con {name}.",
+      "suspended-title": "Tratamientos suspendidos ({count})",
+      "suspended-help": "No aparecen en el horario diario. Su historial clínico se conserva.",
+      "reactivate": "Reactivar",
+      "reactivate-for": "Reactivar el tratamiento con {name}",
+      "reactivated": "{name} volvió al horario diario."
     },
     "records": {
       "title": "Exámenes y resultados",
@@ -359,7 +386,13 @@
         "total": "Exámenes registrados",
         "recent": "Resultados en los últimos 30 días",
         "pending": "Resultados pendientes"
-      }
+      },
+      "quick-dates": "Fechas rápidas",
+      "tomorrow-nine": "Mañana 09:00",
+      "in-a-week": "En una semana",
+      "attach-file": "Adjuntar foto o PDF (opcional)",
+      "choose-file": "Elegir archivo",
+      "evidence-failed": "El examen {name} se guardó, pero no pudimos guardar el archivo. Puedes reintentarlo ahora o adjuntarlo después desde la columna Evidencias."
     },
     "exam-categories": {
       "Laboratory": "Laboratorio",
@@ -396,7 +429,16 @@
       "description-min": "Escribe al menos 3 caracteres.",
       "out-of-range": "Debe estar entre {min} y {max} {unit}.",
       "systolic-greater": "La sistólica debe ser mayor que la diastólica.",
-      "one-value": "Ingresa al menos un valor."
+      "one-value": "Ingresa al menos un valor.",
+      "future-date": "Elige una fecha y hora futuras."
+    },
+    "frequencies": {
+      "every-24h": "Cada 24 horas",
+      "every-12h": "Cada 12 horas",
+      "every-8h": "Cada 8 horas",
+      "every-6h": "Cada 6 horas",
+      "bedtime": "Antes de dormir",
+      "custom": "Horario personalizado"
     }
   },
   "asset-management": {
@@ -508,7 +550,9 @@
       "saved": "Recordatorio programado.",
       "overdue": "Vencido",
       "mark-reviewed": "Marcar como revisado",
-      "review": "Marcar {name} como revisado"
+      "review": "Marcar {name} como revisado",
+      "templates": "Textos rápidos",
+      "quick-times": "Horas rápidas"
     },
     "notifications": {
       "title": "Notificaciones",
@@ -536,6 +580,16 @@
       "forbidden": "No tienes permiso para ver o cambiar los recordatorios o avisos de este adulto mayor.",
       "invalid-data": "Hay datos no válidos. Revisa el detalle y la fecha, que no puede estar en el pasado.",
       "conflict": "Este recordatorio o aviso ya está en un estado final y no se puede cambiar."
+    },
+    "templates": {
+      "give": "Dar {name}"
+    },
+    "quick-times": {
+      "in-15-min": "En 15 min",
+      "in-30-min": "En 30 min",
+      "in-1-hour": "En 1 h",
+      "in-3-hours": "En 3 h",
+      "tomorrow-eight": "Mañana 08:00"
     }
   },
   "subscriptions": {

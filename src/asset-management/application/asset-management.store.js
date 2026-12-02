@@ -67,10 +67,15 @@ const useAssetManagementStore = defineStore('asset-management', () => {
     async function fetchEvidences(olderAdultId, examIds) {
         if (!featureFlags.assetManagement || !olderAdultId) return;
         try {
-            clinicalAssets.value = AssetManagementAssembler.toClinicalAssets(await assetManagementApi.getClinicalAssets(olderAdultId));
-            evidences.value = examIds.length > 0
+            const assets = AssetManagementAssembler.toClinicalAssets(await assetManagementApi.getClinicalAssets(olderAdultId));
+            const loaded = examIds.length > 0
                 ? AssetManagementAssembler.toEvidences(await assetManagementApi.getEvidencesByExamIds(examIds))
                 : [];
+            // The API has no DELETE, so a record saved while this request was running is kept.
+            const keepNew = (current, fresh, belongs) => [
+                ...fresh, ...current.filter(item => belongs(item) && !fresh.some(other => other.id === item.id))];
+            clinicalAssets.value = keepNew(clinicalAssets.value, assets, asset => asset.olderAdultId === olderAdultId);
+            evidences.value = keepNew(evidences.value, loaded, evidence => examIds.includes(evidence.examId));
         } catch (error) {
             console.error(error);
             errors.value.push('asset-management.errors.load');
