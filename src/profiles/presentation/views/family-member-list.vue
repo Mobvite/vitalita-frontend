@@ -6,6 +6,7 @@ import useIamStore from "../../../iam/application/iam.store.js";
 import useProfilesStore from "../../application/profiles.store.js";
 import useCareContextStore from "../../../shared/application/care-context.store.js";
 import InviteFamilyDialog from "../components/invite-family-dialog.vue";
+import ProfileAvatar from "../components/profile-avatar.vue";
 
 const {t} = useI18n();
 const confirm = useConfirm();
@@ -67,8 +68,14 @@ watch(() => careContext.selectedOlderAdultId, load);
         </template>
         <pv-column :header="$t('profiles.family.name')">
           <template #body="{data}">
-            <p class="m-0 font-semibold">{{ store.getFamilyMemberName(data.familyMemberId) || $t('profiles.family.pending-name') }}</p>
-            <p class="m-0 text-sm text-600">{{ data.invitedEmail }}</p>
+            <div class="flex align-items-center gap-2 min-w-0">
+              <profile-avatar :photo-url="store.getFamilyMemberProfile(data.familyMemberId)?.photoUrl"
+                              :initials="store.getFamilyMemberProfile(data.familyMemberId)?.initials || data.invitedEmail.slice(0, 2).toUpperCase()"/>
+              <div class="min-w-0 text-left">
+                <p class="m-0 font-semibold">{{ store.getFamilyMemberName(data.familyMemberId) || $t('profiles.family.pending-name') }}</p>
+                <p class="m-0 text-sm text-600 overflow-hidden text-overflow-ellipsis" :title="data.invitedEmail">{{ data.invitedEmail }}</p>
+              </div>
+            </div>
           </template>
         </pv-column>
         <pv-column :header="$t('profiles.family.relationship')">

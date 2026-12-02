@@ -35,7 +35,19 @@ test('CaregiverProfileResource becomes a CaregiverProfile entity', () => {
 test('family member profile becomes the SaveFamilyMemberProfileResource', () => {
     const profile = new FamilyMemberProfile({userId: 4, firstName: ' Lucía', lastName: 'Quispe', phoneNumber: ' 999888777 '});
     assert.deepEqual(ProfilesAssembler.toResourceFromFamilyMemberProfile(profile),
-        {userId: 4, firstName: 'Lucía', lastName: 'Quispe', phoneNumber: '999888777'});
+        {userId: 4, firstName: 'Lucía', lastName: 'Quispe', phoneNumber: '999888777', photoUrl: ''});
+});
+
+test('the photo of a family member is optional and travels in the PUT body', () => {
+    const fromApi = ProfilesAssembler.toFamilyMemberProfileFromResource({id: 9, userId: 4, firstName: 'Lucía', lastName: 'Quispe',
+        phoneNumber: null, photoUrl: null});
+    assert.equal(fromApi.photoUrl, '');
+    assert.equal(fromApi.phoneNumber, '');
+    assert.equal(fromApi.initials, 'LQ');
+    const photo = 'https://res.cloudinary.com/demo/image/upload/vitalita/family-members/lucia.jpg';
+    const withPhoto = ProfilesAssembler.toFamilyMemberProfileFromResource({...fromApi, photoUrl: ` ${photo} `});
+    assert.deepEqual(ProfilesAssembler.toResourceFromFamilyMemberProfile(withPhoto),
+        {userId: 4, firstName: 'Lucía', lastName: 'Quispe', phoneNumber: '', photoUrl: photo});
 });
 
 test('InvitationResource becomes a family access that can be accepted', () => {

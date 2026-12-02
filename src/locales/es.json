@@ -259,7 +259,15 @@
     },
     "family-member": {
       "edit": "Mis datos",
-      "saved": "Tus datos se actualizaron."
+      "saved": "Tus datos se actualizaron.",
+      "title": "Mi perfil",
+      "subtitle": "Tus datos de contacto, tal como los ve la cuidadora.",
+      "access": "Adultos mayores que sigues",
+      "parts": {
+        "names": "Nombres",
+        "phone": "Teléfono",
+        "photo": "Foto"
+      }
     },
     "photo": {
       "change": "Cambiar foto",
