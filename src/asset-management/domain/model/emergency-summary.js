@@ -7,7 +7,7 @@
 export class EmergencySummary {
     /**
      * @param {Object} params - Summary data.
-     * @param {Object} params.patient - Name, age, DNI, blood type and birth date.
+     * @param {Object} params.patient - Name, age, DNI, blood type, birth date, photo URL and initials.
      * @param {string[]} [params.allergies=[]] - Known allergies.
      * @param {string[]} [params.chronicConditions=[]] - Chronic diseases.
      * @param {Array<{name: string, dosage: string, schedule: string}>} [params.medications=[]] - Current medication.

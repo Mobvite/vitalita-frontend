@@ -33,6 +33,31 @@ export class VitalSign {
     }
 
     /**
+     * Checks each value and returns the error of each invalid one, with the i18n key and its
+     * parameters, so the form can show it under the field. For BloodPressure, value is the
+     * systolic and secondaryValue the diastolic pressure.
+     * @returns {{value?: {key: string, params?: Object}, secondaryValue?: {key: string, params?: Object}}} Errors by field.
+     */
+    validate() {
+        const rules = VitalSignRules[this.type];
+        const errors = {};
+        if (!rules) return {value: {key: 'iam.validation.required'}};
+        const check = (value, min, max) => {
+            if (typeof value !== 'number' || isNaN(value)) return {key: 'iam.validation.required'};
+            if (value < min || value > max) return {key: 'monitoring.validation.out-of-range', params: {min, max, unit: rules.unit}};
+            return null;
+        };
+        const mainError = check(this.value, rules.min, rules.max);
+        if (mainError) errors.value = mainError;
+        if (this.type === VitalSignType.BLOOD_PRESSURE) {
+            const secondaryError = check(this.secondaryValue, rules.secondaryMin, rules.secondaryMax);
+            if (secondaryError) errors.secondaryValue = secondaryError;
+            else if (!mainError && this.value <= this.secondaryValue) errors.value = {key: 'monitoring.validation.systolic-greater'};
+        }
+        return errors;
+    }
+
+    /**
      * Checks that the value has a valid format for its type (US14).
      * @returns {boolean} True when the value can be saved.
      */

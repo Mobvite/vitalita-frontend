@@ -21,9 +21,10 @@ export class ClinicalAsset {
      * @param {string} [params.contentType=''] - MIME type.
      * @param {string} [params.assetType='ExamImage'] - One of the AssetType values.
      * @param {?string} [params.uploadedAt=null] - Upload date.
+     * @param {?number} [params.uploadedByUserId=null] - IAM user that registered it (set by the API from the token).
      */
     constructor({id = null, olderAdultId = null, fileName = '', storageUrl = '', contentType = '',
-                    assetType = AssetType.EXAM_IMAGE, uploadedAt = null}) {
+                    assetType = AssetType.EXAM_IMAGE, uploadedAt = null, uploadedByUserId = null}) {
         this.id = id;
         this.olderAdultId = olderAdultId;
         this.fileName = fileName;
@@ -31,6 +32,7 @@ export class ClinicalAsset {
         this.contentType = contentType;
         this.assetType = assetType;
         this.uploadedAt = uploadedAt ?? new Date().toISOString();
+        this.uploadedByUserId = uploadedByUserId;
     }
 
     /** @returns {boolean} True when the file can be shown as an image. */

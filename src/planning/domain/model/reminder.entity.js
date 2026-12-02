@@ -55,6 +55,21 @@ export class Reminder {
     }
 
     /**
+     * Checks the fields of a personal reminder and returns the i18n key of the error of each invalid one.
+     * @param {Object} params - Reminder data.
+     * @param {string} params.message - Text.
+     * @param {?Date} params.scheduledAt - Date and time.
+     * @returns {{message?: string, scheduledAt?: string}} Errors by field; empty when valid.
+     */
+    static validatePersonal({message, scheduledAt}) {
+        const errors = {};
+        if (!message?.trim()) errors.message = 'planning.errors.empty-message';
+        if (!(scheduledAt instanceof Date) || isNaN(scheduledAt.getTime())) errors.scheduledAt = 'iam.validation.required';
+        else if (scheduledAt <= new Date()) errors.scheduledAt = 'planning.errors.past-date';
+        return errors;
+    }
+
+    /**
      * Creates a personal reminder (US34). The date must be in the future.
      * @param {Object} params - Reminder data.
      * @param {number} params.olderAdultId - Older adult.

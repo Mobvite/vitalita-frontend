@@ -7,7 +7,7 @@ const profilesStore = useProfilesStore();
 
 <template>
   <section class="vt-card" aria-labelledby="home-title">
-    <h2 id="home-title" class="vt-page-title">{{ $t('home.title') }}</h2>
+    <h1 id="home-title" class="vt-page-title">{{ $t('home.title') }}</h1>
     <p class="vt-page-subtitle">{{ $t('home.content', {email: iamStore.currentUser?.email}) }}</p>
     <div v-if="iamStore.isCaregiver && profilesStore.olderAdultsLoaded && profilesStore.olderAdultsCount === 0" class="mt-4">
       <p>{{ $t('home.register-first') }}</p>

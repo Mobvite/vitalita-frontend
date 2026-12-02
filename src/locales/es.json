@@ -1,24 +1,23 @@
 {
-  "language": {
-    "label": "Seleccionar idioma"
-  },
   "navigation": {
     "main": "Navegación principal",
-    "menu": "Menú",
     "open-menu": "Abrir menú",
     "go-home": "Ir al inicio",
     "skip-to-content": "Saltar al contenido principal",
     "home": "Inicio",
-    "notes": "Notas del paciente",
-    "exams": "Exámenes y resultados",
+    "notes": "Notas diarias",
+    "exams": "Exámenes y citas",
     "calendar": "Calendario",
     "family": "Familiares",
     "emergency": "Resumen de emergencia",
-    "subscription": "Suscripción",
+    "subscription": "Mi suscripción",
     "profile": "Mi perfil",
     "caregiver-profile": "Perfil de la cuidadora",
     "patients": "Adultos mayores",
-    "history": "Historial"
+    "history": "Historial",
+    "close-menu": "Cerrar menú",
+    "patient-chip": "Paciente: {name}",
+    "patient-chip-aria": "Paciente seleccionado: {name}. Ver adultos mayores"
   },
   "footer": {
     "rights": "Todos los derechos reservados.",
@@ -74,8 +73,8 @@
       "security-note": "Tus datos de salud están protegidos y se muestran según los permisos de tu perfil.",
       "no-account": "¿No tienes una cuenta?",
       "create-account": "Crear cuenta de cuidadora",
-      "family-hint": "Los familiares acceden mediante la invitación que envía la cuidadora.",
-      "use-invitation": "Tengo una invitación"
+      "family-hint": "¿Es tu primera vez? Los familiares crean su cuenta con el código de invitación que les envía la cuidadora.",
+      "use-invitation": "Registrarme con mi invitación"
     },
     "sign-up": {
       "title": "Crea tu cuenta de cuidadora",
@@ -99,7 +98,8 @@
       "validate": "Validar",
       "invalid-invitation": "La invitación venció, fue revocada o no existe.",
       "valid-invitation": "Invitación válida. Completa tus datos con el correo que la recibió para crear tu cuenta.",
-      "email-mismatch": "Usa el correo al que se envió la invitación."
+      "email-mismatch": "Usa el correo al que se envió la invitación.",
+      "intro": "Usa el código de invitación que recibiste. Después ingresarás con tu correo y contraseña."
     }
   },
   "common": {
@@ -111,7 +111,12 @@
     "close": "Cerrar",
     "actions": "Acciones",
     "loading": "Cargando...",
-    "no-records": "Sin registros"
+    "no-records": "Sin registros",
+    "retry": "Reintentar",
+    "add-value": "Agregar \"{value}\"",
+    "call": "Llamar",
+    "call-to": "Llamar a {name}",
+    "whatsapp-to": "Escribir a {name} por WhatsApp"
   },
   "profiles": {
     "selector": {
@@ -133,7 +138,11 @@
       "archive-for": "Archivar a {name}",
       "archive-header": "Archivar adulto mayor",
       "archive-message": "{name} saldrá de tu lista y el seguimiento termina. Los registros se conservan. ¿Quieres continuar?",
-      "archived": "Se archivó a {name}."
+      "archived": "Se archivó a {name}.",
+      "selected": "Paciente seleccionado",
+      "medications": "Medicamentos",
+      "detail-links": "Accesos del paciente",
+      "open-detail": "Ver todos los datos de {name}"
     },
     "older-adult-form": {
       "new-title": "Registrar adulto mayor",
@@ -157,10 +166,17 @@
       "professional-title": "Título profesional",
       "bio": "Sobre mí",
       "certifications": "Certificaciones",
-      "certifications-placeholder": "Escribe una certificación y presiona Enter"
+      "certifications-placeholder": "Escribe una certificación y presiona Enter",
+      "phone-peru": "Teléfono celular (9 dígitos, sin +51)",
+      "phone-help": "Celular de 9 dígitos. El +51 se agrega solo.",
+      "professional-title-placeholder": "Escribe o elige tu título",
+      "certifications-suggest": "Escribe o elige una certificación",
+      "bio-placeholder": "Cuéntales a las familias sobre tu experiencia y tu forma de cuidar.",
+      "characters": "{count}/{max} caracteres"
     },
     "validation": {
-      "document": "El DNI debe tener 8 dígitos."
+      "document": "El DNI debe tener 8 dígitos.",
+      "phone": "El celular debe tener 9 dígitos."
     },
     "family": {
       "title": "Familiares",
@@ -174,7 +190,8 @@
       "revoke": "Revocar acceso",
       "revoke-header": "Revocar acceso",
       "revoke-message": "{name} ya no podrá consultar el seguimiento. ¿Deseas continuar?",
-      "read-only": "Esta lista es de solo lectura para los familiares."
+      "read-only": "Esta lista es de solo lectura para los familiares.",
+      "revoked": "Se revocó el acceso del familiar."
     },
     "status": {
       "Active": "Activo",
@@ -201,14 +218,34 @@
       "copy-link": "Copiar enlace",
       "copied": "Enlace copiado",
       "share-whatsapp": "Compartir por WhatsApp",
-      "whatsapp-message": "Hola, te invito a seguir el cuidado de tu familiar en Vitalita: {link}"
+      "whatsapp-message": "Hola, {caregiver} te invitó a Vitalita para seguir la salud de {olderAdult}. Regístrate aquí: {link} · Código: {code} (vence el {date})",
+      "your-caregiver": "tu cuidadora",
+      "your-relative": "tu familiar",
+      "copy-failed": "No pudimos copiar el enlace. Cópialo manualmente:"
     },
     "caregiver": {
-      "title": "Perfil profesional",
+      "title": "Mi perfil",
       "edit": "Editar mi perfil",
       "no-title": "Título profesional no registrado",
       "saved": "Perfil actualizado.",
-      "complete-profile": "Tu perfil aún no está completo. Guarda tus datos para empezar a registrar adultos mayores."
+      "complete-profile": "Tu perfil aún no está completo. Guarda tus datos para empezar a registrar adultos mayores.",
+      "completion": "Perfil completado {percent}%",
+      "missing": "Te falta:",
+      "parts": {
+        "photo": "Foto",
+        "professional-title": "Título profesional",
+        "phone": "Teléfono",
+        "bio": "Sobre mí",
+        "certifications": "Certificaciones"
+      },
+      "sections": {
+        "personal": "Datos personales",
+        "professional": "Información profesional",
+        "about": "Sobre mí"
+      },
+      "subtitle": "Tus datos personales y profesionales, tal como los ven las familias.",
+      "family-title": "Perfil de la cuidadora",
+      "family-subtitle": "Datos de contacto y experiencia de quien cuida a tu familiar."
     },
     "errors": {
       "load": "No pudimos cargar los perfiles.",
@@ -223,11 +260,31 @@
     "family-member": {
       "edit": "Mis datos",
       "saved": "Tus datos se actualizaron."
+    },
+    "photo": {
+      "change": "Cambiar foto",
+      "remove": "Quitar foto",
+      "formats": "Formatos permitidos: JPG, PNG o WEBP, hasta 2 MB.",
+      "invalid-type": "Elige una imagen JPG, PNG o WEBP.",
+      "too-big": "La foto pesa más de 2 MB.",
+      "upload-failed": "No pudimos subir la foto. Inténtalo de nuevo.",
+      "saved": "Foto actualizada",
+      "removed": "Se quitó la foto de perfil.",
+      "change-aria": "Cambiar foto de perfil",
+      "remove-header": "Quitar foto",
+      "remove-message": "Se mostrarán tus iniciales en lugar de la foto. ¿Quieres quitarla?",
+      "older-adult-aria": "Cambiar foto de {name}",
+      "older-adult-aria-new": "Elegir foto del adulto mayor",
+      "older-adult-title": "Foto (opcional)",
+      "older-adult-hint": "Ayuda a reconocer rápido a tu paciente. Se guarda al guardar el formulario.",
+      "older-adult-remove-message": "Se mostrarán sus iniciales en lugar de la foto. ¿Quieres quitarla?",
+      "older-adult-removed": "Se quitó la foto.",
+      "ready": "Foto lista. Se guardará con el formulario."
     }
   },
   "monitoring": {
     "summary": {
-      "title": "Resumen de salud",
+      "title": "Inicio",
       "good-morning": "Buenos días, {name}",
       "good-afternoon": "Buenas tardes, {name}",
       "good-evening": "Buenas noches, {name}",
@@ -252,9 +309,21 @@
     "vitals": {
       "title": "Registrar signos vitales",
       "hint": "Completa solo los valores que mediste.",
-      "systolic": "Sistólica (mmHg)",
-      "diastolic": "Diastólica (mmHg)",
-      "saved": "Signos vitales guardados."
+      "saved": "Signos vitales guardados.",
+      "reference": "Normal: {range} {unit}",
+      "reference-hint": "Los rangos son una guía; no reemplazan la indicación médica.",
+      "blood-pressure": "Presión arterial (mmHg)",
+      "systolic-short": "Sistólica",
+      "diastolic-short": "Diastólica",
+      "no-record": "Sin registro",
+      "register": "Registrar",
+      "status": {
+        "normal": "Normal",
+        "high": "Alto",
+        "low": "Bajo",
+        "slightly-high": "Algo alto",
+        "slightly-low": "Algo bajo"
+      }
     },
     "moods": {
       "VeryGood": "Muy bien",
@@ -282,9 +351,9 @@
       "Therapy": "Terapia"
     },
     "notes": {
-      "title": "Notas del paciente",
-      "heading": "Notas y seguimiento diario",
-      "subtitle": "Registra observaciones, medicación y acontecimientos relevantes.",
+      "title": "Notas diarias",
+      "heading": "Notas diarias",
+      "subtitle": "Observaciones y seguimiento de {name}.",
       "new": "Nueva nota",
       "placeholder": "Escribe lo que sucedió, qué tomó o cómo se sintió el paciente...",
       "save": "Guardar nota",
@@ -298,7 +367,9 @@
       "medications": "Medicación administrada",
       "tip-title": "Una buena nota es clara y breve",
       "tip-text": "Incluye la hora, el hecho observado y cualquier acción realizada.",
-      "subtitle-report": "Registra y revisa el reporte diario."
+      "subtitle-report": "Reporte diario y seguimiento de {name}.",
+      "templates": "Textos rápidos",
+      "empty": "Aún no hay notas. Escribe la primera arriba."
     },
     "medication": {
       "today": "Medicación de hoy",
@@ -321,12 +392,31 @@
       "deactivate-for": "Desactivar {name}",
       "deactivate-header": "Desactivar medicamento",
       "deactivate-message": "{name} saldrá del horario diario. Su historial se conserva. ¿Quieres continuar?",
-      "deactivated": "Se desactivó {name}."
+      "deactivated": "Se desactivó {name}.",
+      "saved": "{name} guardado.",
+      "name-placeholder": "Escribe o elige un medicamento",
+      "dosage-help": "Elige una dosis o escribe un número y su unidad, por ejemplo 50 mg.",
+      "first-dose": "Primera toma",
+      "custom-frequency": "Frecuencia (opcional)",
+      "custom-frequency-placeholder": "Por ejemplo: lunes y jueves",
+      "no-times": "Aún no hay horas. Agrega al menos una.",
+      "new-time": "Nueva hora",
+      "quick-instructions": "Indicaciones rápidas",
+      "suspend": "Suspender tratamiento",
+      "suspend-for": "Suspender el tratamiento con {name}",
+      "suspend-header": "Suspender tratamiento",
+      "suspend-message": "{name} dejará de aparecer en el horario diario. El historial de dosis se conserva y puedes volver a activarlo cuando quieras. ¿Quieres continuar?",
+      "suspended": "Se suspendió el tratamiento con {name}.",
+      "suspended-title": "Tratamientos suspendidos ({count})",
+      "suspended-help": "No aparecen en el horario diario. Su historial clínico se conserva.",
+      "reactivate": "Reactivar",
+      "reactivate-for": "Reactivar el tratamiento con {name}",
+      "reactivated": "{name} volvió al horario diario."
     },
     "records": {
-      "title": "Exámenes y resultados",
-      "heading": "Registros clínicos",
-      "subtitle": "Exámenes y citas médicas de {name}.",
+      "title": "Exámenes y citas",
+      "heading": "Exámenes y citas",
+      "subtitle": "Resultados, evidencias y citas médicas de {name}.",
       "section": "Tipo de registro",
       "exams": "Exámenes",
       "appointments": "Citas",
@@ -354,7 +444,15 @@
         "total": "Exámenes registrados",
         "recent": "Resultados en los últimos 30 días",
         "pending": "Resultados pendientes"
-      }
+      },
+      "quick-dates": "Fechas rápidas",
+      "tomorrow-nine": "Mañana 09:00",
+      "in-a-week": "En una semana",
+      "attach-file": "Adjuntar foto o PDF (opcional)",
+      "choose-file": "Elegir archivo",
+      "evidence-failed": "El examen {name} se guardó, pero no pudimos guardar el archivo. Puedes reintentarlo ahora o adjuntarlo después desde la columna Evidencias.",
+      "no-exams": "Aún no hay exámenes registrados.",
+      "no-appointments": "Aún no hay citas registradas."
     },
     "exam-categories": {
       "Laboratory": "Laboratorio",
@@ -382,7 +480,39 @@
       "invalid-appointment": "Completa la especialidad y la fecha.",
       "invalid-exam": "Escribe el nombre del examen.",
       "forbidden": "No tienes permiso para ver o cambiar los registros de este adulto mayor.",
-      "invalid-data": "Hay datos no válidos. Revisa los valores y la fecha, que no puede ser futura."
+      "invalid-data": "Hay datos no válidos. Revisa los valores y la fecha, que no puede ser futura.",
+      "conflict": "No se pudo guardar: el registro ya existe o ya no permite ese cambio de estado."
+    },
+    "validation": {
+      "times-required": "Agrega al menos un horario.",
+      "time-format": "Usa horas válidas, por ejemplo 8:00 o 20:30.",
+      "description-min": "Escribe al menos 3 caracteres.",
+      "out-of-range": "Debe estar entre {min} y {max} {unit}.",
+      "systolic-greater": "La sistólica debe ser mayor que la diastólica.",
+      "one-value": "Ingresa al menos un valor.",
+      "future-date": "Elige una fecha y hora futuras.",
+      "pressure-pair": "Ingresa la sistólica y la diastólica."
+    },
+    "frequencies": {
+      "every-24h": "Cada 24 horas",
+      "every-12h": "Cada 12 horas",
+      "every-8h": "Cada 8 horas",
+      "every-6h": "Cada 6 horas",
+      "bedtime": "Antes de dormir",
+      "custom": "Horario personalizado"
+    },
+    "getting-started": {
+      "title": "Primeros pasos",
+      "progress": "{done} de {total}",
+      "done": "Hecho",
+      "pending": "Pendiente",
+      "go": "Ir",
+      "steps": {
+        "profile": "Completa tu perfil",
+        "patient": "Registra a tu paciente",
+        "medication": "Agrega un medicamento",
+        "family": "Invita a un familiar"
+      }
     }
   },
   "asset-management": {
@@ -410,7 +540,8 @@
       "recent-exams": "Exámenes recientes",
       "caregiver": "Cuidadora responsable",
       "call": "Llamar a {name}",
-      "disclaimer": "Resumen generado por Vitalita con los registros de la cuidadora. No reemplaza una evaluación médica."
+      "disclaimer": "Resumen generado por Vitalita con los registros de la cuidadora. No reemplaza una evaluación médica.",
+      "print": "Imprimir"
     },
     "errors": {
       "load": "No pudimos cargar las evidencias.",
@@ -419,7 +550,10 @@
       "upload": "No pudimos subir el archivo. Inténtalo de nuevo.",
       "local-size": "Sin Cloudinary configurado, los archivos deben pesar menos de 1 MB.",
       "plan-pdf": "Tu plan muestra el resumen en pantalla. La exportación a PDF está incluida en los planes Pro y Agencia.",
-      "pdf": "No pudimos generar el PDF."
+      "pdf": "No pudimos generar el PDF.",
+      "invalid-data": "El archivo no es válido para este adulto mayor. Súbelo de nuevo.",
+      "forbidden": "No tienes permiso para adjuntar evidencias a los exámenes de este adulto mayor.",
+      "duplicated-evidence": "Este archivo ya está adjunto a este examen."
     }
   },
   "dashboard": {
@@ -436,7 +570,7 @@
       "emergency-hint": "Abre la información para compartir en una clínica."
     },
     "history": {
-      "title": "Historial del paciente",
+      "title": "Historial",
       "subtitle": "Todos los registros del seguimiento en un solo lugar.",
       "filters": "Filtros del historial",
       "keyword": "Palabra clave",
@@ -465,8 +599,8 @@
   "planning": {
     "calendar": {
       "title": "Calendario",
-      "heading": "Agenda de {name}",
-      "subtitle": "Citas médicas, terapias y recordatorios de cuidado.",
+      "heading": "Calendario",
+      "subtitle": "Citas, terapias y recordatorios de {name}.",
       "previous": "Mes anterior",
       "next": "Mes siguiente",
       "today": "Hoy",
@@ -491,7 +625,10 @@
       "saved": "Recordatorio programado.",
       "overdue": "Vencido",
       "mark-reviewed": "Marcar como revisado",
-      "review": "Marcar {name} como revisado"
+      "review": "Marcar {name} como revisado",
+      "templates": "Textos rápidos",
+      "quick-times": "Horas rápidas",
+      "reviewed": "Recordatorio marcado como revisado."
     },
     "notifications": {
       "title": "Notificaciones",
@@ -515,7 +652,20 @@
       "load": "No pudimos cargar los recordatorios.",
       "save": "No pudimos guardar el recordatorio.",
       "empty-message": "Escribe el detalle del recordatorio.",
-      "past-date": "Elige una fecha y hora futuras."
+      "past-date": "Elige una fecha y hora futuras.",
+      "forbidden": "No tienes permiso para ver o cambiar los recordatorios o avisos de este adulto mayor.",
+      "invalid-data": "Hay datos no válidos. Revisa el detalle y la fecha, que no puede estar en el pasado.",
+      "conflict": "Este recordatorio o aviso ya está en un estado final y no se puede cambiar."
+    },
+    "templates": {
+      "give": "Dar {name}"
+    },
+    "quick-times": {
+      "in-15-min": "En 15 min",
+      "in-30-min": "En 30 min",
+      "in-1-hour": "En 1 h",
+      "in-3-hours": "En 3 h",
+      "tomorrow-eight": "Mañana 08:00"
     }
   },
   "subscriptions": {
@@ -539,7 +689,9 @@
       "choose": "Elegir plan",
       "included": "Incluido",
       "not-included": "No incluido",
-      "does-not-fit": "Gestionas {count} adultos mayores y este plan permite {max}."
+      "does-not-fit": "Gestionas {count} adultos mayores y este plan permite {max}.",
+      "upgrade-to": "Mejorar a {plan}",
+      "view-plans": "Ver planes"
     },
     "features": {
       "older-adults": "Hasta {count} adultos mayores",
@@ -588,7 +740,9 @@
       "usage": "Uso del plan",
       "older-adults-usage": "{count} de {max} adultos mayores",
       "payments": "Historial de pagos",
-      "no-payments": "Aún no hay pagos."
+      "no-payments": "Aún no hay pagos.",
+      "compare-title": "Planes disponibles",
+      "compare-subtitle": "Compara los beneficios y mejora tu plan cuando lo necesites."
     },
     "status": {
       "Active": "Activa",

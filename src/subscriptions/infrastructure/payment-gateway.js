@@ -55,7 +55,7 @@ export class PaymentGateway {
                 settings: {title, currency: 'PEN', amount: amountInCents},
                 client: {email},
                 options: {lang, installments: false, modal: true, paymentMethods: {tarjeta: true, yape: true}},
-                appearance: {menuType: 'sidebar', defaultStyle: {bannerColor: '#0F766E', buttonBackground: '#0F766E', priceColor: '#0F766E'}}
+                appearance: {menuType: 'sidebar', defaultStyle: {bannerColor: '#0B6B63', buttonBackground: '#0B6B63', priceColor: '#0B6B63'}}
             });
             culqi.culqi = () => {
                 if (culqi.token) {

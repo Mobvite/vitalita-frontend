@@ -44,5 +44,5 @@ onMounted(async () => {
 
 <style scoped>
 .patient-card { background: var(--vt-mint); border-radius: 12px; padding: 0.9rem; margin-top: 1rem; }
-.patient-label { margin: 0 0 0.4rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; color: var(--vt-primary); text-transform: uppercase; }
+.patient-label { margin: 0 0 0.4rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em; color: var(--vt-primary); }
 </style>

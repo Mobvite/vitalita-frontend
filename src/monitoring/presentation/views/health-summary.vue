@@ -3,9 +3,11 @@ import {computed, ref} from "vue";
 import {useMonitoringData} from "../../../shared/presentation/composables/use-monitoring-data.js";
 import {useDateFormat} from "../../../shared/presentation/composables/use-date-format.js";
 import VitalSignCard from "../components/vital-sign-card.vue";
+import ProfileAvatar from "../../../profiles/presentation/components/profile-avatar.vue";
 import HeartRateTrend from "../components/heart-rate-trend.vue";
 import VitalSignsDialog from "../components/vital-signs-dialog.vue";
 import MedicationSchedule from "../components/medication-schedule.vue";
+import GettingStarted from "../components/getting-started.vue";
 import UpcomingReminders from "../../../planning/presentation/components/upcoming-reminders.vue";
 import {featureFlags} from "../../../shared/infrastructure/feature-flags.js";
 
@@ -24,25 +26,39 @@ const today = computed(() => formatDate(new Date(), {weekday: 'long', day: 'nume
 
 <template>
   <section aria-labelledby="summary-title">
-    <div class="flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
-      <div>
-        <h2 id="summary-title" class="vt-page-title">
-          {{ $t(greetingKey, {name: profilesStore.caregiverProfile?.firstName ?? ''}) }}
-        </h2>
+    <div class="vt-page-header mb-4">
+      <div class="min-w-0">
+        <h1 id="summary-title" class="vt-page-title vt-page-title--keep">
+          {{ $t(greetingKey, {name: profilesStore.caregiverProfile?.fullName ?? ''}) }}
+        </h1>
         <p class="vt-page-subtitle">{{ $t('monitoring.summary.subtitle') }}</p>
+        <p class="summary-date"><i class="pi pi-calendar" aria-hidden="true"/> <time>{{ today }}</time></p>
       </div>
-      <div class="flex align-items-center gap-2">
-        <span class="vt-chip">{{ today }}</span>
-        <pv-button :label="$t('monitoring.vitals.title')" icon="pi pi-heart" :disabled="!patient" @click="vitalsVisible = true"/>
-      </div>
+      <pv-button :label="$t('monitoring.vitals.title')" icon="pi pi-heart" class="white-space-nowrap" :disabled="!patient"
+                 @click="vitalsVisible = true"/>
     </div>
 
-    <p v-if="!patient && !profilesStore.isLoading" class="vt-card text-600">{{ $t('profiles.selector.register-first') }}</p>
+    <getting-started v-if="iamStore.isCaregiver" class="mb-3"/>
+
+    <div v-if="!patient && !profilesStore.isLoading" class="vt-card vt-empty">
+      <i class="pi pi-user-plus" aria-hidden="true"/>
+      <p>{{ $t('profiles.selector.register-first') }}</p>
+      <router-link v-if="iamStore.isCaregiver" :to="{name: 'profiles-older-adult-new'}" class="p-button p-component empty-link">
+        <i class="pi pi-plus" aria-hidden="true"/> {{ $t('profiles.older-adults.new') }}
+      </router-link>
+    </div>
+
+    <div v-else-if="!patient" class="grid" aria-busy="true">
+      <div class="col-12 xl:col-8 flex flex-column gap-3">
+        <pv-skeleton height="6rem"/><pv-skeleton height="12rem"/>
+      </div>
+      <div class="col-12 xl:col-4 flex flex-column gap-3"><pv-skeleton height="14rem"/></div>
+    </div>
 
     <div v-else class="grid">
       <div class="col-12 xl:col-8 flex flex-column gap-3">
         <article class="vt-card flex align-items-center gap-3" aria-live="polite">
-          <pv-avatar :label="patient?.initials" size="xlarge" shape="circle" class="patient-avatar" aria-hidden="true"/>
+          <profile-avatar :photo-url="patient?.photoUrl" :initials="patient?.initials" size="xlarge" class="patient-avatar"/>
           <div>
             <h3 class="text-xl">{{ patient?.fullName }}</h3>
             <p class="m-0 text-sm text-600">
@@ -53,22 +69,26 @@ const today = computed(() => formatDate(new Date(), {weekday: 'long', day: 'nume
               <span v-if="monitoringStore.latestDailyReport" class="vt-chip">
                 {{ $t(`monitoring.conditions.${monitoringStore.latestDailyReport.generalCondition}`) }}
               </span>
-              <span v-if="monitoringStore.latestDailyReport" class="vt-chip vt-chip--info">
+              <span v-if="monitoringStore.latestDailyReport" class="vt-chip">
                 {{ $t('monitoring.summary.last-report', {date: formatDate(monitoringStore.latestDailyReport.reportDate)}) }}
               </span>
             </div>
           </div>
         </article>
 
-        <div class="grid">
-          <div class="col-12 md:col-4">
-            <vital-sign-card type="HeartRate" icon="pi pi-heart-fill" tone="red" :sign="monitoringStore.latestVitalSigns.HeartRate"/>
+        <!-- Phones: two compact columns and blood pressure at full width; 3 columns from 768 px -->
+        <div class="grid vital-grid">
+          <div class="col-6 md:col-4">
+            <vital-sign-card type="HeartRate" icon="pi pi-heart-fill" :sign="monitoringStore.latestVitalSigns.HeartRate"
+                             @register="vitalsVisible = true"/>
+          </div>
+          <div class="col-6 md:col-4">
+            <vital-sign-card type="Temperature" icon="pi pi-sun" :sign="monitoringStore.latestVitalSigns.Temperature"
+                             @register="vitalsVisible = true"/>
           </div>
           <div class="col-12 md:col-4">
-            <vital-sign-card type="Temperature" icon="pi pi-sun" tone="orange" :sign="monitoringStore.latestVitalSigns.Temperature"/>
-          </div>
-          <div class="col-12 md:col-4">
-            <vital-sign-card type="BloodPressure" icon="pi pi-gauge" tone="blue" :sign="monitoringStore.latestVitalSigns.BloodPressure"/>
+            <vital-sign-card type="BloodPressure" icon="pi pi-gauge" :sign="monitoringStore.latestVitalSigns.BloodPressure"
+                             @register="vitalsVisible = true"/>
           </div>
         </div>
 
@@ -102,7 +122,7 @@ const today = computed(() => formatDate(new Date(), {weekday: 'long', day: 'nume
           <div v-if="monitoringStore.nextAppointment" class="flex align-items-center gap-3">
             <div class="date-badge" aria-hidden="true">
               <span class="text-2xl font-bold">{{ new Date(monitoringStore.nextAppointment.scheduledAt).getDate() }}</span>
-              <span class="text-xs uppercase">{{ formatDate(monitoringStore.nextAppointment.scheduledAt, {month: 'short'}) }}</span>
+              <span class="text-xs">{{ formatDate(monitoringStore.nextAppointment.scheduledAt, {month: 'short'}) }}</span>
             </div>
             <div>
               <p class="m-0 font-semibold">{{ monitoringStore.nextAppointment.specialty }}</p>
@@ -127,9 +147,11 @@ const today = computed(() => formatDate(new Date(), {weekday: 'long', day: 'nume
 </template>
 
 <style scoped>
-.patient-avatar { background: var(--vt-mint); color: var(--vt-primary); font-weight: 700; }
+.patient-avatar { background: var(--vt-mint) !important; color: var(--vt-primary) !important; font-weight: 700; }
 .date-badge {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   width: 4rem; height: 4rem; border-radius: 12px; background: var(--vt-primary); color: #fff;
 }
+.summary-date { margin: 0.35rem 0 0; font-size: 0.85rem; color: var(--vt-text-secondary); text-transform: none; }
+.summary-date::first-letter { text-transform: uppercase; }
 </style>
