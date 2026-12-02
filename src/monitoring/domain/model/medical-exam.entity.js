@@ -25,6 +25,18 @@ export class MedicalExam {
         this.status = status;
     }
 
+    /**
+     * Checks every field and returns the i18n key of the error of each invalid one.
+     * A completed exam needs its result summary, like the API asks.
+     * @returns {{examType?: string, resultSummary?: string}} Errors by field; empty when valid.
+     */
+    validate() {
+        const errors = {};
+        if (this.examType.trim() === '') errors.examType = 'iam.validation.required';
+        if (this.status === 'Completed' && this.resultSummary.trim() === '') errors.resultSummary = 'iam.validation.required';
+        return errors;
+    }
+
     /** @returns {boolean} True while the result is missing. */
     isPending() {
         return this.status !== 'Completed';

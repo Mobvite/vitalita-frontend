@@ -12,6 +12,18 @@ const store = usePlanningStore();
 const monitoringStore = useMonitoringStore();
 const {formatDateTime} = useDateFormat();
 const dialogVisible = ref(false);
+/** Reminder whose review is being saved, so its button shows a spinner and ignores a second click. */
+const reviewingId = ref(null);
+
+async function markReviewed(reminder) {
+  if (reviewingId.value !== null) return;
+  reviewingId.value = reminder.id;
+  try {
+    await store.markReminderReviewed(reminder);
+  } finally {
+    reviewingId.value = null;
+  }
+}
 
 const visibleReminders = computed(() => store.pendingReminders.slice(0, props.limit));
 
@@ -45,7 +57,8 @@ watch(() => monitoringStore.olderAdultId, load);
         </div>
         <pv-button v-if="iamStore.isCaregiver" icon="pi pi-check" text rounded size="small"
                    :aria-label="$t('planning.reminders.review', {name: reminder.message})"
-                   v-tooltip.left="$t('planning.reminders.mark-reviewed')" @click="store.markReminderReviewed(reminder)"/>
+                   v-tooltip.left="$t('planning.reminders.mark-reviewed')" :loading="reviewingId === reminder.id"
+                   @click="markReviewed(reminder)"/>
       </li>
     </ul>
     <pv-button v-if="iamStore.isCaregiver" :label="$t('planning.reminders.new')" icon="pi pi-plus" class="w-full mt-3"

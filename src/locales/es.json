@@ -133,7 +133,8 @@
       "archive-for": "Archivar a {name}",
       "archive-header": "Archivar adulto mayor",
       "archive-message": "{name} saldrá de tu lista y el seguimiento termina. Los registros se conservan. ¿Quieres continuar?",
-      "archived": "Se archivó a {name}."
+      "archived": "Se archivó a {name}.",
+      "selected": "Paciente seleccionado"
     },
     "older-adult-form": {
       "new-title": "Registrar adulto mayor",
@@ -201,7 +202,10 @@
       "copy-link": "Copiar enlace",
       "copied": "Enlace copiado",
       "share-whatsapp": "Compartir por WhatsApp",
-      "whatsapp-message": "Hola, te invito a seguir el cuidado de tu familiar en Vitalita: {link}"
+      "whatsapp-message": "Hola, {caregiver} te invitó a Vitalita para seguir la salud de {olderAdult}. Regístrate aquí: {link} · Código: {code} (vence el {date})",
+      "your-caregiver": "tu cuidadora",
+      "your-relative": "tu familiar",
+      "copy-failed": "No pudimos copiar el enlace. Cópialo manualmente:"
     },
     "caregiver": {
       "title": "Perfil profesional",
@@ -321,7 +325,8 @@
       "deactivate-for": "Desactivar {name}",
       "deactivate-header": "Desactivar medicamento",
       "deactivate-message": "{name} saldrá del horario diario. Su historial se conserva. ¿Quieres continuar?",
-      "deactivated": "Se desactivó {name}."
+      "deactivated": "Se desactivó {name}.",
+      "saved": "{name} guardado."
     },
     "records": {
       "title": "Exámenes y resultados",
@@ -384,6 +389,14 @@
       "forbidden": "No tienes permiso para ver o cambiar los registros de este adulto mayor.",
       "invalid-data": "Hay datos no válidos. Revisa los valores y la fecha, que no puede ser futura.",
       "conflict": "No se pudo guardar: el registro ya existe o ya no permite ese cambio de estado."
+    },
+    "validation": {
+      "times-required": "Agrega al menos un horario.",
+      "time-format": "Usa horas válidas, por ejemplo 8:00 o 20:30.",
+      "description-min": "Escribe al menos 3 caracteres.",
+      "out-of-range": "Debe estar entre {min} y {max} {unit}.",
+      "systolic-greater": "La sistólica debe ser mayor que la diastólica.",
+      "one-value": "Ingresa al menos un valor."
     }
   },
   "asset-management": {

@@ -133,7 +133,8 @@
       "archive-for": "Archive {name}",
       "archive-header": "Archive older adult",
       "archive-message": "{name} will leave your list and the follow-up ends. The records are kept. Do you want to continue?",
-      "archived": "{name} was archived."
+      "archived": "{name} was archived.",
+      "selected": "Selected patient"
     },
     "older-adult-form": {
       "new-title": "Register older adult",
@@ -201,7 +202,10 @@
       "copy-link": "Copy link",
       "copied": "Link copied",
       "share-whatsapp": "Share on WhatsApp",
-      "whatsapp-message": "Hi, I invite you to follow the care of your family member in Vitalita: {link}"
+      "whatsapp-message": "Hi, {caregiver} invited you to Vitalita to follow the health of {olderAdult}. Sign up here: {link} · Code: {code} (expires on {date})",
+      "your-caregiver": "your caregiver",
+      "your-relative": "your relative",
+      "copy-failed": "We could not copy the link. Copy it by hand:"
     },
     "caregiver": {
       "title": "Professional profile",
@@ -321,7 +325,8 @@
       "deactivate-for": "Deactivate {name}",
       "deactivate-header": "Deactivate medication",
       "deactivate-message": "{name} will leave the daily schedule. Its history is kept. Do you want to continue?",
-      "deactivated": "{name} was deactivated."
+      "deactivated": "{name} was deactivated.",
+      "saved": "{name} saved."
     },
     "records": {
       "title": "Exams and results",
@@ -384,6 +389,14 @@
       "forbidden": "You do not have permission to see or change the records of this older adult.",
       "invalid-data": "Some data is not valid. Check the values and the date, which cannot be in the future.",
       "conflict": "It could not be saved: the record already exists or no longer allows that status change."
+    },
+    "validation": {
+      "times-required": "Add at least one time.",
+      "time-format": "Use valid times, for example 8:00 or 20:30.",
+      "description-min": "Write at least 3 characters.",
+      "out-of-range": "It must be between {min} and {max} {unit}.",
+      "systolic-greater": "The systolic must be higher than the diastolic.",
+      "one-value": "Enter at least one value."
     }
   },
   "asset-management": {

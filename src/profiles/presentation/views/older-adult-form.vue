@@ -8,6 +8,7 @@ import useProfilesStore from "../../application/profiles.store.js";
 import {OlderAdult} from "../../domain/model/older-adult.entity.js";
 import {FamilyRelationship} from "../../domain/model/family-relationship.js";
 import TagListInput from "../components/tag-list-input.vue";
+import {useSubmitGuard} from "../../../shared/presentation/composables/use-submit-guard.js";
 
 const {t} = useI18n();
 const route = useRoute();
@@ -15,6 +16,7 @@ const router = useRouter();
 const toast = useToast();
 const iamStore = useIamStore();
 const store = useProfilesStore();
+const {isSubmitting, guard} = useSubmitGuard();
 
 const isEdit = computed(() => route.name === 'profiles-older-adult-edit');
 const bloodTypes = ['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'];
@@ -63,7 +65,7 @@ function toIsoDate(date) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
-async function save() {
+const save = () => guard(async () => {
   form.submitted = true;
   if (Object.values(invalid.value).some(Boolean)) return;
   const current = isEdit.value ? store.getOlderAdultById(route.params.id) : null;
@@ -81,7 +83,7 @@ async function save() {
     toast.add({severity: 'success', summary: t('profiles.older-adult-form.saved'), life: 3000});
     await router.push({name: 'profiles-older-adults'});
   }
-}
+});
 </script>
 
 <template>
@@ -165,7 +167,7 @@ async function save() {
 
     <div class="flex justify-content-end gap-2">
       <pv-button :label="$t('common.cancel')" text severity="secondary" @click="router.back()"/>
-      <pv-button type="submit" :label="$t('common.save')" icon="pi pi-check"/>
+      <pv-button type="submit" :label="$t('common.save')" icon="pi pi-check" :loading="isSubmitting"/>
     </div>
   </form>
 </template>

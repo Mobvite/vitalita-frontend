@@ -1,5 +1,5 @@
 <script setup>
-import {computed, ref} from "vue";
+import {computed, ref, watch} from "vue";
 import {useI18n} from "vue-i18n";
 import {useToast} from "primevue";
 import useAssetManagementStore from "../../application/asset-management.store.js";
@@ -21,8 +21,11 @@ const description = ref('');
 const isDragging = ref(false);
 const items = computed(() => props.exam ? store.getEvidencesForExam(props.exam.id) : []);
 
+watch(visible, (open) => { if (open) store.errors = []; });
+
 async function upload(file) {
-  if (!file || !props.exam) return;
+  // The store keeps isUploading while a file goes up, so a second file waits for the first one.
+  if (!file || !props.exam || store.isUploading) return;
   const saved = await store.attachEvidence({olderAdultId: props.olderAdultId, examId: props.exam.id, file, description: description.value});
   if (saved) {
     toast.add({severity: 'success', summary: t('asset-management.evidence.saved'), life: 3000});

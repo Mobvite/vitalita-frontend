@@ -28,6 +28,7 @@ const emailInvalid = computed(() => form.submitted && !Email.isValid(form.email)
 const passwordInvalid = computed(() => form.submitted && !form.password);
 
 function performSignIn() {
+  if (store.isLoading) return;
   form.submitted = true;
   if (emailInvalid.value || passwordInvalid.value) return;
   const command = new SignInCommand({email: form.email.trim().toLowerCase(), password: form.password, role: form.role});

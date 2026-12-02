@@ -35,6 +35,8 @@ const invalid = computed(() => ({
 const cancelsPaidPlan = computed(() => Boolean(plan.value) && !plan.value.isPaid() && store.currentPlan.isPaid());
 
 async function pay() {
+  // The buttons show :loading while the store processes; this also stops a second Enter.
+  if (store.isProcessing) return;
   if (cancelsPaidPlan.value && !confirmingDowngrade.value) {
     confirmingDowngrade.value = true;
     return;

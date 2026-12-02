@@ -80,8 +80,16 @@ const usePlanningStore = defineStore('planning', () => {
      * In the Vitalita API this will react to AppointmentScheduled and ExamRegistered.
      * @param {number} userId - Caregiver that receives the reminders.
      */
-    async function syncAutomaticReminders(userId) {
-        if (!featureFlags.planning) return;
+    /** Sync that is running; the next one waits for it, so two syncs never create the same reminder. */
+    let runningSync = Promise.resolve();
+
+    function syncAutomaticReminders(userId) {
+        if (!featureFlags.planning) return Promise.resolve();
+        runningSync = runningSync.then(() => runAutomaticReminders(userId));
+        return runningSync;
+    }
+
+    async function runAutomaticReminders(userId) {
         const monitoring = useMonitoringStore();
         const hasReminder = (type, recordId) => reminders.value.some(reminder =>
             reminder.type === type && reminder.relatedRecordId === recordId && reminder.status !== 'Cancelled');

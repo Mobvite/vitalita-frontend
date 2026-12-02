@@ -27,6 +27,17 @@ export class DailyReport {
         this.observations = observations;
     }
 
+    /**
+     * Checks every field and returns the i18n key of the error of each invalid one.
+     * @returns {{mood?: string, observations?: string}} Errors by field; empty when valid.
+     */
+    validate() {
+        const errors = {};
+        if (!Object.values(Mood).includes(this.mood)) errors.mood = 'iam.validation.required';
+        if (this.observations.trim() === '') errors.observations = 'iam.validation.required';
+        return errors;
+    }
+
     /** @returns {boolean} True when the report has the required information (US13). */
     isComplete() {
         return Object.values(Mood).includes(this.mood) && this.observations.trim() !== '';

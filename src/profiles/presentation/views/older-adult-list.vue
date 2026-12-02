@@ -80,7 +80,6 @@ onMounted(() => store.initialize(iamStore.currentUserId, iamStore.isCaregiver));
                 · {{ $t('profiles.fields.blood-type') }} {{ olderAdult.bloodType || '—' }}
               </p>
             </div>
-            <span v-if="olderAdult.id === careContext.selectedOlderAdultId" class="vt-chip">{{ $t('profiles.older-adults.active') }}</span>
           </div>
           <div>
             <p class="m-0 text-xs font-semibold text-600 mb-1">{{ $t('profiles.fields.allergies') }}</p>
@@ -90,8 +89,10 @@ onMounted(() => store.initialize(iamStore.currentUserId, iamStore.isCaregiver));
             </div>
           </div>
           <div class="flex gap-2 mt-auto">
-            <pv-button :label="$t('profiles.older-adults.select')" size="small" outlined
-                       :disabled="olderAdult.id === careContext.selectedOlderAdultId"
+            <span v-if="olderAdult.id === careContext.selectedOlderAdultId" class="vt-chip selected-chip">
+              <i class="pi pi-check-circle" aria-hidden="true"/> {{ $t('profiles.older-adults.selected') }}
+            </span>
+            <pv-button v-else :label="$t('profiles.older-adults.select')" size="small" outlined
                        @click="careContext.selectOlderAdult(olderAdult.id)"/>
             <pv-button :label="$t('common.edit')" icon="pi pi-pencil" size="small" text
                        @click="router.push({name: 'profiles-older-adult-edit', params: {id: olderAdult.id}})"/>
@@ -108,4 +109,5 @@ onMounted(() => store.initialize(iamStore.currentUserId, iamStore.isCaregiver));
 <style scoped>
 .patient-avatar { background: var(--vt-mint); color: var(--vt-primary); font-weight: 700; }
 .selected-card { border-color: var(--vt-secondary); box-shadow: 0 0 0 2px var(--vt-mint); }
+.selected-chip { display: inline-flex; align-items: center; gap: 0.35rem; }
 </style>

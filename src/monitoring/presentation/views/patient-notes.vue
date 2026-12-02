@@ -8,6 +8,8 @@ import {CareActivity} from "../../domain/model/care-activity.entity.js";
 import {CareActivityType} from "../../domain/model/care-activity-type.js";
 import DailyReportDialog from "../components/daily-report-dialog.vue";
 import {featureFlags} from "../../../shared/infrastructure/feature-flags.js";
+import {useSubmitGuard} from "../../../shared/presentation/composables/use-submit-guard.js";
+import FieldError from "../../../shared/presentation/components/field-error.vue";
 
 const {t} = useI18n();
 const toast = useToast();
@@ -19,6 +21,9 @@ const filter = ref('All');
 const first = ref(0);
 const reportVisible = ref(false);
 const note = reactive({activityType: CareActivityType.OBSERVATION, description: ''});
+/** Errors of the note, by field. */
+const fieldErrors = ref({});
+const {isSubmitting, guard} = useSubmitGuard();
 
 const typeOptions = computed(() => Object.values(CareActivityType)
     .map(value => ({label: t(`monitoring.activity-types.${value}`), value})));
@@ -31,16 +36,19 @@ const notesToday = computed(() => monitoringStore.careActivities
 const dosesGiven = computed(() => monitoringStore.todayDoses.filter(dose => dose.given).length);
 const typeColor = {Observation: 'teal', Medication: 'orange', Feeding: 'blue', Symptom: 'red', Therapy: 'purple'};
 
-async function saveNote() {
+const saveNote = () => guard(async () => {
   const activity = new CareActivity({
-    ...note, olderAdultId: profilesStore.selectedOlderAdult?.id, recordedByUserId: iamStore.currentUserId
+    ...note, description: note.description.trim(), olderAdultId: profilesStore.selectedOlderAdult?.id,
+    recordedByUserId: iamStore.currentUserId
   });
+  fieldErrors.value = activity.validate();
+  if (Object.keys(fieldErrors.value).length > 0) return;
   if (await monitoringStore.addCareActivity(activity)) {
     toast.add({severity: 'success', summary: t('monitoring.notes.saved'), life: 3000});
     note.description = '';
     first.value = 0;
   }
-}
+});
 </script>
 
 <template>
@@ -58,12 +66,14 @@ async function saveNote() {
           </div>
           <label for="note-description" class="sr-only">{{ $t('monitoring.notes.placeholder') }}</label>
           <pv-textarea id="note-description" v-model="note.description" rows="3" auto-resize
-                       :placeholder="$t('monitoring.notes.placeholder')" aria-required="true"/>
+                       :placeholder="$t('monitoring.notes.placeholder')" aria-required="true"
+                       :invalid="Boolean(fieldErrors.description)" aria-describedby="note-description-error"/>
+          <field-error id="note-description-error" :error="fieldErrors.description"/>
           <div aria-live="polite">
             <pv-message v-for="error in monitoringStore.errors" :key="error" severity="error">{{ $t(error) }}</pv-message>
           </div>
           <div class="flex justify-content-end">
-            <pv-button type="submit" :label="$t('monitoring.notes.save')" icon="pi pi-check"/>
+            <pv-button type="submit" :label="$t('monitoring.notes.save')" icon="pi pi-check" :loading="isSubmitting"/>
           </div>
         </form>
 

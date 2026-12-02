@@ -28,6 +28,7 @@ const invalid = computed(() => ({
 }));
 
 async function performSignUp() {
+  if (store.isLoading) return;
   form.submitted = true;
   if (Object.values(invalid.value).some(Boolean)) return;
   const user = await store.signUpAndSignIn(new SignUpCommand(form));
