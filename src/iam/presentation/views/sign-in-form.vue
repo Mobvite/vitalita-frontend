@@ -7,6 +7,7 @@ import {SignInCommand} from "../../domain/model/sign-in.command.js";
 import {UserRole} from "../../domain/model/user-role.js";
 import {Email} from "../../../shared/domain/model/email.js";
 import AuthBrandPanel from "../components/auth-brand-panel.vue";
+import LanguageSwitcher from "../../../shared/presentation/components/language-switcher.vue";
 
 const {t} = useI18n();
 const route = useRoute();
@@ -37,9 +38,10 @@ function performSignIn() {
 </script>
 
 <template>
-  <main class="grid m-0 min-h-screen">
-    <div class="col-12 lg:col-5 p-0"><auth-brand-panel/></div>
-    <div class="col-12 lg:col-7 flex align-items-start md:align-items-center justify-content-center px-3 py-4 md:p-4 bg-white">
+  <main class="grid m-0 min-h-screen auth-page">
+    <div class="col-12 lg:col-5 p-0 auth-brand-col"><auth-brand-panel/></div>
+    <div class="col-12 lg:col-7 flex align-items-start md:align-items-center justify-content-center px-3 py-4 md:p-4 bg-white auth-form-col">
+      <language-switcher class="auth-language" variant="light"/>
       <form class="w-full auth-form" novalidate @submit.prevent="performSignIn">
         <span class="vt-chip">{{ $t('iam.sign-in.chip') }}</span>
         <h2 class="text-3xl mt-3">{{ $t('iam.sign-in.title') }}</h2>
@@ -87,7 +89,11 @@ function performSignIn() {
 
 <style scoped>
 .auth-form { max-width: 26rem; }
-.role-toggle :deep(.p-togglebutton) { flex: 1; }
+.role-toggle :deep(.p-togglebutton) { flex: 1; white-space: nowrap; }
+/* "Enfermera o cuidadora" stays on one line at 360 px */
+@media (max-width: 420px) {
+  .role-toggle :deep(.p-togglebutton) { font-size: 0.85rem; padding-left: 0.4rem; padding-right: 0.4rem; }
+}
 .security-note {
   background: var(--vt-mint); color: var(--vt-primary);
   border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.85rem; margin-top: 1rem;

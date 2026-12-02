@@ -8,13 +8,12 @@ const features = ['iam.brand.feature-follow-up', 'iam.brand.feature-family', 'ia
   <section class="brand-panel" aria-labelledby="brand-title">
     <div class="brand-top">
       <img src="/brand/vitalita-logo-white.png" alt="Vitalita" class="brand-logo"/>
-      <language-switcher class="mobile-only" variant="inverted"/>
+      <language-switcher class="mobile-only" variant="dark" size="small"/>
     </div>
     <div>
       <span class="brand-chip desktop-only">{{ $t('iam.brand.chip') }}</span>
       <h1 id="brand-title" class="brand-title">{{ $t('iam.brand.title') }}</h1>
       <p class="brand-text desktop-only">{{ $t('iam.brand.text') }}</p>
-      <language-switcher class="mt-4 desktop-only" variant="inverted"/>
     </div>
     <ul class="list-none p-0 m-0 flex-column gap-2 desktop-only features">
       <li v-for="feature in features" :key="feature" class="flex align-items-center gap-2">

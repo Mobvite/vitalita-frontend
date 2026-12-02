@@ -190,3 +190,24 @@ html, body { overflow-x: clip; }
   .p-select { align-items: center; }
   .p-togglebutton, .p-selectbutton .p-togglebutton { min-height: 44px; }
 }
+
+/* ---------- Sign-in and sign-up pages ---------- */
+.auth-page { background: var(--vt-surface); }
+.auth-form-col { position: relative; }
+/* Desktop: language at the top right of the white side, at the height of the logo */
+.auth-language { position: absolute; top: 3.4rem; right: 2rem; z-index: 1; }
+/* Room for the language pill above the form */
+@media (min-width: 992px) { .auth-form-col { padding-top: 6rem !important; } }
+@media (min-width: 769px) and (max-width: 991px) { .auth-form-col { padding-top: 4rem !important; } }
+@media (max-width: 991px) {
+  /* The panel and the form stack: the form takes the rest of the screen, without an empty gray band */
+  .auth-page { flex-direction: column; flex-wrap: nowrap; }
+  .auth-page > .auth-brand-col { flex: 0 0 auto; }
+  .auth-page > .auth-form-col { flex: 1 0 auto; }
+  .auth-language { top: 1rem; right: 1rem; }
+}
+@media (max-width: 768px) {
+  /* Phones: the language goes to the green header */
+  .auth-language { display: none !important; }
+  .auth-form-col { padding-top: 1.25rem !important; }
+}

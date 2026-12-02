@@ -8,6 +8,7 @@ import useProfilesStore from "../../../profiles/application/profiles.store.js";
 import {SignUpCommand} from "../../domain/model/sign-up.command.js";
 import {UserRole} from "../../domain/model/user-role.js";
 import AuthBrandPanel from "../components/auth-brand-panel.vue";
+import LanguageSwitcher from "../../../shared/presentation/components/language-switcher.vue";
 
 const {t} = useI18n();
 const route = useRoute();
@@ -67,9 +68,10 @@ onMounted(checkInvitation);
 </script>
 
 <template>
-  <main class="grid m-0 min-h-screen">
-    <div class="col-12 lg:col-5 p-0"><auth-brand-panel/></div>
-    <div class="col-12 lg:col-7 flex align-items-start md:align-items-center justify-content-center px-3 py-4 md:p-4 bg-white">
+  <main class="grid m-0 min-h-screen auth-page">
+    <div class="col-12 lg:col-5 p-0 auth-brand-col"><auth-brand-panel/></div>
+    <div class="col-12 lg:col-7 flex align-items-start md:align-items-center justify-content-center px-3 py-4 md:p-4 bg-white auth-form-col">
+      <language-switcher class="auth-language" variant="light"/>
       <div class="w-full auth-form">
         <h2 class="text-3xl">{{ $t('iam.family-sign-up.title') }}</h2>
         <p class="vt-page-subtitle mb-4">{{ $t('iam.family-sign-up.subtitle') }}</p>
