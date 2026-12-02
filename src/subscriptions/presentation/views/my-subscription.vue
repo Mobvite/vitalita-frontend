@@ -47,7 +47,7 @@ onMounted(async () => {
   <section aria-labelledby="subscription-title">
     <div class="vt-page-header mb-4">
       <div>
-        <h2 id="subscription-title" class="vt-page-title">{{ $t('subscriptions.mine.title') }}</h2>
+        <h1 id="subscription-title" class="vt-page-title">{{ $t('subscriptions.mine.title') }}</h1>
         <p class="vt-page-subtitle">{{ $t('subscriptions.mine.subtitle') }}</p>
       </div>
       <pv-button :label="$t('subscriptions.mine.change')" icon="pi pi-sync" outlined @click="router.push({name: 'subscriptions-plans'})"/>

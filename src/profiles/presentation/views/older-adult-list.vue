@@ -57,7 +57,7 @@ onMounted(() => store.initialize(iamStore.currentUserId, iamStore.isCaregiver));
   <section aria-labelledby="older-adults-title">
     <div class="vt-page-header mb-4">
       <div>
-        <h2 id="older-adults-title" class="vt-page-title">{{ $t('profiles.older-adults.title') }}</h2>
+        <h1 id="older-adults-title" class="vt-page-title">{{ $t('profiles.older-adults.title') }}</h1>
         <p class="vt-page-subtitle">
           {{ $t('profiles.older-adults.subtitle', {count: store.olderAdultsCount, max: subscriptionsStore.currentPlan.maxOlderAdults}) }}
         </p>

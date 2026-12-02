@@ -91,9 +91,9 @@ const save = () => guard(async () => {
 
 <template>
   <form class="vt-card form-card" novalidate aria-labelledby="older-adult-form-title" @submit.prevent="save">
-    <h2 id="older-adult-form-title" class="vt-page-title">
+    <h1 id="older-adult-form-title" class="vt-page-title">
       {{ $t(isEdit ? 'profiles.older-adult-form.edit-title' : 'profiles.older-adult-form.new-title') }}
-    </h2>
+    </h1>
     <p class="vt-page-subtitle mb-4">{{ $t('profiles.older-adult-form.subtitle') }}</p>
 
     <fieldset class="form-section">

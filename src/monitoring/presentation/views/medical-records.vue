@@ -62,7 +62,7 @@ function openAppointmentOutcome(appointment) { selectedAppointment.value = appoi
   <section aria-labelledby="records-title">
     <div class="vt-page-header mb-4">
       <div>
-        <h2 id="records-title" class="vt-page-title">{{ $t('monitoring.records.heading') }}</h2>
+        <h1 id="records-title" class="vt-page-title">{{ $t('monitoring.records.heading') }}</h1>
         <p class="vt-page-subtitle">{{ $t('monitoring.records.subtitle', {name: profilesStore.selectedOlderAdult?.fullName ?? ''}) }}</p>
       </div>
       <div v-if="iamStore.isCaregiver" class="flex gap-2">

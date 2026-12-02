@@ -27,9 +27,9 @@ const today = computed(() => formatDate(new Date(), {weekday: 'long', day: 'nume
   <section aria-labelledby="summary-title">
     <div class="vt-page-header mb-4">
       <div class="min-w-0">
-        <h2 id="summary-title" class="vt-page-title">
+        <h1 id="summary-title" class="vt-page-title vt-page-title--keep">
           {{ $t(greetingKey, {name: profilesStore.caregiverProfile?.fullName ?? ''}) }}
-        </h2>
+        </h1>
         <p class="vt-page-subtitle">{{ $t('monitoring.summary.subtitle') }}</p>
         <p class="summary-date"><i class="pi pi-calendar" aria-hidden="true"/> <time>{{ today }}</time></p>
       </div>

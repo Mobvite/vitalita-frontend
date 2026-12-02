@@ -44,8 +44,8 @@ function isSelected(date) {
   <section aria-labelledby="calendar-title">
     <div class="vt-page-header mb-4">
       <div>
-        <h2 id="calendar-title" class="vt-page-title">{{ $t('planning.calendar.heading', {name: profilesStore.selectedOlderAdult?.fullName ?? ''}) }}</h2>
-        <p class="vt-page-subtitle">{{ $t('planning.calendar.subtitle') }}</p>
+        <h1 id="calendar-title" class="vt-page-title">{{ $t('planning.calendar.heading', {name: profilesStore.selectedOlderAdult?.fullName ?? ''}) }}</h1>
+        <p class="vt-page-subtitle">{{ $t('planning.calendar.subtitle', {name: profilesStore.selectedOlderAdult?.fullName ?? ''}) }}</p>
       </div>
       <pv-button v-if="iamStore.isCaregiver" :label="$t('planning.reminders.new')" icon="pi pi-plus"
                  :disabled="!profilesStore.selectedOlderAdult" @click="dialogVisible = true"/>

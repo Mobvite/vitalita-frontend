@@ -65,7 +65,7 @@ watch(() => careContext.selectedOlderAdultId, load);
   <section aria-labelledby="emergency-title">
     <div class="vt-page-header mb-4">
       <div>
-        <h2 id="emergency-title" class="vt-page-title">{{ $t('asset-management.emergency.title') }}</h2>
+        <h1 id="emergency-title" class="vt-page-title">{{ $t('asset-management.emergency.title') }}</h1>
         <p class="vt-page-subtitle">{{ $t('asset-management.emergency.subtitle') }}</p>
       </div>
       <div class="flex flex-wrap gap-2 no-print">

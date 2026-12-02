@@ -201,6 +201,12 @@ html, body { overflow-x: clip; }
 
 @media (max-width: 768px) {
   .vt-page-title { font-size: 1.5rem; }
+  /* The 56 px header already shows the name of the page: the page title stays only for screen readers.
+     The home greeting (vt-page-title--keep) is not a repeated title, so it stays visible. */
+  .vt-page-title:not(.vt-page-title--keep) {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .vt-page-subtitle { margin-top: 0; }
   .vt-page-header { flex-direction: column; align-items: stretch; }
   .vt-page-header > :not(:first-child):not(.p-button) { flex-direction: column; align-items: stretch; width: 100%; }
   .vt-page-header > .p-button, .vt-page-header > :not(:first-child) > .p-button { width: 100%; justify-content: center; }

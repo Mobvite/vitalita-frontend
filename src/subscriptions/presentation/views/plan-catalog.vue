@@ -30,7 +30,7 @@ onMounted(async () => {
 <template>
   <section aria-labelledby="plans-title">
     <div class="text-center mb-4">
-      <h2 id="plans-title" class="vt-page-title">{{ $t('subscriptions.plans.heading') }}</h2>
+      <h1 id="plans-title" class="vt-page-title">{{ $t('subscriptions.plans.heading') }}</h1>
       <p class="vt-page-subtitle">{{ $t('subscriptions.plans.subtitle') }}</p>
       <pv-select-button v-model="billingPeriod" :options="periodOptions" option-label="label" option-value="value"
                         :allow-empty="false" class="mt-3" :aria-label="$t('subscriptions.plans.period')"/>

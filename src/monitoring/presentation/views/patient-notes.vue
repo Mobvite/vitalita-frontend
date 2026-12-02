@@ -62,8 +62,8 @@ const saveNote = () => guard(async () => {
 
 <template>
   <section aria-labelledby="notes-title">
-    <h2 id="notes-title" class="vt-page-title">{{ $t('monitoring.notes.heading') }}</h2>
-    <p class="vt-page-subtitle mb-4">{{ $t(featureFlags.monitoringExtended ? 'monitoring.notes.subtitle' : 'monitoring.notes.subtitle-report') }}</p>
+    <h1 id="notes-title" class="vt-page-title">{{ $t('monitoring.notes.heading') }}</h1>
+    <p class="vt-page-subtitle mb-4">{{ $t(featureFlags.monitoringExtended ? 'monitoring.notes.subtitle' : 'monitoring.notes.subtitle-report', {name: profilesStore.selectedOlderAdult?.fullName ?? ''}) }}</p>
 
     <div class="grid">
       <div v-if="featureFlags.monitoringExtended" class="col-12 xl:col-8 flex flex-column gap-3">

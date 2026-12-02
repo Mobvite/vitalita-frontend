@@ -5,17 +5,19 @@
     "go-home": "Ir al inicio",
     "skip-to-content": "Saltar al contenido principal",
     "home": "Inicio",
-    "notes": "Notas del paciente",
-    "exams": "Exámenes y resultados",
+    "notes": "Notas diarias",
+    "exams": "Exámenes y citas",
     "calendar": "Calendario",
     "family": "Familiares",
     "emergency": "Resumen de emergencia",
-    "subscription": "Suscripción",
+    "subscription": "Mi suscripción",
     "profile": "Mi perfil",
     "caregiver-profile": "Perfil de la cuidadora",
     "patients": "Adultos mayores",
     "history": "Historial",
-    "close-menu": "Cerrar menú"
+    "close-menu": "Cerrar menú",
+    "patient-chip": "Paciente: {name}",
+    "patient-chip-aria": "Paciente seleccionado: {name}. Ver adultos mayores"
   },
   "footer": {
     "rights": "Todos los derechos reservados.",
@@ -222,7 +224,7 @@
       "copy-failed": "No pudimos copiar el enlace. Cópialo manualmente:"
     },
     "caregiver": {
-      "title": "Perfil profesional",
+      "title": "Mi perfil",
       "edit": "Editar mi perfil",
       "no-title": "Título profesional no registrado",
       "saved": "Perfil actualizado.",
@@ -240,7 +242,10 @@
         "personal": "Datos personales",
         "professional": "Información profesional",
         "about": "Sobre mí"
-      }
+      },
+      "subtitle": "Tus datos personales y profesionales, tal como los ven las familias.",
+      "family-title": "Perfil de la cuidadora",
+      "family-subtitle": "Datos de contacto y experiencia de quien cuida a tu familiar."
     },
     "errors": {
       "load": "No pudimos cargar los perfiles.",
@@ -272,7 +277,7 @@
   },
   "monitoring": {
     "summary": {
-      "title": "Resumen de salud",
+      "title": "Inicio",
       "good-morning": "Buenos días, {name}",
       "good-afternoon": "Buenas tardes, {name}",
       "good-evening": "Buenas noches, {name}",
@@ -339,9 +344,9 @@
       "Therapy": "Terapia"
     },
     "notes": {
-      "title": "Notas del paciente",
-      "heading": "Notas y seguimiento diario",
-      "subtitle": "Registra observaciones, medicación y acontecimientos relevantes.",
+      "title": "Notas diarias",
+      "heading": "Notas diarias",
+      "subtitle": "Observaciones y seguimiento de {name}.",
       "new": "Nueva nota",
       "placeholder": "Escribe lo que sucedió, qué tomó o cómo se sintió el paciente...",
       "save": "Guardar nota",
@@ -355,7 +360,7 @@
       "medications": "Medicación administrada",
       "tip-title": "Una buena nota es clara y breve",
       "tip-text": "Incluye la hora, el hecho observado y cualquier acción realizada.",
-      "subtitle-report": "Registra y revisa el reporte diario.",
+      "subtitle-report": "Reporte diario y seguimiento de {name}.",
       "templates": "Textos rápidos",
       "empty": "Aún no hay notas. Escribe la primera arriba."
     },
@@ -402,9 +407,9 @@
       "reactivated": "{name} volvió al horario diario."
     },
     "records": {
-      "title": "Exámenes y resultados",
-      "heading": "Registros clínicos",
-      "subtitle": "Exámenes y citas médicas de {name}.",
+      "title": "Exámenes y citas",
+      "heading": "Exámenes y citas",
+      "subtitle": "Resultados, evidencias y citas médicas de {name}.",
       "section": "Tipo de registro",
       "exams": "Exámenes",
       "appointments": "Citas",
@@ -558,7 +563,7 @@
       "emergency-hint": "Abre la información para compartir en una clínica."
     },
     "history": {
-      "title": "Historial del paciente",
+      "title": "Historial",
       "subtitle": "Todos los registros del seguimiento en un solo lugar.",
       "filters": "Filtros del historial",
       "keyword": "Palabra clave",
@@ -587,8 +592,8 @@
   "planning": {
     "calendar": {
       "title": "Calendario",
-      "heading": "Agenda de {name}",
-      "subtitle": "Citas médicas, terapias y recordatorios de cuidado.",
+      "heading": "Calendario",
+      "subtitle": "Citas, terapias y recordatorios de {name}.",
       "previous": "Mes anterior",
       "next": "Mes siguiente",
       "today": "Hoy",

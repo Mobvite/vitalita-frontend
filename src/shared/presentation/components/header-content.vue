@@ -4,10 +4,16 @@ import {useRoute} from "vue-router";
 import LanguageSwitcher from "./language-switcher.vue";
 import NotificationBell from "../../../planning/presentation/components/notification-bell.vue";
 import {featureFlags} from "../../infrastructure/feature-flags.js";
+import useIamStore from "../../../iam/application/iam.store.js";
+import useProfilesStore from "../../../profiles/application/profiles.store.js";
 
 defineEmits(['toggle-menu']);
 const route = useRoute();
-const titleKey = computed(() => route.meta['title'] ?? 'navigation.home');
+const iamStore = useIamStore();
+const profilesStore = useProfilesStore();
+/** Same name as the menu option; some pages have another name for a family member. */
+const titleKey = computed(() => (!iamStore.isCaregiver && route.meta['familyTitle']) || route.meta['title'] || 'navigation.home');
+const patient = computed(() => profilesStore.selectedOlderAdult);
 </script>
 
 <template>
@@ -18,7 +24,20 @@ const titleKey = computed(() => route.meta['title'] ?? 'navigation.home');
       <router-link to="/home" class="header-brand lg:hidden" :aria-label="$t('navigation.go-home')">
         <img src="/brand/vitalita-icon-green.png" alt="Vitalita" class="header-brand-icon"/>
       </router-link>
-      <h1 class="header-title">{{ $t(titleKey) }}</h1>
+      <!-- Phones: the name of the page (the page hides its own title) -->
+      <p class="header-title">{{ $t(titleKey) }}</p>
+      <!-- Desktop: the selected patient; the page shows its own title -->
+      <template v-if="patient">
+        <router-link v-if="iamStore.isCaregiver" :to="{name: 'profiles-older-adults'}" class="patient-chip"
+                     :aria-label="$t('navigation.patient-chip-aria', {name: patient.fullName})">
+          <pv-avatar :label="patient.initials" shape="circle" class="patient-chip-avatar" aria-hidden="true"/>
+          <span class="patient-chip-text">{{ $t('navigation.patient-chip', {name: patient.fullName}) }}</span>
+        </router-link>
+        <span v-else class="patient-chip patient-chip--static">
+          <pv-avatar :label="patient.initials" shape="circle" class="patient-chip-avatar" aria-hidden="true"/>
+          <span class="patient-chip-text">{{ $t('navigation.patient-chip', {name: patient.fullName}) }}</span>
+        </span>
+      </template>
     </div>
     <div class="flex align-items-center gap-1 flex-shrink-0">
       <notification-bell v-if="featureFlags.planning"/>
@@ -35,7 +54,15 @@ const titleKey = computed(() => route.meta['title'] ?? 'navigation.home');
   background: var(--vt-surface); border-bottom: 1px solid var(--vt-border);
   padding: 0.9rem 1.5rem; position: sticky; top: 0; z-index: 10;
 }
-.header-title { margin: 0; font-size: 1.25rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.header-title { display: none; margin: 0; font-weight: 600; color: var(--vt-heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.patient-chip {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-width: 0; max-width: 28rem; min-height: 40px;
+  padding: 0.25rem 0.9rem 0.25rem 0.25rem; border-radius: 999px; background: var(--vt-mint); border: 1px solid var(--vt-border);
+  color: var(--vt-primary-dark); font-weight: 600; font-size: 0.9rem; transition: background-color 150ms;
+}
+a.patient-chip:hover { background: var(--vt-mint-strong); }
+.patient-chip-avatar { width: 2rem; height: 2rem; font-size: 0.75rem; font-weight: 700; background: var(--vt-primary); color: #fff; flex-shrink: 0; }
+.patient-chip-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .header-brand { display: inline-flex; flex-shrink: 0; border-radius: 8px; margin-right: 0.25rem; }
 .header-brand-icon { height: 28px; width: auto; }
 .switcher-small, .switcher-compact { display: none !important; }
@@ -43,7 +70,8 @@ const titleKey = computed(() => route.meta['title'] ?? 'navigation.home');
 /* Phones: one row of 56 px */
 @media (max-width: 768px) {
   .app-header { height: 56px; padding: 0 0.75rem 0 0.25rem; }
-  .header-title { font-size: 1rem; }
+  .header-title { display: block; font-size: 1rem; }
+  .patient-chip { display: none; }
   .switcher-full { display: none !important; }
   .switcher-small { display: inline-flex !important; }
 }

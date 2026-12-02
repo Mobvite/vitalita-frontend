@@ -5,17 +5,19 @@
     "go-home": "Go to home",
     "skip-to-content": "Skip to main content",
     "home": "Home",
-    "notes": "Patient notes",
-    "exams": "Exams and results",
+    "notes": "Daily notes",
+    "exams": "Exams and appointments",
     "calendar": "Calendar",
     "family": "Family members",
     "emergency": "Emergency summary",
-    "subscription": "Subscription",
+    "subscription": "My subscription",
     "profile": "My profile",
     "caregiver-profile": "Caregiver profile",
     "patients": "Older adults",
     "history": "History",
-    "close-menu": "Close menu"
+    "close-menu": "Close menu",
+    "patient-chip": "Patient: {name}",
+    "patient-chip-aria": "Selected patient: {name}. See older adults"
   },
   "footer": {
     "rights": "All rights reserved.",
@@ -222,7 +224,7 @@
       "copy-failed": "We could not copy the link. Copy it by hand:"
     },
     "caregiver": {
-      "title": "Professional profile",
+      "title": "My profile",
       "edit": "Edit my profile",
       "no-title": "Professional title not registered",
       "saved": "Profile updated.",
@@ -240,7 +242,10 @@
         "personal": "Personal data",
         "professional": "Professional information",
         "about": "About me"
-      }
+      },
+      "subtitle": "Your personal and professional details, as families see them.",
+      "family-title": "Caregiver profile",
+      "family-subtitle": "Contact details and experience of the person who cares for your relative."
     },
     "errors": {
       "load": "We could not load the profiles.",
@@ -272,7 +277,7 @@
   },
   "monitoring": {
     "summary": {
-      "title": "Health summary",
+      "title": "Home",
       "good-morning": "Good morning, {name}",
       "good-afternoon": "Good afternoon, {name}",
       "good-evening": "Good evening, {name}",
@@ -339,9 +344,9 @@
       "Therapy": "Therapy"
     },
     "notes": {
-      "title": "Patient notes",
-      "heading": "Notes and daily follow-up",
-      "subtitle": "Record observations, medication and relevant events.",
+      "title": "Daily notes",
+      "heading": "Daily notes",
+      "subtitle": "Observations and follow-up of {name}.",
       "new": "New note",
       "placeholder": "Write what happened, what the patient took or how the patient felt...",
       "save": "Save note",
@@ -355,7 +360,7 @@
       "medications": "Medications given",
       "tip-title": "A good note is clear and short",
       "tip-text": "Include the time, the observed fact and any action taken.",
-      "subtitle-report": "Register and review the daily report.",
+      "subtitle-report": "Daily report and follow-up of {name}.",
       "templates": "Quick texts",
       "empty": "There are no notes yet. Write the first one above."
     },
@@ -402,9 +407,9 @@
       "reactivated": "{name} is back in the daily schedule."
     },
     "records": {
-      "title": "Exams and results",
-      "heading": "Clinical records",
-      "subtitle": "Exams and medical appointments of {name}.",
+      "title": "Exams and appointments",
+      "heading": "Exams and appointments",
+      "subtitle": "Results, evidence and medical appointments of {name}.",
       "section": "Record type",
       "exams": "Exams",
       "appointments": "Appointments",
@@ -558,7 +563,7 @@
       "emergency-hint": "Open the information to share in a clinic."
     },
     "history": {
-      "title": "Patient history",
+      "title": "History",
       "subtitle": "All the records of the follow-up in one place.",
       "filters": "History filters",
       "keyword": "Keyword",
@@ -587,8 +592,8 @@
   "planning": {
     "calendar": {
       "title": "Calendar",
-      "heading": "Schedule of {name}",
-      "subtitle": "Medical appointments, therapies and care reminders.",
+      "heading": "Calendar",
+      "subtitle": "Appointments, therapies and reminders of {name}.",
       "previous": "Previous month",
       "next": "Next month",
       "today": "Today",

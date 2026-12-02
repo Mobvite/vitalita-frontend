@@ -47,7 +47,7 @@ watch(() => careContext.selectedOlderAdultId, load);
   <section aria-labelledby="family-title">
     <div class="vt-page-header mb-4">
       <div>
-        <h2 id="family-title" class="vt-page-title">{{ $t('profiles.family.title') }}</h2>
+        <h1 id="family-title" class="vt-page-title">{{ $t('profiles.family.title') }}</h1>
         <p class="vt-page-subtitle">{{ $t('profiles.family.subtitle', {name: store.selectedOlderAdult?.fullName ?? ''}) }}</p>
       </div>
       <pv-button v-if="iamStore.isCaregiver" :label="$t('profiles.invite.open')" icon="pi pi-user-plus"

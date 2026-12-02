@@ -43,7 +43,7 @@ watch(() => careContext.selectedOlderAdultId, store.load);
 
 <template>
   <section aria-labelledby="history-title">
-    <h2 id="history-title" class="vt-page-title">{{ $t('dashboard.history.title') }}</h2>
+    <h1 id="history-title" class="vt-page-title">{{ $t('dashboard.history.title') }}</h1>
     <p class="vt-page-subtitle mb-4">{{ $t('dashboard.history.subtitle') }}</p>
 
     <form class="vt-card grid mb-3" role="search" :aria-label="$t('dashboard.history.filters')" @submit.prevent>

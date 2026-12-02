@@ -27,7 +27,7 @@ watch(() => careContext.selectedOlderAdultId, store.load);
 
 <template>
   <section aria-labelledby="family-home-title">
-    <h2 id="family-home-title" class="vt-page-title">{{ $t('dashboard.home.greeting', {name: profilesStore.familyMemberProfile?.firstName ?? ''}) }}</h2>
+    <h1 id="family-home-title" class="vt-page-title vt-page-title--keep">{{ $t('dashboard.home.greeting', {name: profilesStore.familyMemberProfile?.firstName ?? ''}) }}</h1>
     <p class="vt-page-subtitle mb-4">{{ $t('dashboard.home.subtitle') }}</p>
 
     <pv-skeleton v-if="store.isLoading && !dashboard" height="16rem"/>

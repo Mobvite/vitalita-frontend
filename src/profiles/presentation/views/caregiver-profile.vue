@@ -179,7 +179,13 @@ watch(() => careContext.selectedOlderAdultId, () => { if (iamStore.isFamilyMembe
 </script>
 
 <template>
-  <section class="grid" aria-labelledby="caregiver-title">
+  <section class="grid" aria-labelledby="caregiver-page-title">
+    <div class="col-12">
+      <h1 id="caregiver-page-title" class="vt-page-title">
+        {{ $t(iamStore.isCaregiver ? 'profiles.caregiver.title' : 'profiles.caregiver.family-title') }}
+      </h1>
+      <p class="vt-page-subtitle">{{ $t(iamStore.isCaregiver ? 'profiles.caregiver.subtitle' : 'profiles.caregiver.family-subtitle') }}</p>
+    </div>
     <div class="col-12 lg:col-4">
       <article class="vt-card flex flex-column align-items-center text-center gap-2 profile-card" aria-live="polite">
         <template v-if="iamStore.isCaregiver && store.caregiverProfile">
