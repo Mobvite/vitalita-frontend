@@ -34,7 +34,10 @@ const isUpgrade = (plan) => plan.maxOlderAdults > store.currentPlan.maxOlderAdul
 </script>
 
 <template>
-  <ul class="grid list-none p-0 m-0">
+  <div v-if="!plans.length" class="grid" aria-busy="true">
+    <div v-for="index in 3" :key="index" class="col-12 md:col-4"><pv-skeleton height="22rem"/></div>
+  </div>
+  <ul v-else class="grid list-none p-0 m-0">
     <li v-for="plan in plans" :key="plan.id" class="col-12 md:col-4">
       <article class="vt-card h-full flex flex-column plan-card"
                :class="{'plan-card--featured': plan.type === 'Pro' && !isCurrent(plan), 'plan-card--current': isCurrent(plan)}"

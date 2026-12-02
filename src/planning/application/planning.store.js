@@ -153,9 +153,11 @@ const usePlanningStore = defineStore('planning', () => {
             await planningApi.updateReminder(PlanningAssembler.toResource(updated));
             const index = reminders.value.findIndex(item => item.id === updated.id);
             reminders.value[index] = updated;
+            return true;
         } catch (error) {
             console.error(error);
             errors.value.push(errorKeyFor(error));
+            return false;
         }
     }
 

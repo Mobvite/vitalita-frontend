@@ -183,7 +183,8 @@
       "revoke": "Revoke access",
       "revoke-header": "Revoke access",
       "revoke-message": "{name} will not see the follow-up anymore. Do you want to continue?",
-      "read-only": "This list is read-only for family members."
+      "read-only": "This list is read-only for family members.",
+      "revoked": "The relative's access was revoked."
     },
     "status": {
       "Active": "Active",
@@ -318,7 +319,8 @@
       "tip-title": "A good note is clear and short",
       "tip-text": "Include the time, the observed fact and any action taken.",
       "subtitle-report": "Register and review the daily report.",
-      "templates": "Quick texts"
+      "templates": "Quick texts",
+      "empty": "There are no notes yet. Write the first one above."
     },
     "medication": {
       "today": "Today's medication",
@@ -399,7 +401,9 @@
       "in-a-week": "In a week",
       "attach-file": "Attach a photo or PDF (optional)",
       "choose-file": "Choose file",
-      "evidence-failed": "The exam {name} was saved, but we could not save the file. You can retry now or attach it later from the Evidences column."
+      "evidence-failed": "The exam {name} was saved, but we could not save the file. You can retry now or attach it later from the Evidences column.",
+      "no-exams": "There are no exams yet.",
+      "no-appointments": "There are no appointments yet."
     },
     "exam-categories": {
       "Laboratory": "Laboratory",
@@ -573,7 +577,8 @@
       "mark-reviewed": "Mark as reviewed",
       "review": "Mark {name} as reviewed",
       "templates": "Quick texts",
-      "quick-times": "Quick times"
+      "quick-times": "Quick times",
+      "reviewed": "Reminder marked as reviewed."
     },
     "notifications": {
       "title": "Notifications",

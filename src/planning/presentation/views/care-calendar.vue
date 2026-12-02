@@ -64,7 +64,7 @@ function isSelected(date) {
           <div class="calendar-scroll">
             <table class="calendar" role="grid" :aria-label="monthLabel">
               <thead>
-                <tr><th v-for="day in weekDays" :key="day" scope="col" class="uppercase">{{ day }}</th></tr>
+                <tr><th v-for="day in weekDays" :key="day" scope="col">{{ day }}</th></tr>
               </thead>
               <tbody>
                 <tr v-for="(week, index) in weeks" :key="index">
@@ -143,5 +143,5 @@ function isSelected(date) {
 .event--teal { background: var(--vt-mint); color: var(--vt-primary); }
 .event--gray { background: #F1F5F9; color: #475569; }
 .upcoming-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem; border-radius: 10px; background: var(--vt-background); }
-.upcoming-date { font-size: 0.7rem; font-weight: 700; padding: 0.5rem; border-radius: 8px; text-align: center; min-width: 3.5rem; text-transform: uppercase; }
+.upcoming-date { font-size: 0.7rem; font-weight: 700; padding: 0.5rem; border-radius: 8px; text-align: center; min-width: 3.5rem; }
 </style>

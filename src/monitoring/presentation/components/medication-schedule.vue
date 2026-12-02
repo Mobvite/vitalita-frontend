@@ -112,9 +112,9 @@ async function saveDose(dose) {
                    v-tooltip.left="$t('monitoring.medication.add')" @click="openAdd"/>
       </div>
     </div>
-    <div v-if="!store.todayDoses.length" class="empty-state">
+    <div v-if="!store.todayDoses.length" class="vt-empty py-2">
       <i class="pi pi-clock" aria-hidden="true"/>
-      <p class="m-0 text-sm text-600">{{ $t('monitoring.medication.empty') }}</p>
+      <p class="text-sm">{{ $t('monitoring.medication.empty') }}</p>
       <pv-button v-if="!readOnly" :label="$t('monitoring.medication.add')" icon="pi pi-plus" size="small" outlined @click="openAdd"/>
     </div>
     <ul v-else class="list-none p-0 m-0 flex flex-column gap-2">
@@ -176,6 +176,4 @@ async function saveDose(dose) {
 <style scoped>
 .dose-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem; border-radius: 10px; background: var(--vt-background); }
 .dose-time { background: var(--vt-mint); color: var(--vt-primary); font-weight: 600; font-size: 0.8rem; padding: 0.3rem 0.55rem; border-radius: 999px; }
-.empty-state { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1rem; text-align: center; }
-.empty-state > .pi { font-size: 1.75rem; color: var(--vt-secondary); }
 </style>

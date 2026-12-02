@@ -1,7 +1,7 @@
 <script setup>
 import {onMounted, ref, watch} from "vue";
 import {useI18n} from "vue-i18n";
-import {useConfirm} from "primevue";
+import {useConfirm, useToast} from "primevue";
 import useIamStore from "../../../iam/application/iam.store.js";
 import useProfilesStore from "../../application/profiles.store.js";
 import useCareContextStore from "../../../shared/application/care-context.store.js";
@@ -9,6 +9,7 @@ import InviteFamilyDialog from "../components/invite-family-dialog.vue";
 
 const {t} = useI18n();
 const confirm = useConfirm();
+const toast = useToast();
 const iamStore = useIamStore();
 const store = useProfilesStore();
 const careContext = useCareContextStore();
@@ -28,7 +29,13 @@ function confirmRevoke(access) {
     icon: 'pi pi-exclamation-triangle',
     rejectProps: {label: t('common.cancel'), severity: 'secondary', text: true},
     acceptProps: {label: t('profiles.family.revoke'), severity: 'danger'},
-    accept: () => store.revokeFamilyAccess(access)
+    accept: async () => {
+      if (await store.revokeFamilyAccess(access)) {
+        toast.add({severity: 'success', summary: t('profiles.family.revoked'), life: 3000});
+      } else {
+        toast.add({severity: 'error', summary: t(store.errors[0] ?? 'profiles.errors.save'), life: 4000});
+      }
+    }
   });
 }
 
@@ -49,8 +56,15 @@ watch(() => careContext.selectedOlderAdultId, load);
 
     <div class="vt-card">
       <pv-data-table :value="store.familyAccesses" :loading="store.isLoading" data-key="id"
-                     :aria-label="$t('profiles.family.title')" responsive-layout="stack" breakpoint="768px">
-        <template #empty>{{ $t('profiles.family.empty') }}</template>
+                     :aria-label="$t('profiles.family.title')" v-stack-table>
+        <template #empty>
+          <div class="vt-empty">
+            <i class="pi pi-users" aria-hidden="true"/>
+            <p>{{ $t('profiles.family.empty') }}</p>
+            <pv-button v-if="iamStore.isCaregiver" :label="$t('profiles.invite.open')" icon="pi pi-user-plus" outlined size="small"
+                       :disabled="!store.selectedOlderAdult" @click="inviteVisible = true"/>
+          </div>
+        </template>
         <pv-column :header="$t('profiles.family.name')">
           <template #body="{data}">
             <p class="m-0 font-semibold">{{ store.getFamilyMemberName(data.familyMemberId) || $t('profiles.family.pending-name') }}</p>

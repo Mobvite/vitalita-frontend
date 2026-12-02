@@ -183,7 +183,8 @@
       "revoke": "Revocar acceso",
       "revoke-header": "Revocar acceso",
       "revoke-message": "{name} ya no podrá consultar el seguimiento. ¿Deseas continuar?",
-      "read-only": "Esta lista es de solo lectura para los familiares."
+      "read-only": "Esta lista es de solo lectura para los familiares.",
+      "revoked": "Se revocó el acceso del familiar."
     },
     "status": {
       "Active": "Activo",
@@ -318,7 +319,8 @@
       "tip-title": "Una buena nota es clara y breve",
       "tip-text": "Incluye la hora, el hecho observado y cualquier acción realizada.",
       "subtitle-report": "Registra y revisa el reporte diario.",
-      "templates": "Textos rápidos"
+      "templates": "Textos rápidos",
+      "empty": "Aún no hay notas. Escribe la primera arriba."
     },
     "medication": {
       "today": "Medicación de hoy",
@@ -399,7 +401,9 @@
       "in-a-week": "En una semana",
       "attach-file": "Adjuntar foto o PDF (opcional)",
       "choose-file": "Elegir archivo",
-      "evidence-failed": "El examen {name} se guardó, pero no pudimos guardar el archivo. Puedes reintentarlo ahora o adjuntarlo después desde la columna Evidencias."
+      "evidence-failed": "El examen {name} se guardó, pero no pudimos guardar el archivo. Puedes reintentarlo ahora o adjuntarlo después desde la columna Evidencias.",
+      "no-exams": "Aún no hay exámenes registrados.",
+      "no-appointments": "Aún no hay citas registradas."
     },
     "exam-categories": {
       "Laboratory": "Laboratorio",
@@ -573,7 +577,8 @@
       "mark-reviewed": "Marcar como revisado",
       "review": "Marcar {name} como revisado",
       "templates": "Textos rápidos",
-      "quick-times": "Horas rápidas"
+      "quick-times": "Horas rápidas",
+      "reviewed": "Recordatorio marcado como revisado."
     },
     "notifications": {
       "title": "Notificaciones",

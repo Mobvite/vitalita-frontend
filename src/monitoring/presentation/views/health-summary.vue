@@ -40,7 +40,20 @@ const today = computed(() => formatDate(new Date(), {weekday: 'long', day: 'nume
 
     <getting-started v-if="iamStore.isCaregiver" class="mb-3"/>
 
-    <p v-if="!patient && !profilesStore.isLoading" class="vt-card text-600">{{ $t('profiles.selector.register-first') }}</p>
+    <div v-if="!patient && !profilesStore.isLoading" class="vt-card vt-empty">
+      <i class="pi pi-user-plus" aria-hidden="true"/>
+      <p>{{ $t('profiles.selector.register-first') }}</p>
+      <router-link v-if="iamStore.isCaregiver" :to="{name: 'profiles-older-adult-new'}" class="p-button p-component empty-link">
+        <i class="pi pi-plus" aria-hidden="true"/> {{ $t('profiles.older-adults.new') }}
+      </router-link>
+    </div>
+
+    <div v-else-if="!patient" class="grid" aria-busy="true">
+      <div class="col-12 xl:col-8 flex flex-column gap-3">
+        <pv-skeleton height="6rem"/><pv-skeleton height="12rem"/>
+      </div>
+      <div class="col-12 xl:col-4 flex flex-column gap-3"><pv-skeleton height="14rem"/></div>
+    </div>
 
     <div v-else class="grid">
       <div class="col-12 xl:col-8 flex flex-column gap-3">
@@ -105,7 +118,7 @@ const today = computed(() => formatDate(new Date(), {weekday: 'long', day: 'nume
           <div v-if="monitoringStore.nextAppointment" class="flex align-items-center gap-3">
             <div class="date-badge" aria-hidden="true">
               <span class="text-2xl font-bold">{{ new Date(monitoringStore.nextAppointment.scheduledAt).getDate() }}</span>
-              <span class="text-xs uppercase">{{ formatDate(monitoringStore.nextAppointment.scheduledAt, {month: 'short'}) }}</span>
+              <span class="text-xs">{{ formatDate(monitoringStore.nextAppointment.scheduledAt, {month: 'short'}) }}</span>
             </div>
             <div>
               <p class="m-0 font-semibold">{{ monitoringStore.nextAppointment.specialty }}</p>

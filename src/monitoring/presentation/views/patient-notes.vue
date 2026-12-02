@@ -94,7 +94,13 @@ const saveNote = () => guard(async () => {
 
         <article class="vt-card" aria-labelledby="history-title">
           <h3 id="history-title" class="text-lg mb-3">{{ $t('monitoring.notes.history') }}</h3>
-          <p v-if="!filteredNotes.length" class="text-600 m-0">{{ $t('common.no-records') }}</p>
+          <div v-if="monitoringStore.isLoading && !filteredNotes.length" class="flex flex-column gap-2" aria-busy="true">
+            <pv-skeleton v-for="index in 3" :key="index" height="4rem"/>
+          </div>
+          <div v-else-if="!filteredNotes.length" class="vt-empty">
+            <i class="pi pi-pen-to-square" aria-hidden="true"/>
+            <p>{{ $t('monitoring.notes.empty') }}</p>
+          </div>
           <ol v-else class="timeline">
             <li v-for="activity in pagedNotes" :key="activity.id" class="timeline-item">
               <span class="timeline-dot" :class="`dot--${typeColor[activity.activityType]}`" aria-hidden="true"/>

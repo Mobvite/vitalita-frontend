@@ -31,7 +31,7 @@ watch(() => careContext.selectedOlderAdultId, store.load);
     <p class="vt-page-subtitle mb-4">{{ $t('dashboard.home.subtitle') }}</p>
 
     <pv-skeleton v-if="store.isLoading && !dashboard" height="16rem"/>
-    <p v-else-if="!dashboard" class="vt-card text-600">{{ $t('profiles.selector.no-access') }}</p>
+    <p v-else-if="!dashboard" class="vt-card vt-empty"><i class="pi pi-lock" aria-hidden="true"/>{{ $t('profiles.selector.no-access') }}</p>
 
     <div v-else class="grid">
       <div class="col-12 xl:col-8 flex flex-column gap-3">

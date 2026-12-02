@@ -89,8 +89,13 @@ onMounted(async () => {
       <div class="col-12 lg:col-7">
         <article class="vt-card">
           <h3 class="text-lg mb-3">{{ $t('subscriptions.mine.payments') }}</h3>
-          <pv-data-table :value="store.payments" data-key="id" responsive-layout="stack" breakpoint="640px" :aria-label="$t('subscriptions.mine.payments')">
-            <template #empty>{{ $t('subscriptions.mine.no-payments') }}</template>
+          <pv-data-table :value="store.payments" data-key="id" v-stack-table :aria-label="$t('subscriptions.mine.payments')">
+            <template #empty>
+              <div class="vt-empty">
+                <i class="pi pi-receipt" aria-hidden="true"/>
+                <p>{{ $t('subscriptions.mine.no-payments') }}</p>
+              </div>
+            </template>
             <pv-column :header="$t('monitoring.records.date')"><template #body="{data}">{{ formatDateTime(data.paidAt) }}</template></pv-column>
             <pv-column :header="$t('subscriptions.checkout.method')"><template #body="{data}">{{ $t(`subscriptions.methods.${data.paymentMethod}`) }}</template></pv-column>
             <pv-column :header="$t('subscriptions.checkout.total')"><template #body="{data}">S/ {{ data.amount.toFixed(2) }}</template></pv-column>

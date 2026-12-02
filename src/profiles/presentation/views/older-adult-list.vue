@@ -77,9 +77,9 @@ onMounted(() => store.initialize(iamStore.currentUserId, iamStore.isCaregiver));
       <div v-for="index in 2" :key="index" class="col-12 md:col-6"><pv-skeleton height="11rem"/></div>
     </div>
 
-    <div v-else-if="store.olderAdultsCount === 0" class="vt-card empty-state">
+    <div v-else-if="store.olderAdultsCount === 0" class="vt-card vt-empty">
       <i class="pi pi-user-plus" aria-hidden="true"/>
-      <p class="m-0 text-600">{{ $t('profiles.older-adults.empty') }}</p>
+      <p>{{ $t('profiles.older-adults.empty') }}</p>
       <pv-button v-if="canAddOlderAdult" :label="$t('profiles.older-adults.new')" icon="pi pi-plus"
                  @click="router.push({name: 'profiles-older-adult-new'})"/>
     </div>
@@ -153,6 +153,5 @@ onMounted(() => store.initialize(iamStore.currentUserId, iamStore.isCaregiver));
 .patient-card:hover { box-shadow: 0 4px 14px rgba(15, 76, 58, 0.12); }
 .card-title-button { all: unset; cursor: pointer; font: inherit; color: inherit; border-radius: 4px; }
 .card-title-button:focus-visible { outline: 3px solid var(--vt-secondary); outline-offset: 2px; }
-.empty-state { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-align: center; padding: 2rem 1rem; }
-.empty-state > .pi { font-size: 2rem; color: var(--vt-secondary); }
+
 </style>

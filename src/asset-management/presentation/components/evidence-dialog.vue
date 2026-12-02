@@ -47,7 +47,10 @@ function onDrop(event) {
 <template>
   <pv-dialog v-model:visible="visible" modal :style="{width: '40rem'}" :breakpoints="{'640px': '95vw'}"
              :header="$t('asset-management.evidence.title', {name: exam?.examType ?? ''})">
-    <p v-if="!items.length" class="text-600 mt-0">{{ $t('asset-management.evidence.empty') }}</p>
+    <div v-if="!items.length" class="vt-empty">
+      <i class="pi pi-images" aria-hidden="true"/>
+      <p>{{ $t('asset-management.evidence.empty') }}</p>
+    </div>
     <ul v-else class="list-none p-0 m-0 grid">
       <li v-for="item in items" :key="item.evidence.id" class="col-12 sm:col-6">
         <figure class="evidence-card m-0">

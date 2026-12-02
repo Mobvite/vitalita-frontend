@@ -95,8 +95,14 @@ function openAppointmentOutcome(appointment) { selectedAppointment.value = appoi
 
       <div class="vt-card">
         <pv-data-table :value="filteredExams" :loading="monitoringStore.isLoading" data-key="id" paginator :rows="6"
-                       responsive-layout="stack" breakpoint="768px" :aria-label="$t('monitoring.records.exams')">
-          <template #empty>{{ $t('common.no-records') }}</template>
+                       v-stack-table :aria-label="$t('monitoring.records.exams')">
+          <template #empty>
+            <div class="vt-empty">
+              <i class="pi pi-file" aria-hidden="true"/>
+              <p>{{ $t('monitoring.records.no-exams') }}</p>
+              <pv-button v-if="iamStore.isCaregiver" :label="$t('monitoring.records.new-exam')" icon="pi pi-plus" outlined size="small" @click="openNewExam"/>
+            </div>
+          </template>
           <pv-column field="examType" :header="$t('monitoring.records.exam-type')" sortable>
             <template #body="{data}">
               <p class="m-0 font-semibold">{{ data.examType }}</p>
@@ -143,8 +149,14 @@ function openAppointmentOutcome(appointment) { selectedAppointment.value = appoi
 
     <div v-else class="vt-card">
       <pv-data-table :value="monitoringStore.sortedAppointments" :loading="monitoringStore.isLoading" data-key="id" paginator :rows="6"
-                     responsive-layout="stack" breakpoint="768px" :aria-label="$t('monitoring.records.appointments')">
-        <template #empty>{{ $t('common.no-records') }}</template>
+                     v-stack-table :aria-label="$t('monitoring.records.appointments')">
+        <template #empty>
+          <div class="vt-empty">
+            <i class="pi pi-calendar" aria-hidden="true"/>
+            <p>{{ $t('monitoring.records.no-appointments') }}</p>
+            <pv-button v-if="iamStore.isCaregiver" :label="$t('monitoring.records.new-appointment')" icon="pi pi-plus" outlined size="small" @click="openNewAppointment"/>
+          </div>
+        </template>
         <pv-column :header="$t('monitoring.records.specialty')">
           <template #body="{data}">
             <p class="m-0 font-semibold">{{ data.specialty }}</p>

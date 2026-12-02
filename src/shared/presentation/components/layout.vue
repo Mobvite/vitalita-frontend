@@ -37,8 +37,11 @@ const drawer = ref(false);
   width: 16rem; flex-shrink: 0; background: var(--vt-surface);
   border-right: 1px solid var(--vt-border); position: sticky; top: 0; height: 100vh;
 }
-.app-content { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-.app-main { flex: 1; padding: 1.5rem; }
+.app-content { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow-x: clip; }
+.app-main { flex: 1; padding: 1.5rem; min-width: 0; }
+@media (max-width: 768px) {
+  .app-main { padding: 1rem; }
+}
 .skip-link {
   position: absolute; left: -999px; top: 0.5rem; z-index: 100;
   background: var(--vt-primary); color: #fff; padding: 0.5rem 1rem; border-radius: 8px;

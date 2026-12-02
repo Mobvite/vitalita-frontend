@@ -1,5 +1,7 @@
 <script setup>
 import {computed, onMounted, ref, watch} from "vue";
+import {useI18n} from "vue-i18n";
+import {useToast} from "primevue";
 import useIamStore from "../../../iam/application/iam.store.js";
 import usePlanningStore from "../../application/planning.store.js";
 import useMonitoringStore from "../../../monitoring/application/monitoring.store.js";
@@ -7,6 +9,8 @@ import {useDateFormat} from "../../../shared/presentation/composables/use-date-f
 import ReminderDialog from "./reminder-dialog.vue";
 
 const props = defineProps({olderAdultId: {type: Number, default: null}, limit: {type: Number, default: 5}});
+const {t} = useI18n();
+const toast = useToast();
 const iamStore = useIamStore();
 const store = usePlanningStore();
 const monitoringStore = useMonitoringStore();
@@ -19,7 +23,11 @@ async function markReviewed(reminder) {
   if (reviewingId.value !== null) return;
   reviewingId.value = reminder.id;
   try {
-    await store.markReminderReviewed(reminder);
+    if (await store.markReminderReviewed(reminder)) {
+      toast.add({severity: 'success', summary: t('planning.reminders.reviewed'), life: 3000});
+    } else {
+      toast.add({severity: 'error', summary: t(store.errors[0] ?? 'planning.errors.save'), life: 4000});
+    }
   } finally {
     reviewingId.value = null;
   }
@@ -45,7 +53,10 @@ watch(() => monitoringStore.olderAdultId, load);
       <h3 id="reminders-title" class="text-lg">{{ $t('planning.reminders.title') }}</h3>
       <span v-if="store.pendingReminders.length" class="vt-chip vt-chip--alert">{{ store.pendingReminders.length }}</span>
     </div>
-    <p v-if="!visibleReminders.length" class="text-sm text-600 m-0">{{ $t('planning.reminders.empty') }}</p>
+    <div v-if="!visibleReminders.length" class="vt-empty py-2">
+      <i class="pi pi-bell" aria-hidden="true"/>
+      <p class="text-sm">{{ $t('planning.reminders.empty') }}</p>
+    </div>
     <ul v-else class="list-none p-0 m-0 flex flex-column gap-2" aria-live="polite">
       <li v-for="reminder in visibleReminders" :key="reminder.id" class="reminder-row" :class="{'reminder-row--overdue': reminder.isOverdue()}">
         <div class="flex-1">

@@ -12,12 +12,12 @@ const titleKey = computed(() => route.meta['title'] ?? 'navigation.home');
 
 <template>
   <header class="app-header">
-    <div class="flex align-items-center gap-2">
+    <div class="flex align-items-center gap-2 min-w-0">
       <pv-button icon="pi pi-bars" text rounded class="lg:hidden" :aria-label="$t('navigation.open-menu')"
                  aria-controls="mobile-navigation" @click="$emit('toggle-menu')"/>
-      <h1 class="text-xl font-semibold">{{ $t(titleKey) }}</h1>
+      <h1 class="text-xl font-semibold header-title">{{ $t(titleKey) }}</h1>
     </div>
-    <div class="flex align-items-center gap-2">
+    <div class="flex align-items-center gap-2 flex-shrink-0">
       <notification-bell v-if="featureFlags.planning"/>
       <language-switcher/>
     </div>
@@ -28,6 +28,11 @@ const titleKey = computed(() => route.meta['title'] ?? 'navigation.home');
 .app-header {
   display: flex; align-items: center; justify-content: space-between;
   background: var(--vt-surface); border-bottom: 1px solid var(--vt-border);
-  padding: 0.9rem 1.5rem; position: sticky; top: 0; z-index: 10;
+  padding: 0.9rem 1.5rem; position: sticky; top: 0; z-index: 10; gap: 0.5rem;
+}
+.header-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 768px) {
+  .app-header { padding: 0.5rem 1rem; }
+  .header-title { font-size: 1.05rem; }
 }
 </style>

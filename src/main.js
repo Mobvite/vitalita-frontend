@@ -4,6 +4,7 @@ import App from './app.vue'
 import i18n from "./i18n.js";
 import PrimeVue from 'primevue/config';
 import VitalitaTheme from "./theme.js";
+import {stackTable} from "./shared/presentation/directives/stack-table.js";
 import 'primeflex/primeflex.css';
 import 'primeicons/primeicons.css';
 import Tooltip from 'primevue/tooltip';
@@ -92,6 +93,7 @@ createApp(App)
     .component('pv-toast',            Toast)
     .component('pv-toolbar',          Toolbar)
     .directive('tooltip',             Tooltip)
+    .directive('stack-table',         stackTable)
     .use(pinia)
     .use(router)
     .mount('#app')

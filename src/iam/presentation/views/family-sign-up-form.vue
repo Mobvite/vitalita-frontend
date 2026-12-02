@@ -69,7 +69,7 @@ onMounted(checkInvitation);
 <template>
   <main class="grid m-0 min-h-screen">
     <div class="col-12 lg:col-5 p-0"><auth-brand-panel/></div>
-    <div class="col-12 lg:col-7 flex align-items-center justify-content-center p-4 bg-white">
+    <div class="col-12 lg:col-7 flex align-items-start md:align-items-center justify-content-center px-3 py-4 md:p-4 bg-white">
       <div class="w-full auth-form">
         <h2 class="text-3xl">{{ $t('iam.family-sign-up.title') }}</h2>
         <p class="vt-page-subtitle mb-4">{{ $t('iam.family-sign-up.subtitle') }}</p>

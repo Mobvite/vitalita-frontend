@@ -137,3 +137,56 @@ h1, h2, h3, h4 {
   body { background: #fff !important; }
   .vt-card { break-inside: avoid; box-shadow: none !important; }
 }
+
+/* ---------- Responsive and touch (360 px to 1280 px) ---------- */
+html, body { overflow-x: clip; }
+
+/* Empty states: icon, text and an action */
+.vt-empty {
+  display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+  text-align: center; padding: 1.5rem 1rem; color: var(--vt-text-secondary);
+}
+.vt-empty > .pi { font-size: 1.9rem; color: var(--vt-secondary); }
+.vt-empty p { margin: 0; }
+
+/* Destructive and suspend actions use the warning and danger tones of the theme; text buttons keep them readable */
+.p-button.p-button-text.p-button-warn { color: #B45309; }
+
+@media (max-width: 768px) {
+  .vt-page-title { font-size: 1.4rem; }
+  .vt-card { padding: 1rem; }
+
+  /* Dialogs use 95% of the width */
+  .p-dialog { width: 95vw !important; max-width: 95vw !important; }
+  .p-dialog .p-dialog-content { padding-left: 1rem; padding-right: 1rem; }
+
+  /* Tables as cards (v-stack-table) */
+  .vt-stack-table .p-datatable-thead { display: none; }
+  .vt-stack-table .p-datatable-table,
+  .vt-stack-table .p-datatable-tbody,
+  .vt-stack-table .p-datatable-tbody > tr,
+  .vt-stack-table .p-datatable-tbody > tr > td { display: block; width: 100%; }
+  .vt-stack-table .p-datatable-table { min-width: 0 !important; }
+  .vt-stack-table .p-datatable-tbody > tr {
+    border: 1px solid var(--vt-border); border-radius: 12px; margin-bottom: 0.75rem;
+    padding: 0.5rem 0.75rem; background: var(--vt-surface);
+  }
+  .vt-stack-table .p-datatable-tbody > tr > td {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.25rem 1rem;
+    border: none; padding: 0.4rem 0; text-align: right; overflow-wrap: anywhere;
+  }
+  .vt-stack-table .p-datatable-tbody > tr > td[data-label]::before {
+    content: attr(data-label); font-weight: 600; font-size: 0.8rem; color: var(--vt-text-secondary); text-align: left;
+  }
+  .vt-stack-table .p-datatable-tbody > tr > td:not([data-label]) { justify-content: center; }
+  .p-paginator { flex-wrap: wrap; justify-content: center; }
+}
+
+/* Touch targets of at least 44 px */
+@media (max-width: 768px), (pointer: coarse) {
+  .p-button { min-height: 44px; }
+  .p-button.p-button-icon-only { min-width: 44px; }
+  .p-inputtext, .p-select, .p-multiselect, .p-autocomplete-input-multiple, .p-datepicker-input, .p-inputnumber-input { min-height: 44px; }
+  .p-select { align-items: center; }
+  .p-togglebutton, .p-selectbutton .p-togglebutton { min-height: 44px; }
+}

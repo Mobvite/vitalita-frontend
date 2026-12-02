@@ -39,7 +39,7 @@ function performSignIn() {
 <template>
   <main class="grid m-0 min-h-screen">
     <div class="col-12 lg:col-5 p-0"><auth-brand-panel/></div>
-    <div class="col-12 lg:col-7 flex align-items-center justify-content-center p-4 bg-white">
+    <div class="col-12 lg:col-7 flex align-items-start md:align-items-center justify-content-center px-3 py-4 md:p-4 bg-white">
       <form class="w-full auth-form" novalidate @submit.prevent="performSignIn">
         <span class="vt-chip">{{ $t('iam.sign-in.chip') }}</span>
         <h2 class="text-3xl mt-3">{{ $t('iam.sign-in.title') }}</h2>
