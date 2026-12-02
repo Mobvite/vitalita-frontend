@@ -7,23 +7,71 @@ import useProfilesStore from "../../application/profiles.store.js";
 import useCareContextStore from "../../../shared/application/care-context.store.js";
 import {CaregiverProfile} from "../../domain/model/caregiver-profile.entity.js";
 import {FamilyMemberProfile} from "../../domain/model/family-member-profile.entity.js";
-import TagListInput from "../components/tag-list-input.vue";
+import {PERU_PREFIX, PeruPhone} from "../../domain/model/peru-phone.js";
+import SuggestionTagsInput from "../components/suggestion-tags-input.vue";
+import ProfileAvatar from "../components/profile-avatar.vue";
+import PhotoPicker from "../components/photo-picker.vue";
+import {CERTIFICATIONS, PROFESSIONAL_TITLES} from "../constants/caregiver-suggestions.js";
+import {filterSuggestions} from "../../../monitoring/presentation/constants/form-suggestions.js";
+import {useSubmitGuard} from "../../../shared/presentation/composables/use-submit-guard.js";
+import FieldError from "../../../shared/presentation/components/field-error.vue";
+import ContactActions from "../../../shared/presentation/components/contact-actions.vue";
 
-const {t} = useI18n();
+/** Max length of "About me" in the Vitalita API. */
+const BIO_MAX_LENGTH = 500;
+
+const {t, locale} = useI18n();
 const toast = useToast();
 const iamStore = useIamStore();
 const store = useProfilesStore();
 const careContext = useCareContextStore();
+const {isSubmitting, guard} = useSubmitGuard();
+const {isSubmitting: isSavingPhoto, guard: guardPhoto} = useSubmitGuard();
+/** Errors by field of the form being saved. */
+const fieldErrors = ref({});
+const lang = computed(() => locale.value === 'es' ? 'es' : 'en');
 
+/**
+ * @param {{firstName: string, lastName: string}} data - Names typed in the form.
+ * @returns {Object<string, string>} Errors by field.
+ */
+function validateNames(data) {
+  const errors = {};
+  if (!data.firstName.trim()) errors.firstName = 'iam.validation.required';
+  if (!data.lastName.trim()) errors.lastName = 'iam.validation.required';
+  return errors;
+}
+
+/** phoneNumber holds only the 9 digits typed after +51. */
 const form = reactive({firstName: '', lastName: '', phoneNumber: '', professionalTitle: '', bio: '', certifications: []});
 /** Own data of a family member, shown next to the profile of the caregiver in charge. */
 const familyForm = reactive({firstName: '', lastName: '', phoneNumber: ''});
 const shownProfile = computed(() => iamStore.isCaregiver ? store.caregiverProfile : store.responsibleCaregiver);
+const titleSuggestions = ref([]);
+
+function searchTitles(event) {
+  titleSuggestions.value = filterSuggestions(PROFESSIONAL_TITLES[lang.value], event.query);
+}
+
+/** Parts of the profile that count for "Profile completed", with the field to focus. */
+const completion = computed(() => {
+  const profile = shownProfile.value;
+  const items = [
+    {key: 'photo', done: Boolean(profile?.photoUrl)},
+    {key: 'professional-title', done: Boolean(profile?.professionalTitle)},
+    {key: 'phone', done: Boolean(profile?.phoneNumber)},
+    {key: 'bio', done: Boolean(profile?.bio)},
+    {key: 'certifications', done: Boolean(profile?.certifications?.length)}
+  ];
+  const done = items.filter(item => item.done).length;
+  return {percent: Math.round(done / items.length * 100), missing: items.filter(item => !item.done)};
+});
 
 function fillForm() {
   if (!store.caregiverProfile) return;
   const {firstName, lastName, phoneNumber, professionalTitle, bio, certifications} = store.caregiverProfile;
-  Object.assign(form, {firstName, lastName, phoneNumber, professionalTitle, bio, certifications: [...certifications]});
+  Object.assign(form, {firstName, lastName, phoneNumber: PeruPhone.localPart(phoneNumber), professionalTitle, bio,
+    certifications: [...certifications]});
 }
 
 async function load() {
@@ -42,24 +90,60 @@ function fillFamilyForm() {
   Object.assign(familyForm, {firstName, lastName, phoneNumber});
 }
 
-async function saveFamilyMember() {
+const saveFamilyMember = () => guard(async () => {
+  fieldErrors.value = validateNames(familyForm);
+  if (Object.keys(fieldErrors.value).length > 0) return;
   const updated = new FamilyMemberProfile({...store.familyMemberProfile, ...familyForm});
   if (await store.updateFamilyMemberProfile(updated)) {
     toast.add({severity: 'success', summary: t('profiles.family-member.saved'), life: 3000});
   }
-}
+});
 
 /** True when the account was created but the profile step did not finish. */
 const profileLoaded = ref(false);
 const isProfileMissing = computed(() => profileLoaded.value && iamStore.isCaregiver && !store.caregiverProfile);
 
-async function save() {
+const save = () => guard(async () => {
+  const errors = validateNames(form);
+  const phoneError = PeruPhone.validate(form.phoneNumber);
+  if (phoneError) errors.phoneNumber = phoneError;
+  fieldErrors.value = errors;
+  if (Object.keys(errors).length > 0) return;
+  const data = {...form, professionalTitle: form.professionalTitle.trim(), phoneNumber: PeruPhone.toSaved(form.phoneNumber)};
   const saved = isProfileMissing.value
-    ? await store.createCaregiverProfile({...form, userId: iamStore.currentUserId})
-    : await store.updateCaregiverProfile(new CaregiverProfile({...store.caregiverProfile, ...form}));
+    ? await store.createCaregiverProfile({...data, userId: iamStore.currentUserId})
+    : await store.updateCaregiverProfile(new CaregiverProfile({...store.caregiverProfile, ...data}));
   if (saved) {
+    fillForm();
     toast.add({severity: 'success', summary: t('profiles.caregiver.saved'), life: 3000});
   }
+});
+
+// ---------- Photo ----------
+/**
+ * Uploads the chosen image right away; the store replaces the profile, so the card,
+ * the side menu and the emergency summary show the new photo at once.
+ * @param {File} file - Image already checked by the picker.
+ */
+function changePhoto(file) {
+  guardPhoto(async () => {
+    if (await store.changeCaregiverPhoto(file)) {
+      toast.add({severity: 'success', summary: t('profiles.photo.saved'), life: 3000});
+    } else {
+      toast.add({severity: 'error', summary: t(store.errors[0] ?? 'profiles.photo.upload-failed'),
+        detail: t('profiles.photo.formats'), life: 5000});
+    }
+  });
+}
+
+function removePhoto() {
+  guardPhoto(async () => {
+    if (await store.removeCaregiverPhoto()) {
+      toast.add({severity: 'success', summary: t('profiles.photo.removed'), life: 3000});
+    } else {
+      toast.add({severity: 'error', summary: t(store.errors[0] ?? 'profiles.errors.save'), life: 4000});
+    }
+  });
 }
 
 onMounted(load);
@@ -67,16 +151,46 @@ watch(() => careContext.selectedOlderAdultId, () => { if (iamStore.isFamilyMembe
 </script>
 
 <template>
-  <section class="grid" aria-labelledby="caregiver-title">
+  <section class="grid" aria-labelledby="caregiver-page-title">
+    <div class="col-12">
+      <h1 id="caregiver-page-title" class="vt-page-title">
+        {{ $t(iamStore.isCaregiver ? 'profiles.caregiver.title' : 'profiles.caregiver.family-title') }}
+      </h1>
+      <p class="vt-page-subtitle">{{ $t(iamStore.isCaregiver ? 'profiles.caregiver.subtitle' : 'profiles.caregiver.family-subtitle') }}</p>
+    </div>
     <div class="col-12 lg:col-4">
-      <article class="vt-card flex flex-column align-items-center text-center gap-2" aria-live="polite">
-        <pv-avatar :label="shownProfile?.initials ?? '?'" size="xlarge" shape="circle" class="profile-avatar" aria-hidden="true"/>
-        <h2 id="caregiver-title" class="text-xl mt-2">{{ shownProfile?.fullName ?? $t('common.loading') }}</h2>
+      <article class="vt-card flex flex-column align-items-center text-center gap-2 profile-card" aria-live="polite">
+        <template v-if="iamStore.isCaregiver && store.caregiverProfile">
+          <photo-picker :photo-url="store.caregiverProfile.photoUrl" :initials="store.caregiverProfile.initials" :busy="isSavingPhoto"
+                        :aria-label="$t('profiles.photo.change-aria')" :remove-message="$t('profiles.photo.remove-message')"
+                        @select="changePhoto" @remove="removePhoto"/>
+        </template>
+        <profile-avatar v-else :photo-url="shownProfile?.photoUrl" :initials="shownProfile?.initials" size="xlarge" class="profile-avatar"/>
+
+        <h2 id="caregiver-title" class="text-xl mt-2">{{ shownProfile?.fullName || $t('common.loading') }}</h2>
         <p class="m-0 text-600">{{ shownProfile?.professionalTitle || $t('profiles.caregiver.no-title') }}</p>
-        <p v-if="shownProfile?.phoneNumber" class="m-0 text-sm"><i class="pi pi-phone mr-1" aria-hidden="true"/>{{ shownProfile.phoneNumber }}</p>
-        <p v-if="shownProfile?.bio" class="m-0 text-sm text-600">{{ shownProfile.bio }}</p>
-        <div class="flex flex-wrap justify-content-center gap-1 mt-2">
-          <pv-tag v-for="certification in shownProfile?.certifications ?? []" :key="certification" :value="certification"/>
+        <template v-if="shownProfile?.phoneNumber">
+          <p class="m-0 text-sm"><i class="pi pi-phone mr-1" aria-hidden="true"/>{{ shownProfile.phoneNumber }}</p>
+          <contact-actions :name="shownProfile.fullName" :phone-number="shownProfile.phoneNumber" class="justify-content-center"/>
+        </template>
+        <p v-if="shownProfile?.bio" class="m-0 text-sm text-600 bio-text">{{ shownProfile.bio }}</p>
+        <div v-if="shownProfile?.certifications?.length" class="flex flex-wrap justify-content-center gap-1 mt-2">
+          <pv-tag v-for="certification in shownProfile.certifications" :key="certification" :value="certification" icon="pi pi-verified"/>
+        </div>
+
+        <div v-if="iamStore.isCaregiver && store.caregiverProfile" class="w-full text-left mt-3 completion">
+          <div class="flex justify-content-between text-sm font-semibold mb-2">
+            <span id="completion-label">{{ $t('profiles.caregiver.completion', {percent: completion.percent}) }}</span>
+          </div>
+          <pv-progress-bar :value="completion.percent" :show-value="false" class="completion-bar" aria-labelledby="completion-label"/>
+          <template v-if="completion.missing.length">
+            <p class="m-0 mt-2 text-xs text-600">{{ $t('profiles.caregiver.missing') }}</p>
+            <ul class="list-none p-0 m-0 mt-1 flex flex-wrap gap-1">
+              <li v-for="item in completion.missing" :key="item.key" class="vt-chip vt-chip--alert">
+                {{ $t(`profiles.caregiver.parts.${item.key}`) }}
+              </li>
+            </ul>
+          </template>
         </div>
       </article>
     </div>
@@ -85,37 +199,70 @@ watch(() => careContext.selectedOlderAdultId, () => { if (iamStore.isFamilyMembe
       <form class="vt-card" novalidate @submit.prevent="save">
         <h3 class="text-lg mb-3">{{ $t('profiles.caregiver.edit') }}</h3>
         <pv-message v-if="isProfileMissing" severity="warn" class="mb-3">{{ $t('profiles.caregiver.complete-profile') }}</pv-message>
-        <div class="grid">
-          <div class="col-12 md:col-6 flex flex-column gap-2">
-            <label for="caregiver-first-name">{{ $t('iam.fields.first-name') }} *</label>
-            <pv-input-text id="caregiver-first-name" v-model="form.firstName" aria-required="true"/>
+
+        <fieldset class="form-section">
+          <legend>{{ $t('profiles.caregiver.sections.personal') }}</legend>
+          <div class="grid">
+            <div class="col-12 md:col-6 flex flex-column gap-2">
+              <label for="caregiver-first-name">{{ $t('iam.fields.first-name') }} *</label>
+              <pv-input-text id="caregiver-first-name" v-model="form.firstName" autocomplete="given-name" aria-required="true"
+                             :invalid="Boolean(fieldErrors.firstName)" aria-describedby="caregiver-first-name-error"/>
+              <field-error id="caregiver-first-name-error" :error="fieldErrors.firstName"/>
+            </div>
+            <div class="col-12 md:col-6 flex flex-column gap-2">
+              <label for="caregiver-last-name">{{ $t('iam.fields.last-name') }} *</label>
+              <pv-input-text id="caregiver-last-name" v-model="form.lastName" autocomplete="family-name" aria-required="true"
+                             :invalid="Boolean(fieldErrors.lastName)" aria-describedby="caregiver-last-name-error"/>
+              <field-error id="caregiver-last-name-error" :error="fieldErrors.lastName"/>
+            </div>
+            <div class="col-12 md:col-6 flex flex-column gap-2">
+              <label for="caregiver-phone">{{ $t('profiles.fields.phone') }}</label>
+              <pv-input-group>
+                <pv-input-group-addon aria-hidden="true">{{ PERU_PREFIX }}</pv-input-group-addon>
+                <pv-input-text id="caregiver-phone" v-model="form.phoneNumber" inputmode="numeric" autocomplete="tel-national"
+                               maxlength="11" placeholder="987654321" :invalid="Boolean(fieldErrors.phoneNumber)"
+                               :aria-label="$t('profiles.fields.phone-peru')" aria-describedby="caregiver-phone-help caregiver-phone-error"/>
+              </pv-input-group>
+              <small id="caregiver-phone-help" class="text-600">{{ $t('profiles.fields.phone-help') }}</small>
+              <field-error id="caregiver-phone-error" :error="fieldErrors.phoneNumber"/>
+            </div>
           </div>
-          <div class="col-12 md:col-6 flex flex-column gap-2">
-            <label for="caregiver-last-name">{{ $t('iam.fields.last-name') }} *</label>
-            <pv-input-text id="caregiver-last-name" v-model="form.lastName" aria-required="true"/>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>{{ $t('profiles.caregiver.sections.professional') }}</legend>
+          <div class="grid">
+            <div class="col-12 flex flex-column gap-2">
+              <label for="professional-title">{{ $t('profiles.fields.professional-title') }}</label>
+              <pv-auto-complete input-id="professional-title" v-model="form.professionalTitle" :suggestions="titleSuggestions"
+                                dropdown fluid maxlength="100" :placeholder="$t('profiles.fields.professional-title-placeholder')"
+                                @complete="searchTitles"/>
+            </div>
+            <div class="col-12 flex flex-column gap-2">
+              <label for="certifications">{{ $t('profiles.fields.certifications') }}</label>
+              <suggestion-tags-input v-model="form.certifications" input-id="certifications" :options="CERTIFICATIONS[lang]"
+                                     :placeholder="$t('profiles.fields.certifications-suggest')"/>
+            </div>
           </div>
-          <div class="col-12 md:col-6 flex flex-column gap-2">
-            <label for="professional-title">{{ $t('profiles.fields.professional-title') }}</label>
-            <pv-input-text id="professional-title" v-model="form.professionalTitle"/>
-          </div>
-          <div class="col-12 md:col-6 flex flex-column gap-2">
-            <label for="caregiver-phone">{{ $t('profiles.fields.phone') }}</label>
-            <pv-input-text id="caregiver-phone" v-model="form.phoneNumber" inputmode="tel"/>
-          </div>
-          <div class="col-12 flex flex-column gap-2">
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>{{ $t('profiles.caregiver.sections.about') }}</legend>
+          <div class="flex flex-column gap-2">
             <label for="bio">{{ $t('profiles.fields.bio') }}</label>
-            <pv-textarea id="bio" v-model="form.bio" rows="3" auto-resize/>
+            <pv-textarea id="bio" v-model="form.bio" rows="4" auto-resize :maxlength="BIO_MAX_LENGTH" aria-describedby="bio-count"
+                         :placeholder="$t('profiles.fields.bio-placeholder')"/>
+            <small id="bio-count" class="text-600 text-right" aria-live="polite">
+              {{ $t('profiles.fields.characters', {count: form.bio.length, max: BIO_MAX_LENGTH}) }}
+            </small>
           </div>
-          <div class="col-12 flex flex-column gap-2">
-            <label for="certifications">{{ $t('profiles.fields.certifications') }}</label>
-            <tag-list-input v-model="form.certifications" input-id="certifications" :placeholder="$t('profiles.fields.certifications-placeholder')"/>
-          </div>
-        </div>
+        </fieldset>
+
         <div aria-live="polite">
           <pv-message v-for="error in store.errors" :key="error" severity="error" class="mb-3">{{ $t(error) }}</pv-message>
         </div>
         <div class="flex justify-content-end">
-          <pv-button type="submit" :label="$t('common.save')" icon="pi pi-check"/>
+          <pv-button type="submit" :label="$t('common.save')" icon="pi pi-check" :loading="isSubmitting"/>
         </div>
       </form>
     </div>
@@ -126,11 +273,15 @@ watch(() => careContext.selectedOlderAdultId, () => { if (iamStore.isFamilyMembe
         <div class="grid">
           <div class="col-12 md:col-6 flex flex-column gap-2">
             <label for="family-member-first-name">{{ $t('iam.fields.first-name') }} *</label>
-            <pv-input-text id="family-member-first-name" v-model="familyForm.firstName" autocomplete="given-name" aria-required="true"/>
+            <pv-input-text id="family-member-first-name" v-model="familyForm.firstName" autocomplete="given-name" aria-required="true" :invalid="Boolean(fieldErrors.firstName)"
+                          aria-describedby="family-member-first-name-error"/>
+            <field-error id="family-member-first-name-error" :error="fieldErrors.firstName"/>
           </div>
           <div class="col-12 md:col-6 flex flex-column gap-2">
             <label for="family-member-last-name">{{ $t('iam.fields.last-name') }} *</label>
-            <pv-input-text id="family-member-last-name" v-model="familyForm.lastName" autocomplete="family-name" aria-required="true"/>
+            <pv-input-text id="family-member-last-name" v-model="familyForm.lastName" autocomplete="family-name" aria-required="true" :invalid="Boolean(fieldErrors.lastName)"
+                          aria-describedby="family-member-last-name-error"/>
+            <field-error id="family-member-last-name-error" :error="fieldErrors.lastName"/>
           </div>
           <div class="col-12 md:col-6 flex flex-column gap-2">
             <label for="family-member-phone">{{ $t('profiles.fields.phone') }}</label>
@@ -141,7 +292,7 @@ watch(() => careContext.selectedOlderAdultId, () => { if (iamStore.isFamilyMembe
           <pv-message v-for="error in store.errors" :key="error" severity="error" class="mb-3">{{ $t(error) }}</pv-message>
         </div>
         <div class="flex justify-content-end">
-          <pv-button type="submit" :label="$t('common.save')" icon="pi pi-check"/>
+          <pv-button type="submit" :label="$t('common.save')" icon="pi pi-check" :loading="isSubmitting"/>
         </div>
       </form>
     </div>
@@ -149,6 +300,13 @@ watch(() => careContext.selectedOlderAdultId, () => { if (iamStore.isFamilyMembe
 </template>
 
 <style scoped>
-.profile-avatar { background: var(--vt-primary); color: #fff; font-weight: 700; }
+.profile-avatar { width: 6rem !important; height: 6rem !important; font-size: 2rem; }
+.bio-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.completion-bar { height: 0.5rem; }
+.form-section { border: none; padding: 0; margin: 0 0 1.5rem; min-width: 0; }
+.form-section legend { font-weight: 700; margin-bottom: 0.75rem; color: var(--vt-primary); }
 label { font-size: 0.875rem; font-weight: 500; }
+@media (min-width: 992px) {
+  .profile-card { position: sticky; top: 5rem; }
+}
 </style>

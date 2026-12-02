@@ -1,12 +1,16 @@
 <script setup>
-import {computed, onMounted} from "vue";
-import {useRouter} from "vue-router";
+import {computed, nextTick, onMounted, ref} from "vue";
+import {useRoute, useRouter} from "vue-router";
+import {useI18n} from "vue-i18n";
 import useIamStore from "../../../iam/application/iam.store.js";
 import useSubscriptionsStore from "../../application/subscriptions.store.js";
 import useProfilesStore from "../../../profiles/application/profiles.store.js";
 import {useDateFormat} from "../../../shared/presentation/composables/use-date-format.js";
+import PlanCards from "../components/plan-cards.vue";
 
 const router = useRouter();
+const route = useRoute();
+const {t} = useI18n();
 const iamStore = useIamStore();
 const store = useSubscriptionsStore();
 const profilesStore = useProfilesStore();
@@ -17,19 +21,33 @@ const status = computed(() => subscription.value?.effectiveStatus ?? 'Active');
 const usage = computed(() => Math.min(100, Math.round((profilesStore.olderAdultsCount / store.currentPlan.maxOlderAdults) * 100)));
 const statusSeverity = {Active: 'success', Expired: 'danger', Cancelled: 'secondary', Pending: 'warn'};
 const paymentSeverity = {Approved: 'success', Rejected: 'danger'};
+const billingPeriod = ref('Monthly');
+const periodOptions = computed(() => [
+  {label: t('subscriptions.plans.monthly'), value: 'Monthly'},
+  {label: t('subscriptions.plans.annual'), value: 'Annual'}
+]);
+const visiblePlans = computed(() => store.plans
+    .filter(plan => plan.active && (!plan.isPaid() || plan.billingPeriod === billingPeriod.value)));
 
 onMounted(async () => {
   await profilesStore.initialize(iamStore.currentUserId, iamStore.isCaregiver);
   await store.fetchCurrentSubscription(iamStore.currentUserId);
   await store.fetchPayments();
+  if (store.plans.length === 0) await store.fetchPlans();
+  if (store.currentPlan.isPaid()) billingPeriod.value = store.currentPlan.billingPeriod;
+  // "View plans" buttons of other screens open this page at the plans section.
+  if (route.hash === '#plans') {
+    await nextTick();
+    document.getElementById('plans')?.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
 });
 </script>
 
 <template>
   <section aria-labelledby="subscription-title">
-    <div class="flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
+    <div class="vt-page-header mb-4">
       <div>
-        <h2 id="subscription-title" class="vt-page-title">{{ $t('subscriptions.mine.title') }}</h2>
+        <h1 id="subscription-title" class="vt-page-title">{{ $t('subscriptions.mine.title') }}</h1>
         <p class="vt-page-subtitle">{{ $t('subscriptions.mine.subtitle') }}</p>
       </div>
       <pv-button :label="$t('subscriptions.mine.change')" icon="pi pi-sync" outlined @click="router.push({name: 'subscriptions-plans'})"/>
@@ -71,8 +89,13 @@ onMounted(async () => {
       <div class="col-12 lg:col-7">
         <article class="vt-card">
           <h3 class="text-lg mb-3">{{ $t('subscriptions.mine.payments') }}</h3>
-          <pv-data-table :value="store.payments" data-key="id" responsive-layout="stack" breakpoint="640px" :aria-label="$t('subscriptions.mine.payments')">
-            <template #empty>{{ $t('subscriptions.mine.no-payments') }}</template>
+          <pv-data-table :value="store.payments" data-key="id" v-stack-table :aria-label="$t('subscriptions.mine.payments')">
+            <template #empty>
+              <div class="vt-empty">
+                <i class="pi pi-receipt" aria-hidden="true"/>
+                <p>{{ $t('subscriptions.mine.no-payments') }}</p>
+              </div>
+            </template>
             <pv-column :header="$t('monitoring.records.date')"><template #body="{data}">{{ formatDateTime(data.paidAt) }}</template></pv-column>
             <pv-column :header="$t('subscriptions.checkout.method')"><template #body="{data}">{{ $t(`subscriptions.methods.${data.paymentMethod}`) }}</template></pv-column>
             <pv-column :header="$t('subscriptions.checkout.total')"><template #body="{data}">S/ {{ data.amount.toFixed(2) }}</template></pv-column>
@@ -83,6 +106,18 @@ onMounted(async () => {
         </article>
       </div>
     </div>
+
+    <section id="plans" class="mt-5" aria-labelledby="my-plans-title" tabindex="-1">
+      <div class="flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+          <h3 id="my-plans-title" class="text-xl">{{ $t('subscriptions.mine.compare-title') }}</h3>
+          <p class="vt-page-subtitle m-0">{{ $t('subscriptions.mine.compare-subtitle') }}</p>
+        </div>
+        <pv-select-button v-model="billingPeriod" :options="periodOptions" option-label="label" option-value="value"
+                          :allow-empty="false" :aria-label="$t('subscriptions.plans.period')"/>
+      </div>
+      <plan-cards :plans="visiblePlans" :older-adults-count="profilesStore.olderAdultsCount" upgrade-labels/>
+    </section>
   </section>
 </template>
 

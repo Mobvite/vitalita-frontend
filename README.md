@@ -290,7 +290,7 @@ The local backend must allow the `http://localhost:5173` origin in its CORS conf
 
 #### Feature flags
 
-The Vitalita API does not have every resource yet. A flag is on only when its value is `"true"`. With a flag off, its screens and cards are hidden and its endpoints are never called. They are `false` in `.env.production` and `true` in `.env.development`.
+The Vitalita API does not have every resource yet. A flag is on only when its value is `"true"`. With a flag off, its screens and cards are hidden and its endpoints are never called. They are `true` in `.env.production` and in `.env.development`; set one to `false` to hide its part against an API without those resources.
 
 | Flag | Resources | What it shows |
 |---|---|---|

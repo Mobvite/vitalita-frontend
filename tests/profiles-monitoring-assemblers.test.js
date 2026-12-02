@@ -28,9 +28,21 @@ test('older adult becomes the SaveOlderAdultResource with a DateOnly birth date 
     assert.deepEqual(resource, {
         caregiverId: 2, firstName: 'Rosa', lastName: 'Quispe', birthDate: '1948-03-09', documentNumber: '12345678',
         bloodType: 'O+', allergies: ['Penicillin'], chronicConditions: [],
-        emergencyContact: {name: '', phoneNumber: '999888777', relationship: 'Daughter'}, observations: '', status: 'Active'
+        emergencyContact: {name: '', phoneNumber: '999888777', relationship: 'Daughter'}, observations: '', photoUrl: '', status: 'Active'
     });
     assert.equal('id' in resource, false);
+});
+
+test('the photo of an older adult is optional and travels in the full PUT body', () => {
+    assert.equal(ProfilesAssembler.toOlderAdultFromResource(olderAdultResource).photoUrl, '');
+    assert.equal(ProfilesAssembler.toOlderAdultFromResource({...olderAdultResource, photoUrl: null}).photoUrl, '');
+    const photo = 'https://res.cloudinary.com/demo/image/upload/vitalita/older-adults/rosa.jpg';
+    const olderAdult = ProfilesAssembler.toOlderAdultFromResource({...olderAdultResource, photoUrl: photo});
+    const resource = ProfilesAssembler.toResourceFromOlderAdult(olderAdult);
+    assert.equal(resource.photoUrl, photo);
+    assert.equal(resource.status, 'Active');
+    olderAdult.archive();
+    assert.equal(ProfilesAssembler.toResourceFromOlderAdult(olderAdult).photoUrl, photo);
 });
 
 test('archiving is an update with Status Archived', () => {

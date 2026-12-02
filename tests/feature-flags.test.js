@@ -18,8 +18,8 @@ test('a flag is on only when its variable is "true"', () => {
         VITE_FEATURE_ASSET_MANAGEMENT: '1'}), {monitoringExtended: false, planning: true, assetManagement: false});
 });
 
-test('production turns the flags off and development turns them on', () => {
-    for (const [file, value] of [['.env.production', 'false'], ['.env.development', 'true']]) {
+test('production and development turn every flag on', () => {
+    for (const [file, value] of [['.env.production', 'true'], ['.env.development', 'true']]) {
         const content = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
         for (const variable of VARIABLES) assert.match(content, new RegExp(`^${variable}="${value}"$`, 'm'), `${file} ${variable}`);
     }

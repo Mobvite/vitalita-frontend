@@ -18,6 +18,32 @@ const assetManagementApi = new AssetManagementApi();
 const RECENT_EXAMS = 5;
 
 /**
+ * Chooses the i18n key for a failed evidence. The API answers 400 when the storage URL or
+ * the file is not valid for the older adult, 403 without access, 409 when the file is already
+ * linked to the exam and 415 for a file type it does not accept. Errors without a status come
+ * from the upload to Cloudinary (or the local demo storage).
+ * @param {{status?: number}} error - Error of the API client or of the upload.
+ * @returns {string} i18n key.
+ */
+function evidenceErrorKeyFor(error) {
+    if (error.status === 400) return 'asset-management.errors.invalid-data';
+    if (error.status === 403) return 'asset-management.errors.forbidden';
+    if (error.status === 409) return 'asset-management.errors.duplicated-evidence';
+    if (error.status === 415) return 'asset-management.errors.file-type';
+    return FileStorage.isCloudConfigured() ? 'asset-management.errors.upload' : 'asset-management.errors.local-size';
+}
+
+/**
+ * Identifies a file chosen for an exam, so a retry of the same file finds the asset already saved.
+ * @param {number} olderAdultId - Older adult owner of the file.
+ * @param {number} examId - Exam to link.
+ * @param {File} file - File selected by the user.
+ * @returns {string} Key.
+ */
+const pendingAssetKey = (olderAdultId, examId, file) =>
+    [olderAdultId, examId, file.name, file.size, file.lastModified].join(':');
+
+/**
  * Application store for the Resource and Asset Management context.
  * It reads other contexts only through their stores, never through their APIs.
  */
@@ -28,6 +54,8 @@ const useAssetManagementStore = defineStore('asset-management', () => {
     const errors = ref([]);
     const isUploading = ref(false);
     const isLoading = ref(false);
+    /** Assets saved in the API whose evidence could not be saved yet. The API has no DELETE. */
+    const pendingAssets = new Map();
 
     // ---------- Evidences (US19) ----------
 
@@ -39,10 +67,15 @@ const useAssetManagementStore = defineStore('asset-management', () => {
     async function fetchEvidences(olderAdultId, examIds) {
         if (!featureFlags.assetManagement || !olderAdultId) return;
         try {
-            clinicalAssets.value = AssetManagementAssembler.toClinicalAssets(await assetManagementApi.getClinicalAssets(olderAdultId));
-            evidences.value = examIds.length > 0
+            const assets = AssetManagementAssembler.toClinicalAssets(await assetManagementApi.getClinicalAssets(olderAdultId));
+            const loaded = examIds.length > 0
                 ? AssetManagementAssembler.toEvidences(await assetManagementApi.getEvidencesByExamIds(examIds))
                 : [];
+            // The API has no DELETE, so a record saved while this request was running is kept.
+            const keepNew = (current, fresh, belongs) => [
+                ...fresh, ...current.filter(item => belongs(item) && !fresh.some(other => other.id === item.id))];
+            clinicalAssets.value = keepNew(clinicalAssets.value, assets, asset => asset.olderAdultId === olderAdultId);
+            evidences.value = keepNew(evidences.value, loaded, evidence => examIds.includes(evidence.examId));
         } catch (error) {
             console.error(error);
             errors.value.push('asset-management.errors.load');
@@ -62,7 +95,8 @@ const useAssetManagementStore = defineStore('asset-management', () => {
 
     /**
      * Uploads a photo or PDF and links it to an exam.
-     * The exam stays saved even if the upload fails (US19, scenario 2).
+     * The exam stays saved even if the upload fails (US19, scenario 2). When the asset is saved
+     * but its evidence fails, a retry of the same file reuses that asset instead of uploading it again.
      * @param {Object} params - Evidence data.
      * @param {number} params.olderAdultId - Older adult owner of the file.
      * @param {number} params.examId - Exam to link.
@@ -78,23 +112,29 @@ const useAssetManagementStore = defineStore('asset-management', () => {
             return false;
         }
         isUploading.value = true;
+        const key = pendingAssetKey(olderAdultId, examId, file);
         try {
-            const storageUrl = await FileStorage.upload(file);
-            const asset = new ClinicalAsset({
-                olderAdultId, fileName: file.name, storageUrl, contentType: file.type,
-                assetType: file.type === 'application/pdf' ? AssetType.CLINICAL_DOCUMENT : AssetType.EXAM_IMAGE
-            });
-            const savedAsset = AssetManagementAssembler.toEntity(ClinicalAsset,
-                await assetManagementApi.createClinicalAsset(AssetManagementAssembler.toResource(asset)));
+            let savedAsset = pendingAssets.get(key);
+            if (!savedAsset) {
+                const storageUrl = await FileStorage.upload(file);
+                const asset = new ClinicalAsset({
+                    olderAdultId, fileName: file.name, storageUrl, contentType: file.type,
+                    assetType: file.type === 'application/pdf' ? AssetType.CLINICAL_DOCUMENT : AssetType.EXAM_IMAGE
+                });
+                savedAsset = AssetManagementAssembler.toEntity(ClinicalAsset,
+                    await assetManagementApi.createClinicalAsset(AssetManagementAssembler.toResource(asset)));
+                clinicalAssets.value.push(savedAsset);
+                pendingAssets.set(key, savedAsset);
+            }
             const evidence = new ExamEvidence({examId, assetId: savedAsset.id, description});
             const savedEvidence = AssetManagementAssembler.toEntity(ExamEvidence,
                 await assetManagementApi.createEvidence(AssetManagementAssembler.toResource(evidence)));
-            clinicalAssets.value.push(savedAsset);
+            pendingAssets.delete(key);
             evidences.value.push(savedEvidence);
             return true;
         } catch (error) {
             console.error(error);
-            errors.value.push(FileStorage.isCloudConfigured() ? 'asset-management.errors.upload' : 'asset-management.errors.local-size');
+            errors.value.push(evidenceErrorKeyFor(error));
             return false;
         } finally {
             isUploading.value = false;
@@ -141,7 +181,8 @@ const useAssetManagementStore = defineStore('asset-management', () => {
         return new EmergencySummary({
             patient: {
                 fullName: olderAdult.fullName, age: olderAdult.age, documentNumber: olderAdult.documentNumber,
-                bloodType: olderAdult.bloodType, birthDate: olderAdult.birthDate
+                bloodType: olderAdult.bloodType, birthDate: olderAdult.birthDate,
+                photoUrl: olderAdult.photoUrl, initials: olderAdult.initials
             },
             allergies: olderAdult.allergies,
             chronicConditions: olderAdult.chronicConditions,
@@ -156,7 +197,8 @@ const useAssetManagementStore = defineStore('asset-management', () => {
             })),
             emergencyContact: {...olderAdult.emergencyContact},
             caregiver: caregiver ? {
-                fullName: caregiver.fullName, professionalTitle: caregiver.professionalTitle, phoneNumber: caregiver.phoneNumber
+                fullName: caregiver.fullName, professionalTitle: caregiver.professionalTitle, phoneNumber: caregiver.phoneNumber,
+                photoUrl: caregiver.photoUrl, initials: caregiver.initials
             } : {},
             observations: olderAdult.observations
         });

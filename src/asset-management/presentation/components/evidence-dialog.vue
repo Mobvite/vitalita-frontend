@@ -1,5 +1,5 @@
 <script setup>
-import {computed, ref} from "vue";
+import {computed, ref, watch} from "vue";
 import {useI18n} from "vue-i18n";
 import {useToast} from "primevue";
 import useAssetManagementStore from "../../application/asset-management.store.js";
@@ -21,8 +21,11 @@ const description = ref('');
 const isDragging = ref(false);
 const items = computed(() => props.exam ? store.getEvidencesForExam(props.exam.id) : []);
 
+watch(visible, (open) => { if (open) store.errors = []; });
+
 async function upload(file) {
-  if (!file || !props.exam) return;
+  // The store keeps isUploading while a file goes up, so a second file waits for the first one.
+  if (!file || !props.exam || store.isUploading) return;
   const saved = await store.attachEvidence({olderAdultId: props.olderAdultId, examId: props.exam.id, file, description: description.value});
   if (saved) {
     toast.add({severity: 'success', summary: t('asset-management.evidence.saved'), life: 3000});
@@ -44,7 +47,10 @@ function onDrop(event) {
 <template>
   <pv-dialog v-model:visible="visible" modal :style="{width: '40rem'}" :breakpoints="{'640px': '95vw'}"
              :header="$t('asset-management.evidence.title', {name: exam?.examType ?? ''})">
-    <p v-if="!items.length" class="text-600 mt-0">{{ $t('asset-management.evidence.empty') }}</p>
+    <div v-if="!items.length" class="vt-empty">
+      <i class="pi pi-images" aria-hidden="true"/>
+      <p>{{ $t('asset-management.evidence.empty') }}</p>
+    </div>
     <ul v-else class="list-none p-0 m-0 grid">
       <li v-for="item in items" :key="item.evidence.id" class="col-12 sm:col-6">
         <figure class="evidence-card m-0">
@@ -87,12 +93,12 @@ function onDrop(event) {
 <style scoped>
 .evidence-card { border: 1px solid var(--vt-border); border-radius: 12px; overflow: hidden; background: var(--vt-surface); }
 .evidence-image { width: 100%; height: 9rem; object-fit: cover; }
-.evidence-file { display: grid; place-items: center; height: 9rem; background: var(--vt-background); color: #DC2626; }
+.evidence-file { display: grid; place-items: center; height: 9rem; background: var(--vt-background); color: var(--vt-danger); }
 .drop-zone {
   display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 1.5rem;
   border: 2px dashed var(--vt-secondary); border-radius: 12px; background: var(--vt-mint);
   color: var(--vt-primary); cursor: pointer; text-align: center;
 }
-.drop-zone--active { background: #CCFBF1; }
+.drop-zone--active { background: var(--vt-mint-strong); }
 .drop-zone:focus-within { outline: 3px solid var(--vt-secondary); outline-offset: 2px; }
 </style>

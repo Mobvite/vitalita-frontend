@@ -35,6 +35,8 @@ const invalid = computed(() => ({
 const cancelsPaidPlan = computed(() => Boolean(plan.value) && !plan.value.isPaid() && store.currentPlan.isPaid());
 
 async function pay() {
+  // The buttons show :loading while the store processes; this also stops a second Enter.
+  if (store.isProcessing) return;
   if (cancelsPaidPlan.value && !confirmingDowngrade.value) {
     confirmingDowngrade.value = true;
     return;
@@ -58,7 +60,7 @@ onMounted(async () => {
   <section v-if="plan" class="grid" aria-labelledby="checkout-title">
     <div class="col-12 lg:col-7">
       <article class="vt-card">
-        <h2 id="checkout-title" class="vt-page-title">{{ $t('subscriptions.checkout.heading') }}</h2>
+        <h1 id="checkout-title" class="vt-page-title">{{ $t('subscriptions.checkout.heading') }}</h1>
 
         <div v-if="result === 'approved'" class="text-center py-4" role="status">
           <i class="pi pi-check-circle text-6xl text-primary" aria-hidden="true"/>

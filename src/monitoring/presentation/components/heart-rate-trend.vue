@@ -28,9 +28,9 @@ const summary = computed(() => props.signs.map(sign => `${formatTime(sign.measur
   <figure class="m-0">
     <svg v-if="points.length" :viewBox="`0 0 ${width} ${height}`" class="w-full" role="img" :aria-label="summary">
       <line v-for="line in 3" :key="line" :x1="padding" :x2="width - padding"
-            :y1="(height / 4) * line" :y2="(height / 4) * line" stroke="#E2E8F0"/>
-      <path :d="path" fill="none" stroke="#14B8A6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle v-for="(point, index) in points" :key="index" :cx="point.x" :cy="point.y" r="3.5" fill="#0F766E"/>
+            :y1="(height / 4) * line" :y2="(height / 4) * line" stroke="#DCEFE9"/>
+      <path :d="path" fill="none" stroke="#17887A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle v-for="(point, index) in points" :key="index" :cx="point.x" :cy="point.y" r="3.5" fill="#0B6B63"/>
     </svg>
     <p v-else class="text-sm text-600">{{ $t('monitoring.summary.no-trend') }}</p>
   </figure>

@@ -38,6 +38,7 @@ export class ProfilesAssembler {
             allergies: resource.allergies ?? [],
             chronicConditions: resource.chronicConditions ?? [],
             observations: resource.observations ?? '',
+            photoUrl: resource.photoUrl ?? '',
             emergencyContact: {
                 name: contact.name ?? '', phoneNumber: contact.phoneNumber ?? '', relationship: contact.relationship ?? ''
             }
@@ -71,6 +72,7 @@ export class ProfilesAssembler {
                 relationship: contact.relationship ?? ''
             },
             observations: olderAdult.observations?.trim() ?? '',
+            photoUrl: olderAdult.photoUrl?.trim() ?? '',
             status: olderAdult.status
         };
     }

@@ -27,8 +27,19 @@ export class CareActivity {
         this.completed = completed;
     }
 
+    /**
+     * Checks every field and returns the i18n key of the error of each invalid one.
+     * @returns {{activityType?: string, description?: string}} Errors by field; empty when valid.
+     */
+    validate() {
+        const errors = {};
+        if (!Object.values(CareActivityType).includes(this.activityType)) errors.activityType = 'iam.validation.required';
+        if (this.description.trim().length < 3) errors.description = 'monitoring.validation.description-min';
+        return errors;
+    }
+
     /** @returns {boolean} True when the note can be saved. */
     isValid() {
-        return this.description.trim().length >= 3 && Object.values(CareActivityType).includes(this.activityType);
+        return Object.keys(this.validate()).length === 0;
     }
 }

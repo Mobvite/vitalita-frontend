@@ -11,7 +11,7 @@ const profilesRoutes = [
     { path: 'older-adults/new',      name: 'profiles-older-adult-new',  component: olderAdultForm,   meta: { title: 'profiles.older-adult-form.new-title', roles: [CAREGIVER] } },
     { path: 'older-adults/:id/edit', name: 'profiles-older-adult-edit', component: olderAdultForm,   meta: { title: 'profiles.older-adult-form.edit-title', roles: [CAREGIVER] } },
     { path: 'family-members',        name: 'profiles-family-members',   component: familyMemberList, meta: { title: 'profiles.family.title' } },
-    { path: 'caregiver-profile',     name: 'profiles-caregiver-profile', component: caregiverProfile, meta: { title: 'profiles.caregiver.title' } }
+    { path: 'caregiver-profile',     name: 'profiles-caregiver-profile', component: caregiverProfile, meta: { title: 'profiles.caregiver.title', familyTitle: 'profiles.caregiver.family-title' } }
 ];
 
 export default profilesRoutes;

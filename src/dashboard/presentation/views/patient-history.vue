@@ -43,7 +43,7 @@ watch(() => careContext.selectedOlderAdultId, store.load);
 
 <template>
   <section aria-labelledby="history-title">
-    <h2 id="history-title" class="vt-page-title">{{ $t('dashboard.history.title') }}</h2>
+    <h1 id="history-title" class="vt-page-title">{{ $t('dashboard.history.title') }}</h1>
     <p class="vt-page-subtitle mb-4">{{ $t('dashboard.history.subtitle') }}</p>
 
     <form class="vt-card grid mb-3" role="search" :aria-label="$t('dashboard.history.filters')" @submit.prevent>
@@ -63,17 +63,21 @@ watch(() => careContext.selectedOlderAdultId, store.load);
       </div>
       <div class="col-12">
         <pv-select-button v-model="filters.types" :options="typeOptions" option-label="label" option-value="value"
-                          multiple class="flex-wrap" :aria-label="$t('dashboard.history.types')"/>
+                          multiple class="vt-scroll-x" :aria-label="$t('dashboard.history.types')"/>
       </div>
     </form>
 
     <article class="vt-card" aria-live="polite">
       <p class="text-sm text-600 mt-0">{{ $t('dashboard.history.count', {count: results.length}, results.length) }}</p>
-      <p v-if="!results.length" class="m-0">{{ $t('dashboard.history.empty') }}</p>
+      <div v-if="!results.length" class="vt-empty">
+        <i class="pi pi-history" aria-hidden="true"/>
+        <p>{{ $t('dashboard.history.empty') }}</p>
+        <pv-button :label="$t('dashboard.history.clear')" icon="pi pi-filter-slash" outlined size="small" @click="clearFilters"/>
+      </div>
       <ol v-else class="list-none p-0 m-0 flex flex-column gap-2">
         <li v-for="entry in pagedResults" :key="entry.id" class="history-row">
           <span class="history-icon" aria-hidden="true"><i :class="['pi', typeIcon[entry.type]]"/></span>
-          <div class="flex-1">
+          <div class="history-text">
             <p class="m-0 font-semibold">{{ entry.title }}</p>
             <p class="m-0 text-sm text-600">{{ entry.description }}</p>
           </div>
@@ -86,6 +90,11 @@ watch(() => careContext.selectedOlderAdultId, store.load);
 </template>
 
 <style scoped>
-.history-row { display: flex; align-items: flex-start; gap: 0.9rem; padding: 0.75rem; border-radius: 10px; background: var(--vt-background); }
+.history-row { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 0.25rem 0.9rem; padding: 0.75rem; border-radius: 10px; background: var(--vt-background); }
+.history-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+/* Phones: the date goes under the text instead of squeezing it */
+@media (max-width: 768px) {
+  .history-row time { order: 3; width: 100%; padding-left: 3.15rem; }
+}
 .history-icon { width: 2.25rem; height: 2.25rem; border-radius: 10px; display: grid; place-items: center; background: var(--vt-mint); color: var(--vt-primary); flex-shrink: 0; }
 </style>

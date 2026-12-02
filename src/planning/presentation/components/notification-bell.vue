@@ -25,7 +25,10 @@ watch(() => iamStore.currentUserId, (userId) => userId && store.startNotificatio
       <pv-button :label="$t('planning.notifications.read-all')" text size="small" :disabled="!store.unreadCount"
                  @click="store.markAllNotificationsRead()"/>
     </div>
-    <p v-if="!store.sortedNotifications.length" class="text-600">{{ $t('planning.notifications.empty') }}</p>
+    <div v-if="!store.sortedNotifications.length" class="vt-empty">
+      <i class="pi pi-bell" aria-hidden="true"/>
+      <p>{{ $t('planning.notifications.empty') }}</p>
+    </div>
     <ul v-else class="list-none p-0 m-0 flex flex-column gap-2" aria-live="polite">
       <li v-for="notification in store.sortedNotifications" :key="notification.id">
         <button type="button" class="notification-item" :class="{'notification-item--unread': notification.isUnread()}"

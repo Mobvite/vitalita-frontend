@@ -3,6 +3,8 @@ import {computed, ref} from "vue";
 import {ProfilesApi} from "../infrastructure/profiles-api.js";
 import {CaregiverProfile} from "../domain/model/caregiver-profile.entity.js";
 import {ProfilesAssembler} from "../infrastructure/profiles.assembler.js";
+import {ProfilePhoto} from "../domain/model/profile-photo.js";
+import {FileStorage} from "../../asset-management/infrastructure/file-storage.js";
 import useCareContextStore from "../../shared/application/care-context.store.js";
 import useSubscriptionsStore from "../../subscriptions/application/subscriptions.store.js";
 
@@ -414,6 +416,82 @@ const useProfilesStore = defineStore('profiles', () => {
     }
 
     /**
+     * Uploads a new photo of the caregiver to Cloudinary (vitalita/profiles) and saves its
+     * secure_url in photoUrl with the PUT of the profile. The rest of the profile does not change.
+     * @param {File} file - Image (jpeg, png or webp, at most 2 MB).
+     * @returns {Promise<boolean>} True when the photo was saved.
+     */
+    async function changeCaregiverPhoto(file) {
+        const photoUrl = await uploadPhoto(file, 'vitalita/profiles');
+        return photoUrl ? updateCaregiverProfile(new CaregiverProfile({...caregiverProfile.value, photoUrl})) : false;
+    }
+
+    /**
+     * Checks and uploads a photo to the file storage.
+     * @param {File} file - Chosen image.
+     * @param {string} folder - Cloudinary folder, for example vitalita/older-adults.
+     * @returns {Promise<?string>} URL of the uploaded photo, or null with the error in errors.
+     */
+    async function uploadPhoto(file, folder) {
+        errors.value = [];
+        const fileError = ProfilePhoto.validateFile(file);
+        if (fileError) {
+            errors.value.push(fileError);
+            return null;
+        }
+        let photoUrl;
+        try {
+            photoUrl = await FileStorage.upload(file, {folder});
+        } catch (error) {
+            console.error(error);
+            errors.value.push('profiles.photo.upload-failed');
+            return null;
+        }
+        // Without Cloudinary the demo storage returns a data URL, which the API does not accept.
+        if (!ProfilePhoto.isValidUrl(photoUrl)) {
+            errors.value.push('profiles.photo.upload-failed');
+            return null;
+        }
+        return photoUrl;
+    }
+
+    /**
+     * Uploads the photo of an older adult (vitalita/older-adults), without saving it yet:
+     * the registration and edit forms save it with the rest of the data.
+     * @param {File} file - Chosen image.
+     * @returns {Promise<?string>} URL of the photo, or null when it failed.
+     */
+    function uploadOlderAdultPhoto(file) {
+        return uploadPhoto(file, 'vitalita/older-adults');
+    }
+
+    /**
+     * Uploads and saves the photo of an older adult right away (detail panel). The PUT sends the full body.
+     * @param {import('../domain/model/older-adult.entity.js').OlderAdult} olderAdult - Older adult.
+     * @param {File} file - Chosen image.
+     * @returns {Promise<boolean>} True when the photo was saved.
+     */
+    async function changeOlderAdultPhoto(olderAdult, file) {
+        const photoUrl = await uploadOlderAdultPhoto(file);
+        if (!photoUrl) return false;
+        return updateOlderAdult(ProfilesAssembler.toOlderAdultFromResource({...olderAdult, photoUrl}));
+    }
+
+    /**
+     * Removes the photo of an older adult (photoUrl empty); the initials are shown again.
+     * @param {import('../domain/model/older-adult.entity.js').OlderAdult} olderAdult - Older adult.
+     * @returns {Promise<boolean>} True when it was saved.
+     */
+    function removeOlderAdultPhoto(olderAdult) {
+        return updateOlderAdult(ProfilesAssembler.toOlderAdultFromResource({...olderAdult, photoUrl: ''}));
+    }
+
+    /** @returns {Promise<boolean>} True when the photo was removed (photoUrl empty). */
+    function removeCaregiverPhoto() {
+        return updateCaregiverProfile(new CaregiverProfile({...caregiverProfile.value, photoUrl: ''}));
+    }
+
+    /**
      * Updates the data of the signed-in family member.
      * @param {import('../domain/model/family-member-profile.entity.js').FamilyMemberProfile} profile - Profile with changes.
      * @returns {Promise<boolean>} True when it was updated.
@@ -471,7 +549,8 @@ const useProfilesStore = defineStore('profiles', () => {
         errors, isLoading, olderAdultsLoaded, selectedOlderAdult, olderAdultsCount,
         initialize, addOlderAdult, updateOlderAdult, archiveOlderAdult, getOlderAdultById,
         fetchFamilyAccesses, getFamilyMemberName, inviteFamilyMember, revokeFamilyAccess,
-        findValidInvitation, registerFamilyMember, createCaregiverProfile, updateCaregiverProfile, updateFamilyMemberProfile, fetchResponsibleCaregiver
+        findValidInvitation, registerFamilyMember, createCaregiverProfile, updateCaregiverProfile, changeCaregiverPhoto, removeCaregiverPhoto,
+        uploadOlderAdultPhoto, changeOlderAdultPhoto, removeOlderAdultPhoto, updateFamilyMemberProfile, fetchResponsibleCaregiver
     };
 });
 

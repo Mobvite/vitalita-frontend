@@ -20,10 +20,11 @@ export class OlderAdult {
      * @param {Object|EmergencyContact} [params.emergencyContact] - Contact for emergencies.
      * @param {string} [params.observations=''] - Care observations.
      * @param {string} [params.status='Active'] - Active, Inactive or Archived.
+     * @param {string} [params.photoUrl=''] - Photo URL, or empty when there is no photo (the initials are shown).
      */
     constructor({id = null, caregiverId = null, firstName = '', lastName = '', birthDate = null, documentNumber = '',
                     bloodType = '', allergies = [], chronicConditions = [], emergencyContact = {}, observations = '',
-                    status = 'Active'}) {
+                    status = 'Active', photoUrl = ''}) {
         this.id = id;
         this.caregiverId = caregiverId;
         this.firstName = firstName;
@@ -36,6 +37,7 @@ export class OlderAdult {
         this.emergencyContact = emergencyContact instanceof EmergencyContact ? emergencyContact : new EmergencyContact(emergencyContact);
         this.observations = observations;
         this.status = status;
+        this.photoUrl = photoUrl ?? '';
     }
 
     /** @returns {string} First name and last name. */

@@ -34,9 +34,23 @@ export class MedicalAppointment {
         return this.status === 'Scheduled' && new Date(this.scheduledAt) >= new Date();
     }
 
+    /**
+     * Checks every field and returns the i18n key of the error of each invalid one.
+     * The date must be a real instant (a Date or an ISO string), not only "not null".
+     * @returns {{specialty?: string, scheduledAt?: string}} Errors by field; empty when valid.
+     */
+    validate() {
+        const errors = {};
+        if (this.specialty.trim() === '') errors.specialty = 'iam.validation.required';
+        if (this.scheduledAt === null || this.scheduledAt === '' || isNaN(new Date(this.scheduledAt).getTime())) {
+            errors.scheduledAt = 'iam.validation.required';
+        }
+        return errors;
+    }
+
     /** @returns {boolean} True when the appointment has the required data. */
     isValid() {
-        return this.specialty.trim() !== '' && this.scheduledAt !== null;
+        return Object.keys(this.validate()).length === 0;
     }
 
     /**
