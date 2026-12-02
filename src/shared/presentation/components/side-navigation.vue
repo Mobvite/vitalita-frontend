@@ -22,7 +22,9 @@ const items = [
   {label: 'navigation.family', icon: 'pi pi-users', route: 'profiles-family-members'},
   {label: 'navigation.emergency', icon: 'pi pi-exclamation-circle', route: 'asset-management-emergency-summary'},
   {label: 'navigation.subscription', icon: 'pi pi-credit-card', route: 'subscriptions-my-subscription'},
-  {label: 'navigation.profile', familyLabel: 'navigation.caregiver-profile', icon: 'pi pi-id-card', route: 'profiles-caregiver-profile'}
+  {label: 'navigation.profile', familyLabel: 'navigation.caregiver-profile', icon: 'pi pi-id-card', route: 'profiles-caregiver-profile'},
+  // Only for family members (the route allows that role only)
+  {label: 'navigation.profile', icon: 'pi pi-user', route: 'profiles-family-member-profile'}
 ];
 
 // Some items open a different page depending on the role, like Home.

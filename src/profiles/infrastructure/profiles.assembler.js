@@ -106,19 +106,27 @@ export class ProfilesAssembler {
     /**
      * Builds the SaveFamilyMemberProfileResource of the API (POST and PUT).
      * @param {FamilyMemberProfile} profile - Family member profile.
-     * @returns {{userId: number, firstName: string, lastName: string, phoneNumber: string}} Request body.
+     * @returns {{userId: number, firstName: string, lastName: string, phoneNumber: string, photoUrl: string}} Request body.
      */
     static toResourceFromFamilyMemberProfile(profile) {
         return {
             userId: profile.userId,
             firstName: profile.firstName.trim(),
             lastName: profile.lastName.trim(),
-            phoneNumber: profile.phoneNumber?.trim() ?? ''
+            phoneNumber: profile.phoneNumber?.trim() ?? '',
+            photoUrl: profile.photoUrl?.trim() ?? ''
         };
     }
 
+    /**
+     * Maps a FamilyMemberProfileResource. Text fields the API may send as null become empty strings.
+     * @param {Object} resource - FamilyMemberProfileResource.
+     * @returns {FamilyMemberProfile} Entity.
+     */
     static toFamilyMemberProfileFromResource(resource) {
-        return new FamilyMemberProfile({...resource});
+        return new FamilyMemberProfile({
+            ...resource, phoneNumber: resource.phoneNumber ?? '', photoUrl: resource.photoUrl ?? ''
+        });
     }
 
     static toFamilyMemberProfilesFromResponse(response) {

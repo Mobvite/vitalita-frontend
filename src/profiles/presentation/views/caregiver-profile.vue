@@ -6,7 +6,6 @@ import useIamStore from "../../../iam/application/iam.store.js";
 import useProfilesStore from "../../application/profiles.store.js";
 import useCareContextStore from "../../../shared/application/care-context.store.js";
 import {CaregiverProfile} from "../../domain/model/caregiver-profile.entity.js";
-import {FamilyMemberProfile} from "../../domain/model/family-member-profile.entity.js";
 import {PERU_PREFIX, PeruPhone} from "../../domain/model/peru-phone.js";
 import SuggestionTagsInput from "../components/suggestion-tags-input.vue";
 import ProfileAvatar from "../components/profile-avatar.vue";
@@ -44,8 +43,6 @@ function validateNames(data) {
 
 /** phoneNumber holds only the 9 digits typed after +51. */
 const form = reactive({firstName: '', lastName: '', phoneNumber: '', professionalTitle: '', bio: '', certifications: []});
-/** Own data of a family member, shown next to the profile of the caregiver in charge. */
-const familyForm = reactive({firstName: '', lastName: '', phoneNumber: ''});
 const shownProfile = computed(() => iamStore.isCaregiver ? store.caregiverProfile : store.responsibleCaregiver);
 const titleSuggestions = ref([]);
 
@@ -78,26 +75,8 @@ async function load() {
   await store.initialize(iamStore.currentUserId, iamStore.isCaregiver);
   profileLoaded.value = store.errors.length === 0;
   if (iamStore.isCaregiver) fillForm();
-  else {
-    fillFamilyForm();
-    await store.fetchResponsibleCaregiver();
-  }
+  else await store.fetchResponsibleCaregiver();
 }
-
-function fillFamilyForm() {
-  if (!store.familyMemberProfile) return;
-  const {firstName, lastName, phoneNumber} = store.familyMemberProfile;
-  Object.assign(familyForm, {firstName, lastName, phoneNumber});
-}
-
-const saveFamilyMember = () => guard(async () => {
-  fieldErrors.value = validateNames(familyForm);
-  if (Object.keys(fieldErrors.value).length > 0) return;
-  const updated = new FamilyMemberProfile({...store.familyMemberProfile, ...familyForm});
-  if (await store.updateFamilyMemberProfile(updated)) {
-    toast.add({severity: 'success', summary: t('profiles.family-member.saved'), life: 3000});
-  }
-});
 
 /** True when the account was created but the profile step did not finish. */
 const profileLoaded = ref(false);
@@ -158,7 +137,7 @@ watch(() => careContext.selectedOlderAdultId, () => { if (iamStore.isFamilyMembe
       </h1>
       <p class="vt-page-subtitle">{{ $t(iamStore.isCaregiver ? 'profiles.caregiver.subtitle' : 'profiles.caregiver.family-subtitle') }}</p>
     </div>
-    <div class="col-12 lg:col-4">
+    <div :class="['col-12', iamStore.isCaregiver ? 'lg:col-4' : 'lg:col-6']">
       <article class="vt-card flex flex-column align-items-center text-center gap-2 profile-card" aria-live="polite">
         <template v-if="iamStore.isCaregiver && store.caregiverProfile">
           <photo-picker :photo-url="store.caregiverProfile.photoUrl" :initials="store.caregiverProfile.initials" :busy="isSavingPhoto"
@@ -267,35 +246,6 @@ watch(() => careContext.selectedOlderAdultId, () => { if (iamStore.isFamilyMembe
       </form>
     </div>
 
-    <div v-else-if="store.familyMemberProfile" class="col-12 lg:col-8">
-      <form class="vt-card" novalidate aria-labelledby="family-member-title" @submit.prevent="saveFamilyMember">
-        <h3 id="family-member-title" class="text-lg mb-3">{{ $t('profiles.family-member.edit') }}</h3>
-        <div class="grid">
-          <div class="col-12 md:col-6 flex flex-column gap-2">
-            <label for="family-member-first-name">{{ $t('iam.fields.first-name') }} *</label>
-            <pv-input-text id="family-member-first-name" v-model="familyForm.firstName" autocomplete="given-name" aria-required="true" :invalid="Boolean(fieldErrors.firstName)"
-                          aria-describedby="family-member-first-name-error"/>
-            <field-error id="family-member-first-name-error" :error="fieldErrors.firstName"/>
-          </div>
-          <div class="col-12 md:col-6 flex flex-column gap-2">
-            <label for="family-member-last-name">{{ $t('iam.fields.last-name') }} *</label>
-            <pv-input-text id="family-member-last-name" v-model="familyForm.lastName" autocomplete="family-name" aria-required="true" :invalid="Boolean(fieldErrors.lastName)"
-                          aria-describedby="family-member-last-name-error"/>
-            <field-error id="family-member-last-name-error" :error="fieldErrors.lastName"/>
-          </div>
-          <div class="col-12 md:col-6 flex flex-column gap-2">
-            <label for="family-member-phone">{{ $t('profiles.fields.phone') }}</label>
-            <pv-input-text id="family-member-phone" v-model="familyForm.phoneNumber" inputmode="tel" autocomplete="tel"/>
-          </div>
-        </div>
-        <div aria-live="polite">
-          <pv-message v-for="error in store.errors" :key="error" severity="error" class="mb-3">{{ $t(error) }}</pv-message>
-        </div>
-        <div class="flex justify-content-end">
-          <pv-button type="submit" :label="$t('common.save')" icon="pi pi-check" :loading="isSubmitting"/>
-        </div>
-      </form>
-    </div>
   </section>
 </template>
 

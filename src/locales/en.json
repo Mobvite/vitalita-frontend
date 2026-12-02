@@ -259,7 +259,15 @@
     },
     "family-member": {
       "edit": "My data",
-      "saved": "Your data was updated."
+      "saved": "Your data was updated.",
+      "title": "My profile",
+      "subtitle": "Your contact details, as the caregiver sees them.",
+      "access": "Older adults you follow",
+      "parts": {
+        "names": "Names",
+        "phone": "Phone",
+        "photo": "Photo"
+      }
     },
     "photo": {
       "change": "Change photo",
