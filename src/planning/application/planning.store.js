@@ -14,6 +14,21 @@ const planningApi = new PlanningApi();
 const NOTIFICATIONS_REFRESH_MS = 60 * 1000;
 
 /**
+ * Chooses the i18n key for a failed request. The API answers 400 for invalid data
+ * (such as a date in the past), 403 when the user cannot access the older adult or the
+ * notification, and 409 when a reminder or notification is already in a final status.
+ * @param {{status?: number}} error - Error of the API client.
+ * @param {string} [fallback='planning.errors.save'] - Key for any other error.
+ * @returns {string} i18n key.
+ */
+function errorKeyFor(error, fallback = 'planning.errors.save') {
+    if (error.status === 403) return 'planning.errors.forbidden';
+    if (error.status === 400) return 'planning.errors.invalid-data';
+    if (error.status === 409) return 'planning.errors.conflict';
+    return fallback;
+}
+
+/**
  * Application store for the Service Design and Planning context.
  */
 const usePlanningStore = defineStore('planning', () => {
@@ -42,7 +57,7 @@ const usePlanningStore = defineStore('planning', () => {
             remindersForOlderAdultId.value = olderAdultId;
         } catch (error) {
             console.error(error);
-            errors.value.push('planning.errors.load');
+            errors.value.push(errorKeyFor(error, 'planning.errors.load'));
         }
     }
 
@@ -91,7 +106,7 @@ const usePlanningStore = defineStore('planning', () => {
             }
         } catch (error) {
             console.error(error);
-            errors.value.push('planning.errors.save');
+            errors.value.push(errorKeyFor(error));
         }
     }
 
@@ -114,7 +129,7 @@ const usePlanningStore = defineStore('planning', () => {
             return true;
         } catch (error) {
             console.error(error);
-            errors.value.push('planning.errors.save');
+            errors.value.push(errorKeyFor(error));
             return false;
         }
     }
@@ -132,7 +147,7 @@ const usePlanningStore = defineStore('planning', () => {
             reminders.value[index] = updated;
         } catch (error) {
             console.error(error);
-            errors.value.push('planning.errors.save');
+            errors.value.push(errorKeyFor(error));
         }
     }
 
@@ -190,14 +205,25 @@ const usePlanningStore = defineStore('planning', () => {
         notifications.value = [];
     }
 
-    /** @param {Notification} notification - Notification to mark as read. */
+    /**
+     * Marks a notification as read. A failed request keeps it unread and adds an error.
+     * @param {Notification} notification - Notification to mark as read.
+     * @returns {Promise<boolean>} True when it is read.
+     */
     async function markNotificationRead(notification) {
-        if (!notification.isUnread()) return;
+        if (!notification.isUnread()) return true;
         const updated = new Notification({...notification});
         updated.markRead();
-        await planningApi.updateNotification(PlanningAssembler.toResource(updated));
+        try {
+            await planningApi.updateNotification(PlanningAssembler.toResource(updated));
+        } catch (error) {
+            console.error(error);
+            errors.value.push(errorKeyFor(error));
+            return false;
+        }
         const index = notifications.value.findIndex(item => item.id === updated.id);
         notifications.value[index] = updated;
+        return true;
     }
 
     async function markAllNotificationsRead() {
@@ -208,7 +234,9 @@ const usePlanningStore = defineStore('planning', () => {
 
     /**
      * Sends a notification to every family member with active access (US24).
-     * People without access never receive it (US24, scenario 2).
+     * People without access never receive it (US24, scenario 2). Each recipient is sent
+     * on its own, so one that fails (for example, a 400 because the access was just
+     * revoked) does not stop the others.
      * @param {Object} params - Notification data.
      * @param {number} params.olderAdultId - Older adult related.
      * @param {string} params.type - Notification type.
@@ -217,14 +245,20 @@ const usePlanningStore = defineStore('planning', () => {
      */
     async function notifyFamilyMembers({olderAdultId, type, title, message}) {
         if (!featureFlags.planning) return;
+        let recipientIds;
         try {
-            const recipientIds = await useProfilesStore().getActiveFamilyUserIds(olderAdultId);
-            for (const recipientUserId of recipientIds) {
-                await planningApi.createNotification(PlanningAssembler.toResource(
-                    new Notification({recipientUserId, olderAdultId, type, title, message})));
-            }
+            recipientIds = await useProfilesStore().getActiveFamilyUserIds(olderAdultId);
         } catch (error) {
             console.error(error);
+            return;
+        }
+        for (const recipientUserId of recipientIds) {
+            try {
+                await planningApi.createNotification(PlanningAssembler.toResource(
+                    new Notification({recipientUserId, olderAdultId, type, title, message})));
+            } catch (error) {
+                console.error(error);
+            }
         }
     }
 

@@ -382,7 +382,8 @@
       "invalid-appointment": "Completa la especialidad y la fecha.",
       "invalid-exam": "Escribe el nombre del examen.",
       "forbidden": "No tienes permiso para ver o cambiar los registros de este adulto mayor.",
-      "invalid-data": "Hay datos no válidos. Revisa los valores y la fecha, que no puede ser futura."
+      "invalid-data": "Hay datos no válidos. Revisa los valores y la fecha, que no puede ser futura.",
+      "conflict": "No se pudo guardar: el registro ya existe o ya no permite ese cambio de estado."
     }
   },
   "asset-management": {
@@ -515,7 +516,10 @@
       "load": "No pudimos cargar los recordatorios.",
       "save": "No pudimos guardar el recordatorio.",
       "empty-message": "Escribe el detalle del recordatorio.",
-      "past-date": "Elige una fecha y hora futuras."
+      "past-date": "Elige una fecha y hora futuras.",
+      "forbidden": "No tienes permiso para ver o cambiar los recordatorios o avisos de este adulto mayor.",
+      "invalid-data": "Hay datos no válidos. Revisa el detalle y la fecha, que no puede estar en el pasado.",
+      "conflict": "Este recordatorio o aviso ya está en un estado final y no se puede cambiar."
     }
   },
   "subscriptions": {

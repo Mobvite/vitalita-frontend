@@ -16,7 +16,8 @@ const monitoringApi = new MonitoringApi();
 
 /**
  * Chooses the i18n key for a failed request. The API answers 403 when the user cannot
- * access the older adult, which gets a clear message instead of breaking the screen.
+ * access the older adult, 400 for invalid data and 409 when the record already exists
+ * (a dose given twice) or its status cannot change any more.
  * @param {{status?: number}} error - Error of the API client.
  * @param {string} [fallback='monitoring.errors.save'] - Key for any other error.
  * @returns {string} i18n key.
@@ -24,6 +25,7 @@ const monitoringApi = new MonitoringApi();
 function errorKeyFor(error, fallback = 'monitoring.errors.save') {
     if (error.status === 403) return 'monitoring.errors.forbidden';
     if (error.status === 400) return 'monitoring.errors.invalid-data';
+    if (error.status === 409) return 'monitoring.errors.conflict';
     return fallback;
 }
 
@@ -275,7 +277,7 @@ const useMonitoringStore = defineStore('monitoring', () => {
             return true;
         } catch (error) {
             console.error(error);
-            errors.value.push('monitoring.errors.save');
+            errors.value.push(errorKeyFor(error));
             return false;
         }
     }
@@ -307,7 +309,7 @@ const useMonitoringStore = defineStore('monitoring', () => {
             return true;
         } catch (error) {
             console.error(error);
-            errors.value.push('monitoring.errors.save');
+            errors.value.push(errorKeyFor(error));
             return false;
         }
     }

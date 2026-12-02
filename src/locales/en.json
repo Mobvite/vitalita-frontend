@@ -382,7 +382,8 @@
       "invalid-appointment": "Complete the specialty and the date.",
       "invalid-exam": "Write the name of the exam.",
       "forbidden": "You do not have permission to see or change the records of this older adult.",
-      "invalid-data": "Some data is not valid. Check the values and the date, which cannot be in the future."
+      "invalid-data": "Some data is not valid. Check the values and the date, which cannot be in the future.",
+      "conflict": "It could not be saved: the record already exists or no longer allows that status change."
     }
   },
   "asset-management": {
@@ -515,7 +516,10 @@
       "load": "We could not load the reminders.",
       "save": "We could not save the reminder.",
       "empty-message": "Write the detail of the reminder.",
-      "past-date": "Choose a future date and time."
+      "past-date": "Choose a future date and time.",
+      "forbidden": "You do not have permission to see or change the reminders or notifications of this older adult.",
+      "invalid-data": "Some data is not valid. Check the detail and the date, which cannot be in the past.",
+      "conflict": "This reminder or notification is already in a final status and cannot be changed."
     }
   },
   "subscriptions": {

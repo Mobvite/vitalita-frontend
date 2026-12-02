@@ -9,16 +9,18 @@ export class MedicationAdministration {
      * @param {?number} [params.id=null] - Record identifier.
      * @param {?number} [params.medicationId=null] - Medication given.
      * @param {?number} [params.olderAdultId=null] - Older adult.
+     * @param {?number} [params.recordedByUserId=null] - IAM user that recorded it (set by the API from the token).
      * @param {string} [params.scheduledTime=''] - Scheduled hour in HH:mm format.
      * @param {?string} [params.administeredAt=null] - Real date and time.
      * @param {string} [params.dosageGiven=''] - Dose given.
      * @param {string} [params.status='Administered'] - Pending, Administered or Skipped.
      */
-    constructor({id = null, medicationId = null, olderAdultId = null, scheduledTime = '', administeredAt = null,
-                    dosageGiven = '', status = 'Administered'}) {
+    constructor({id = null, medicationId = null, olderAdultId = null, recordedByUserId = null, scheduledTime = '',
+                    administeredAt = null, dosageGiven = '', status = 'Administered'}) {
         this.id = id;
         this.medicationId = medicationId;
         this.olderAdultId = olderAdultId;
+        this.recordedByUserId = recordedByUserId;
         this.scheduledTime = scheduledTime;
         this.administeredAt = administeredAt ?? new Date().toISOString();
         this.dosageGiven = dosageGiven;
