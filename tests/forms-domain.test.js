@@ -6,7 +6,7 @@ import {MedicalExam} from '../src/monitoring/domain/model/medical-exam.entity.js
 import {CareActivity} from '../src/monitoring/domain/model/care-activity.entity.js';
 import {VitalSign} from '../src/monitoring/domain/model/vital-sign.entity.js';
 import {buildSchedule, MedicationFrequency} from '../src/monitoring/domain/model/medication-frequency.js';
-import {levelOf} from '../src/monitoring/domain/model/vital-sign-reference.js';
+import {assessValue, assessVitalSign, levelOf, statusKeyOf} from '../src/monitoring/domain/model/vital-sign-reference.js';
 import {Reminder} from '../src/planning/domain/model/reminder.entity.js';
 import {InvitationShare} from '../src/profiles/domain/model/invitation-share.js';
 import {filterSuggestions, findCommonMedication, findExamType} from '../src/monitoring/presentation/constants/form-suggestions.js';
@@ -87,4 +87,22 @@ test('suggestions ignore case and accents and find their extra data', () => {
     assert.deepEqual(filterSuggestions(['Losartán', 'Metformina'], 'losartan'), ['Losartán']);
     assert.deepEqual(findCommonMedication('metformin').doses, ['500 mg', '850 mg', '1000 mg']);
     assert.equal(findExamType('Radiografía de tórax').category, 'MedicalImaging');
+});
+
+test('a vital value says if it is low, high or normal', () => {
+    assert.deepEqual(assessValue('HeartRate', 72), {level: 'normal', direction: null});
+    assert.deepEqual(assessValue('HeartRate', 55), {level: 'attention', direction: 'low'});
+    assert.deepEqual(assessValue('Temperature', 39), {level: 'alert', direction: 'high'});
+    assert.equal(assessValue('HeartRate', null), null);
+    assert.equal(statusKeyOf(assessValue('HeartRate', 72)), 'normal');
+    assert.equal(statusKeyOf(assessValue('HeartRate', 110)), 'high');
+    assert.equal(statusKeyOf(assessValue('HeartRate', 110), true), 'slightly-high');
+    assert.equal(statusKeyOf(assessValue('HeartRate', 130), true), 'high');
+});
+
+test('blood pressure takes the worse of systolic and diastolic', () => {
+    assert.deepEqual(assessVitalSign({type: 'BloodPressure', value: 120, secondaryValue: 80}), {level: 'normal', direction: null});
+    assert.deepEqual(assessVitalSign({type: 'BloodPressure', value: 120, secondaryValue: 105}), {level: 'alert', direction: 'high'});
+    assert.deepEqual(assessVitalSign({type: 'BloodPressure', value: 138, secondaryValue: 88}), {level: 'attention', direction: 'high'});
+    assert.equal(assessVitalSign(null), null);
 });

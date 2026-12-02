@@ -297,15 +297,20 @@
     "vitals": {
       "title": "Registrar signos vitales",
       "hint": "Completa solo los valores que mediste.",
-      "systolic": "Sistólica (mmHg)",
-      "diastolic": "Diastólica (mmHg)",
       "saved": "Signos vitales guardados.",
-      "reference": "Normal: {min}–{max} {unit}",
+      "reference": "Normal: {range} {unit}",
       "reference-hint": "Los rangos son una guía; no reemplazan la indicación médica.",
-      "levels": {
+      "blood-pressure": "Presión arterial (mmHg)",
+      "systolic-short": "Sistólica",
+      "diastolic-short": "Diastólica",
+      "no-record": "Sin registro",
+      "register": "Registrar",
+      "status": {
         "normal": "Normal",
-        "attention": "Atención",
-        "alert": "Alerta"
+        "high": "Alto",
+        "low": "Bajo",
+        "slightly-high": "Algo alto",
+        "slightly-low": "Algo bajo"
       }
     },
     "moods": {
@@ -473,7 +478,8 @@
       "out-of-range": "Debe estar entre {min} y {max} {unit}.",
       "systolic-greater": "La sistólica debe ser mayor que la diastólica.",
       "one-value": "Ingresa al menos un valor.",
-      "future-date": "Elige una fecha y hora futuras."
+      "future-date": "Elige una fecha y hora futuras.",
+      "pressure-pair": "Ingresa la sistólica y la diastólica."
     },
     "frequencies": {
       "every-24h": "Cada 24 horas",

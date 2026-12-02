@@ -50,14 +50,17 @@ watch(() => careContext.selectedOlderAdultId, store.load);
         </article>
 
         <div class="grid">
-          <div class="col-12 md:col-4">
-            <vital-sign-card type="HeartRate" icon="pi pi-heart-fill" tone="red" :sign="monitoringStore.latestVitalSigns.HeartRate"/>
+          <div class="col-6 md:col-4">
+            <vital-sign-card type="HeartRate" icon="pi pi-heart-fill" tone="red" :sign="monitoringStore.latestVitalSigns.HeartRate"
+                             :can-register="false"/>
+          </div>
+          <div class="col-6 md:col-4">
+            <vital-sign-card type="OxygenSaturation" icon="pi pi-cloud" tone="teal" :sign="monitoringStore.latestVitalSigns.OxygenSaturation"
+                             :can-register="false"/>
           </div>
           <div class="col-12 md:col-4">
-            <vital-sign-card type="BloodPressure" icon="pi pi-gauge" tone="blue" :sign="monitoringStore.latestVitalSigns.BloodPressure"/>
-          </div>
-          <div class="col-12 md:col-4">
-            <vital-sign-card type="OxygenSaturation" icon="pi pi-cloud" tone="teal" :sign="monitoringStore.latestVitalSigns.OxygenSaturation"/>
+            <vital-sign-card type="BloodPressure" icon="pi pi-gauge" tone="blue" :sign="monitoringStore.latestVitalSigns.BloodPressure"
+                             :can-register="false"/>
           </div>
         </div>
 

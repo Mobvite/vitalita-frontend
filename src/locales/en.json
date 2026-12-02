@@ -297,15 +297,20 @@
     "vitals": {
       "title": "Register vital signs",
       "hint": "Fill only the values you measured.",
-      "systolic": "Systolic (mmHg)",
-      "diastolic": "Diastolic (mmHg)",
       "saved": "Vital signs saved.",
-      "reference": "Normal: {min}–{max} {unit}",
+      "reference": "Normal: {range} {unit}",
       "reference-hint": "The ranges are a guide; they do not replace medical advice.",
-      "levels": {
+      "blood-pressure": "Blood pressure (mmHg)",
+      "systolic-short": "Systolic",
+      "diastolic-short": "Diastolic",
+      "no-record": "No record",
+      "register": "Register",
+      "status": {
         "normal": "Normal",
-        "attention": "Attention",
-        "alert": "Alert"
+        "high": "High",
+        "low": "Low",
+        "slightly-high": "Slightly high",
+        "slightly-low": "Slightly low"
       }
     },
     "moods": {
@@ -473,7 +478,8 @@
       "out-of-range": "It must be between {min} and {max} {unit}.",
       "systolic-greater": "The systolic must be higher than the diastolic.",
       "one-value": "Enter at least one value.",
-      "future-date": "Choose a future date and time."
+      "future-date": "Choose a future date and time.",
+      "pressure-pair": "Enter both the systolic and the diastolic."
     },
     "frequencies": {
       "every-24h": "Every 24 hours",

@@ -75,15 +75,19 @@ const today = computed(() => formatDate(new Date(), {weekday: 'long', day: 'nume
           </div>
         </article>
 
-        <div class="grid">
-          <div class="col-12 md:col-4">
-            <vital-sign-card type="HeartRate" icon="pi pi-heart-fill" tone="red" :sign="monitoringStore.latestVitalSigns.HeartRate"/>
+        <!-- Phones: two compact columns and blood pressure at full width; 3 columns from 768 px -->
+        <div class="grid vital-grid">
+          <div class="col-6 md:col-4">
+            <vital-sign-card type="HeartRate" icon="pi pi-heart-fill" tone="red" :sign="monitoringStore.latestVitalSigns.HeartRate"
+                             @register="vitalsVisible = true"/>
+          </div>
+          <div class="col-6 md:col-4">
+            <vital-sign-card type="Temperature" icon="pi pi-sun" tone="orange" :sign="monitoringStore.latestVitalSigns.Temperature"
+                             @register="vitalsVisible = true"/>
           </div>
           <div class="col-12 md:col-4">
-            <vital-sign-card type="Temperature" icon="pi pi-sun" tone="orange" :sign="monitoringStore.latestVitalSigns.Temperature"/>
-          </div>
-          <div class="col-12 md:col-4">
-            <vital-sign-card type="BloodPressure" icon="pi pi-gauge" tone="blue" :sign="monitoringStore.latestVitalSigns.BloodPressure"/>
+            <vital-sign-card type="BloodPressure" icon="pi pi-gauge" tone="blue" :sign="monitoringStore.latestVitalSigns.BloodPressure"
+                             @register="vitalsVisible = true"/>
           </div>
         </div>
 
