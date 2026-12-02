@@ -613,7 +613,9 @@
       "choose": "Choose plan",
       "included": "Included",
       "not-included": "Not included",
-      "does-not-fit": "You manage {count} older adults and this plan allows {max}."
+      "does-not-fit": "You manage {count} older adults and this plan allows {max}.",
+      "upgrade-to": "Upgrade to {plan}",
+      "view-plans": "View plans"
     },
     "features": {
       "older-adults": "Up to {count} older adults",
@@ -662,7 +664,9 @@
       "usage": "Plan usage",
       "older-adults-usage": "{count} of {max} older adults",
       "payments": "Payment history",
-      "no-payments": "There are no payments yet."
+      "no-payments": "There are no payments yet.",
+      "compare-title": "Available plans",
+      "compare-subtitle": "Compare the benefits and upgrade your plan when you need it."
     },
     "status": {
       "Active": "Active",
