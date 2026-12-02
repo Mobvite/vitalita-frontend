@@ -181,7 +181,8 @@ const useAssetManagementStore = defineStore('asset-management', () => {
         return new EmergencySummary({
             patient: {
                 fullName: olderAdult.fullName, age: olderAdult.age, documentNumber: olderAdult.documentNumber,
-                bloodType: olderAdult.bloodType, birthDate: olderAdult.birthDate
+                bloodType: olderAdult.bloodType, birthDate: olderAdult.birthDate,
+                photoUrl: olderAdult.photoUrl, initials: olderAdult.initials
             },
             allergies: olderAdult.allergies,
             chronicConditions: olderAdult.chronicConditions,

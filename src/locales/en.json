@@ -272,7 +272,14 @@
       "removed": "The profile photo was removed.",
       "change-aria": "Change profile photo",
       "remove-header": "Remove photo",
-      "remove-message": "Your initials will be shown instead of the photo. Do you want to remove it?"
+      "remove-message": "Your initials will be shown instead of the photo. Do you want to remove it?",
+      "older-adult-aria": "Change photo of {name}",
+      "older-adult-aria-new": "Choose a photo of the older adult",
+      "older-adult-title": "Photo (optional)",
+      "older-adult-hint": "It helps to recognize your patient at a glance. It is saved with the form.",
+      "older-adult-remove-message": "Their initials will be shown instead of the photo. Do you want to remove it?",
+      "older-adult-removed": "The photo was removed.",
+      "ready": "Photo ready. It will be saved with the form."
     }
   },
   "monitoring": {

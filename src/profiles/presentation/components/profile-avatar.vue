@@ -1,7 +1,7 @@
 <script setup>
 import {ref, watch} from "vue";
 
-/** Avatar of a caregiver: the photo when there is one, otherwise the initials. */
+/** Avatar of a person (caregiver or older adult): the photo when there is one, otherwise the initials. */
 const props = defineProps({
   photoUrl: {type: String, default: ''},
   initials: {type: String, default: '?'},

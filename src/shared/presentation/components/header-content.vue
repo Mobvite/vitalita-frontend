@@ -2,6 +2,7 @@
 import {computed} from "vue";
 import {useRoute} from "vue-router";
 import LanguageSwitcher from "./language-switcher.vue";
+import ProfileAvatar from "../../../profiles/presentation/components/profile-avatar.vue";
 import NotificationBell from "../../../planning/presentation/components/notification-bell.vue";
 import {featureFlags} from "../../infrastructure/feature-flags.js";
 import useIamStore from "../../../iam/application/iam.store.js";
@@ -30,11 +31,11 @@ const patient = computed(() => profilesStore.selectedOlderAdult);
       <template v-if="patient">
         <router-link v-if="iamStore.isCaregiver" :to="{name: 'profiles-older-adults'}" class="patient-chip"
                      :aria-label="$t('navigation.patient-chip-aria', {name: patient.fullName})">
-          <pv-avatar :label="patient.initials" shape="circle" class="patient-chip-avatar" aria-hidden="true"/>
+          <profile-avatar :photo-url="patient.photoUrl" :initials="patient.initials" class="patient-chip-avatar"/>
           <span class="patient-chip-text">{{ $t('navigation.patient-chip', {name: patient.fullName}) }}</span>
         </router-link>
         <span v-else class="patient-chip patient-chip--static">
-          <pv-avatar :label="patient.initials" shape="circle" class="patient-chip-avatar" aria-hidden="true"/>
+          <profile-avatar :photo-url="patient.photoUrl" :initials="patient.initials" class="patient-chip-avatar"/>
           <span class="patient-chip-text">{{ $t('navigation.patient-chip', {name: patient.fullName}) }}</span>
         </span>
       </template>

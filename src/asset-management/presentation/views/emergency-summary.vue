@@ -10,7 +10,7 @@ import useMonitoringStore from "../../../monitoring/application/monitoring.store
 import {useDateFormat} from "../../../shared/presentation/composables/use-date-format.js";
 import {featureFlags} from "../../../shared/infrastructure/feature-flags.js";
 import ContactActions from "../../../shared/presentation/components/contact-actions.vue";
-import CaregiverAvatar from "../../../profiles/presentation/components/caregiver-avatar.vue";
+import ProfileAvatar from "../../../profiles/presentation/components/profile-avatar.vue";
 import ViewPlansButton from "../../../subscriptions/presentation/components/view-plans-button.vue";
 
 const {t} = useI18n();
@@ -92,10 +92,15 @@ watch(() => careContext.selectedOlderAdultId, load);
     <div v-else class="grid">
       <div class="col-12 lg:col-8 flex flex-column gap-3">
         <article class="vt-card patient-banner">
-          <h3 class="text-2xl text-white">{{ summary.patient.fullName }}</h3>
-          <p class="m-0 mt-2">
-            {{ $t('profiles.older-adults.age', {age: summary.patient.age}) }} · DNI {{ summary.patient.documentNumber || '—' }}
-          </p>
+          <div class="banner-identity">
+            <profile-avatar :photo-url="summary.patient.photoUrl" :initials="summary.patient.initials" size="xlarge" class="banner-avatar"/>
+            <div class="min-w-0">
+              <h3 class="text-2xl text-white">{{ summary.patient.fullName }}</h3>
+              <p class="m-0 mt-2">
+                {{ $t('profiles.older-adults.age', {age: summary.patient.age}) }} · DNI {{ summary.patient.documentNumber || '—' }}
+              </p>
+            </div>
+          </div>
           <p class="blood-type m-0 mt-3" :aria-label="`${$t('profiles.fields.blood-type')} ${summary.patient.bloodType}`">
             {{ summary.patient.bloodType || '—' }}
           </p>
@@ -171,7 +176,7 @@ watch(() => careContext.selectedOlderAdultId, load);
           <h3 class="text-lg mb-2">{{ $t('asset-management.emergency.caregiver') }}</h3>
           <template v-if="summary.caregiver.fullName">
             <div class="flex align-items-center gap-2">
-              <caregiver-avatar :photo-url="summary.caregiver.photoUrl" :initials="summary.caregiver.initials" size="large"/>
+              <profile-avatar :photo-url="summary.caregiver.photoUrl" :initials="summary.caregiver.initials" size="large"/>
               <div class="min-w-0">
                 <p class="m-0 font-semibold">{{ summary.caregiver.fullName }}</p>
                 <p class="m-0 text-sm text-600">{{ summary.caregiver.professionalTitle }}</p>
@@ -191,6 +196,12 @@ watch(() => careContext.selectedOlderAdultId, load);
 
 <style scoped>
 .patient-banner { background: var(--vt-primary); color: var(--vt-mint-strong); border: none; position: relative; padding-right: 6.5rem; overflow-wrap: anywhere; }
+.banner-avatar { border: 3px solid rgba(255, 255, 255, 0.85); background: var(--vt-mint) !important; color: var(--vt-primary) !important; }
+.banner-identity { display: flex; align-items: center; gap: 1rem; }
+@media (max-width: 480px) {
+  .banner-identity { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  .banner-avatar { width: 3.5rem !important; height: 3.5rem !important; font-size: 1.25rem !important; }
+}
 .blood-type {
   position: absolute; top: 1.25rem; right: 1.25rem; background: #fff; color: var(--vt-danger);
   font-size: 1.5rem; font-weight: 800; border-radius: 12px; padding: 0.5rem 0.9rem;

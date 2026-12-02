@@ -10,6 +10,7 @@ import useCareContextStore from "../../../shared/application/care-context.store.
 import ContactActions from "../../../shared/presentation/components/contact-actions.vue";
 import ViewPlansButton from "../../../subscriptions/presentation/components/view-plans-button.vue";
 import OlderAdultDetail from "../components/older-adult-detail.vue";
+import ProfileAvatar from "../components/profile-avatar.vue";
 
 const router = useRouter();
 const {t} = useI18n();
@@ -90,7 +91,7 @@ onMounted(() => store.initialize(iamStore.currentUserId, iamStore.isCaregiver));
                  :class="{'selected-card': olderAdult.id === careContext.selectedOlderAdultId}"
                  :aria-label="olderAdult.fullName" @click="openDetail(olderAdult)">
           <div class="flex align-items-center gap-3">
-            <pv-avatar :label="olderAdult.initials" size="large" shape="circle" class="patient-avatar" aria-hidden="true"/>
+            <profile-avatar :photo-url="olderAdult.photoUrl" :initials="olderAdult.initials" size="large" class="patient-avatar"/>
             <div class="flex-1">
               <h3 class="text-lg">
                 <button type="button" class="card-title-button" :aria-label="$t('profiles.older-adults.open-detail', {name: olderAdult.fullName})"
@@ -146,7 +147,7 @@ onMounted(() => store.initialize(iamStore.currentUserId, iamStore.isCaregiver));
 </template>
 
 <style scoped>
-.patient-avatar { background: var(--vt-mint); color: var(--vt-primary); font-weight: 700; }
+.patient-avatar { background: var(--vt-mint) !important; color: var(--vt-primary) !important; font-weight: 700; }
 .selected-card { border-color: var(--vt-secondary); box-shadow: 0 0 0 2px var(--vt-mint); }
 .selected-chip { display: inline-flex; align-items: center; gap: 0.35rem; }
 .patient-card { cursor: pointer; transition: box-shadow 0.15s; }

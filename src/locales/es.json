@@ -272,7 +272,14 @@
       "removed": "Se quitó la foto de perfil.",
       "change-aria": "Cambiar foto de perfil",
       "remove-header": "Quitar foto",
-      "remove-message": "Se mostrarán tus iniciales en lugar de la foto. ¿Quieres quitarla?"
+      "remove-message": "Se mostrarán tus iniciales en lugar de la foto. ¿Quieres quitarla?",
+      "older-adult-aria": "Cambiar foto de {name}",
+      "older-adult-aria-new": "Elegir foto del adulto mayor",
+      "older-adult-title": "Foto (opcional)",
+      "older-adult-hint": "Ayuda a reconocer rápido a tu paciente. Se guarda al guardar el formulario.",
+      "older-adult-remove-message": "Se mostrarán sus iniciales en lugar de la foto. ¿Quieres quitarla?",
+      "older-adult-removed": "Se quitó la foto.",
+      "ready": "Foto lista. Se guardará con el formulario."
     }
   },
   "monitoring": {

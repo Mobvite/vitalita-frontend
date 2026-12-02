@@ -1,16 +1,16 @@
 <script setup>
 import {computed, onMounted, reactive, ref, watch} from "vue";
 import {useI18n} from "vue-i18n";
-import {useConfirm, useToast} from "primevue";
+import {useToast} from "primevue";
 import useIamStore from "../../../iam/application/iam.store.js";
 import useProfilesStore from "../../application/profiles.store.js";
 import useCareContextStore from "../../../shared/application/care-context.store.js";
 import {CaregiverProfile} from "../../domain/model/caregiver-profile.entity.js";
 import {FamilyMemberProfile} from "../../domain/model/family-member-profile.entity.js";
-import {PHOTO_CONTENT_TYPES, ProfilePhoto} from "../../domain/model/profile-photo.js";
 import {PERU_PREFIX, PeruPhone} from "../../domain/model/peru-phone.js";
 import SuggestionTagsInput from "../components/suggestion-tags-input.vue";
-import CaregiverAvatar from "../components/caregiver-avatar.vue";
+import ProfileAvatar from "../components/profile-avatar.vue";
+import PhotoPicker from "../components/photo-picker.vue";
 import {CERTIFICATIONS, PROFESSIONAL_TITLES} from "../constants/caregiver-suggestions.js";
 import {filterSuggestions} from "../../../monitoring/presentation/constants/form-suggestions.js";
 import {useSubmitGuard} from "../../../shared/presentation/composables/use-submit-guard.js";
@@ -22,7 +22,6 @@ const BIO_MAX_LENGTH = 500;
 
 const {t, locale} = useI18n();
 const toast = useToast();
-const confirm = useConfirm();
 const iamStore = useIamStore();
 const store = useProfilesStore();
 const careContext = useCareContextStore();
@@ -121,56 +120,29 @@ const save = () => guard(async () => {
 });
 
 // ---------- Photo ----------
-/** Hidden file input opened by the avatar. */
-const photoInput = ref(null);
-
-function openPhotoPicker() {
-  if (isSavingPhoto.value) return;
-  photoInput.value?.click();
-}
-
-function showPhotoError(key) {
-  toast.add({severity: 'error', summary: t(key), detail: t('profiles.photo.formats'), life: 5000});
-}
-
 /**
  * Uploads the chosen image right away; the store replaces the profile, so the card,
  * the side menu and the emergency summary show the new photo at once.
- * @param {Event} event - Change event of the hidden input.
+ * @param {File} file - Image already checked by the picker.
  */
-function onPhotoChosen(event) {
-  const file = event.target.files?.[0];
-  // Clearing the input lets the same file be chosen again after an error.
-  event.target.value = '';
-  if (!file) return;
-  const error = ProfilePhoto.validateFile(file);
-  if (error) {
-    showPhotoError(error);
-    return;
-  }
+function changePhoto(file) {
   guardPhoto(async () => {
     if (await store.changeCaregiverPhoto(file)) {
       toast.add({severity: 'success', summary: t('profiles.photo.saved'), life: 3000});
     } else {
-      showPhotoError(store.errors[0] ?? 'profiles.photo.upload-failed');
+      toast.add({severity: 'error', summary: t(store.errors[0] ?? 'profiles.photo.upload-failed'),
+        detail: t('profiles.photo.formats'), life: 5000});
     }
   });
 }
 
-function confirmRemovePhoto() {
-  confirm.require({
-    header: t('profiles.photo.remove-header'),
-    message: t('profiles.photo.remove-message'),
-    icon: 'pi pi-exclamation-triangle',
-    rejectProps: {label: t('common.cancel'), severity: 'secondary', text: true},
-    acceptProps: {label: t('profiles.photo.remove'), severity: 'danger'},
-    accept: () => guardPhoto(async () => {
-      if (await store.removeCaregiverPhoto()) {
-        toast.add({severity: 'success', summary: t('profiles.photo.removed'), life: 3000});
-      } else {
-        toast.add({severity: 'error', summary: t(store.errors[0] ?? 'profiles.errors.save'), life: 4000});
-      }
-    })
+function removePhoto() {
+  guardPhoto(async () => {
+    if (await store.removeCaregiverPhoto()) {
+      toast.add({severity: 'success', summary: t('profiles.photo.removed'), life: 3000});
+    } else {
+      toast.add({severity: 'error', summary: t(store.errors[0] ?? 'profiles.errors.save'), life: 4000});
+    }
   });
 }
 
@@ -189,24 +161,11 @@ watch(() => careContext.selectedOlderAdultId, () => { if (iamStore.isFamilyMembe
     <div class="col-12 lg:col-4">
       <article class="vt-card flex flex-column align-items-center text-center gap-2 profile-card" aria-live="polite">
         <template v-if="iamStore.isCaregiver && store.caregiverProfile">
-          <button type="button" class="avatar-picker" :class="{'avatar-picker--busy': isSavingPhoto}"
-                  :aria-label="$t('profiles.photo.change-aria')" :aria-busy="isSavingPhoto" :disabled="isSavingPhoto"
-                  @click="openPhotoPicker">
-            <caregiver-avatar :photo-url="shownProfile?.photoUrl" :initials="shownProfile?.initials" size="xlarge" class="profile-avatar"/>
-            <span class="avatar-overlay" aria-hidden="true">
-              <pv-progress-spinner v-if="isSavingPhoto" stroke-width="5" class="avatar-spinner"/>
-              <span v-else class="avatar-overlay-text">{{ $t('profiles.photo.change') }}</span>
-            </span>
-            <span class="avatar-camera" aria-hidden="true"><i class="pi pi-camera"/></span>
-          </button>
-          <input ref="photoInput" type="file" :accept="PHOTO_CONTENT_TYPES.join(',')" class="hidden" tabindex="-1" aria-hidden="true"
-                 @change="onPhotoChosen"/>
-          <button v-if="store.caregiverProfile.photoUrl" type="button" class="remove-photo-link" :disabled="isSavingPhoto"
-                  @click="confirmRemovePhoto">
-            {{ $t('profiles.photo.remove') }}
-          </button>
+          <photo-picker :photo-url="store.caregiverProfile.photoUrl" :initials="store.caregiverProfile.initials" :busy="isSavingPhoto"
+                        :aria-label="$t('profiles.photo.change-aria')" :remove-message="$t('profiles.photo.remove-message')"
+                        @select="changePhoto" @remove="removePhoto"/>
         </template>
-        <caregiver-avatar v-else :photo-url="shownProfile?.photoUrl" :initials="shownProfile?.initials" size="xlarge" class="profile-avatar"/>
+        <profile-avatar v-else :photo-url="shownProfile?.photoUrl" :initials="shownProfile?.initials" size="xlarge" class="profile-avatar"/>
 
         <h2 id="caregiver-title" class="text-xl mt-2">{{ shownProfile?.fullName || $t('common.loading') }}</h2>
         <p class="m-0 text-600">{{ shownProfile?.professionalTitle || $t('profiles.caregiver.no-title') }}</p>
@@ -342,35 +301,6 @@ watch(() => careContext.selectedOlderAdultId, () => { if (iamStore.isFamilyMembe
 
 <style scoped>
 .profile-avatar { width: 6rem !important; height: 6rem !important; font-size: 2rem; }
-.avatar-picker {
-  position: relative; width: 6rem; height: 6rem; padding: 0; border: none; border-radius: 50%;
-  background: transparent; cursor: pointer;
-}
-.avatar-picker:focus-visible { outline: 3px solid var(--vt-secondary); outline-offset: 3px; }
-.avatar-picker--busy { cursor: progress; }
-.avatar-overlay {
-  position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center;
-  background: rgba(11, 31, 28, 0.45); color: #fff; opacity: 0; transition: opacity 0.15s;
-}
-/* At rest the initials or the photo stay clear: the layer shows on mouse hover, keyboard focus or while uploading.
-   On touch screens only the camera badge is shown. */
-@media (hover: hover) and (pointer: fine) {
-  .avatar-picker:hover .avatar-overlay { opacity: 1; }
-}
-.avatar-picker:focus-visible .avatar-overlay, .avatar-picker--busy .avatar-overlay { opacity: 1; }
-.avatar-overlay-text { font-size: 0.75rem; font-weight: 600; padding: 0 0.5rem; }
-.avatar-spinner { width: 2.25rem; height: 2.25rem; }
-.avatar-spinner :deep(circle) { stroke: #fff !important; }
-.avatar-camera {
-  position: absolute; right: -0.1rem; bottom: -0.1rem; width: 2rem; height: 2rem; border-radius: 50%;
-  display: grid; place-items: center; background: var(--vt-primary); color: #fff; border: 2px solid var(--vt-surface);
-  font-size: 0.85rem; box-shadow: var(--vt-shadow);
-}
-.remove-photo-link {
-  border: none; background: none; padding: 0.25rem; cursor: pointer; font-size: 0.8rem;
-  color: var(--vt-danger); text-decoration: underline;
-}
-.remove-photo-link:disabled { opacity: 0.5; cursor: default; }
 .bio-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 .completion-bar { height: 0.5rem; }
 .form-section { border: none; padding: 0; margin: 0 0 1.5rem; min-width: 0; }

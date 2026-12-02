@@ -3,6 +3,7 @@ import {computed, ref} from "vue";
 import {useMonitoringData} from "../../../shared/presentation/composables/use-monitoring-data.js";
 import {useDateFormat} from "../../../shared/presentation/composables/use-date-format.js";
 import VitalSignCard from "../components/vital-sign-card.vue";
+import ProfileAvatar from "../../../profiles/presentation/components/profile-avatar.vue";
 import HeartRateTrend from "../components/heart-rate-trend.vue";
 import VitalSignsDialog from "../components/vital-signs-dialog.vue";
 import MedicationSchedule from "../components/medication-schedule.vue";
@@ -57,7 +58,7 @@ const today = computed(() => formatDate(new Date(), {weekday: 'long', day: 'nume
     <div v-else class="grid">
       <div class="col-12 xl:col-8 flex flex-column gap-3">
         <article class="vt-card flex align-items-center gap-3" aria-live="polite">
-          <pv-avatar :label="patient?.initials" size="xlarge" shape="circle" class="patient-avatar" aria-hidden="true"/>
+          <profile-avatar :photo-url="patient?.photoUrl" :initials="patient?.initials" size="xlarge" class="patient-avatar"/>
           <div>
             <h3 class="text-xl">{{ patient?.fullName }}</h3>
             <p class="m-0 text-sm text-600">
@@ -146,7 +147,7 @@ const today = computed(() => formatDate(new Date(), {weekday: 'long', day: 'nume
 </template>
 
 <style scoped>
-.patient-avatar { background: var(--vt-mint); color: var(--vt-primary); font-weight: 700; }
+.patient-avatar { background: var(--vt-mint) !important; color: var(--vt-primary) !important; font-weight: 700; }
 .date-badge {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   width: 4rem; height: 4rem; border-radius: 12px; background: var(--vt-primary); color: #fff;
