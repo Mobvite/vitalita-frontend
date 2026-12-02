@@ -8,17 +8,17 @@ import ProfileAvatar from "../../../profiles/presentation/components/profile-ava
 const router = useRouter();
 const store = useIamStore();
 const profilesStore = useProfilesStore();
-/** The caregiver shows her photo and initials; a family member keeps the initials of the email. */
-const caregiverProfile = computed(() => store.isCaregiver ? profilesStore.caregiverProfile : null);
-const initials = computed(() => caregiverProfile.value?.initials || (store.currentUser?.email ?? '?').slice(0, 2).toUpperCase());
-/** The caregiver's name when her profile is loaded, otherwise the email. */
-const displayName = computed(() => caregiverProfile.value?.fullName || store.currentUser?.email || '');
+/** Own profile of the signed-in user: the caregiver profile or the family member profile. */
+const ownProfile = computed(() => store.isCaregiver ? profilesStore.caregiverProfile : profilesStore.familyMemberProfile);
+const initials = computed(() => ownProfile.value?.initials || (store.currentUser?.email ?? '?').slice(0, 2).toUpperCase());
+/** The name when the profile is loaded, otherwise the email. */
+const displayName = computed(() => ownProfile.value?.fullName || store.currentUser?.email || '');
 const roleKey = computed(() => store.isCaregiver ? 'iam.roles.caregiver' : 'iam.roles.family-member');
 </script>
 
 <template>
   <div v-if="store.isSignedIn" class="flex align-items-center gap-2">
-    <profile-avatar :photo-url="caregiverProfile?.photoUrl" :initials="initials"/>
+    <profile-avatar :photo-url="ownProfile?.photoUrl" :initials="initials"/>
     <div class="flex-1 overflow-hidden">
       <p class="m-0 text-sm font-semibold white-space-nowrap overflow-hidden text-overflow-ellipsis user-name" :title="displayName"
          v-tooltip.top="displayName">{{ displayName }}</p>

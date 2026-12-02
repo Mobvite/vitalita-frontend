@@ -240,7 +240,15 @@ const useProfilesStore = defineStore('profiles', () => {
      * @returns {string} Full name, or an empty string while the invitation is pending.
      */
     function getFamilyMemberName(familyMemberId) {
-        return familyMemberProfiles.value.find(profile => profile.id === familyMemberId)?.fullName ?? '';
+        return getFamilyMemberProfile(familyMemberId)?.fullName ?? '';
+    }
+
+    /**
+     * @param {number} familyMemberId - Family member profile id.
+     * @returns {?import('../domain/model/family-member-profile.entity.js').FamilyMemberProfile} Loaded profile, or null.
+     */
+    function getFamilyMemberProfile(familyMemberId) {
+        return familyMemberProfiles.value.find(profile => profile.id === familyMemberId) ?? null;
     }
 
     /**
@@ -486,6 +494,22 @@ const useProfilesStore = defineStore('profiles', () => {
         return updateOlderAdult(ProfilesAssembler.toOlderAdultFromResource({...olderAdult, photoUrl: ''}));
     }
 
+    /**
+     * Uploads (vitalita/family-members) and saves the photo of the signed-in family member.
+     * @param {File} file - Chosen image.
+     * @returns {Promise<boolean>} True when the photo was saved.
+     */
+    async function changeFamilyMemberPhoto(file) {
+        const photoUrl = await uploadPhoto(file, 'vitalita/family-members');
+        if (!photoUrl) return false;
+        return updateFamilyMemberProfile(ProfilesAssembler.toFamilyMemberProfileFromResource({...familyMemberProfile.value, photoUrl}));
+    }
+
+    /** @returns {Promise<boolean>} True when the photo of the family member was removed (photoUrl empty). */
+    function removeFamilyMemberPhoto() {
+        return updateFamilyMemberProfile(ProfilesAssembler.toFamilyMemberProfileFromResource({...familyMemberProfile.value, photoUrl: ''}));
+    }
+
     /** @returns {Promise<boolean>} True when the photo was removed (photoUrl empty). */
     function removeCaregiverPhoto() {
         return updateCaregiverProfile(new CaregiverProfile({...caregiverProfile.value, photoUrl: ''}));
@@ -506,6 +530,9 @@ const useProfilesStore = defineStore('profiles', () => {
             const response = await profilesApi.updateFamilyMemberProfile(profile.id,
                 ProfilesAssembler.toResourceFromFamilyMemberProfile(profile));
             familyMemberProfile.value = ProfilesAssembler.toFamilyMemberProfileFromResource(response.data);
+            // The family list of the older adult shows the same profile
+            const index = familyMemberProfiles.value.findIndex(item => item.id === familyMemberProfile.value.id);
+            if (index !== -1) familyMemberProfiles.value[index] = familyMemberProfile.value;
             return true;
         } catch (error) {
             console.error(error);
@@ -548,9 +575,9 @@ const useProfilesStore = defineStore('profiles', () => {
         olderAdults, caregiverProfile, familyMemberProfile, familyAccesses, familyMemberProfiles, responsibleCaregiver,
         errors, isLoading, olderAdultsLoaded, selectedOlderAdult, olderAdultsCount,
         initialize, addOlderAdult, updateOlderAdult, archiveOlderAdult, getOlderAdultById,
-        fetchFamilyAccesses, getFamilyMemberName, inviteFamilyMember, revokeFamilyAccess,
+        fetchFamilyAccesses, getFamilyMemberName, getFamilyMemberProfile, inviteFamilyMember, revokeFamilyAccess,
         findValidInvitation, registerFamilyMember, createCaregiverProfile, updateCaregiverProfile, changeCaregiverPhoto, removeCaregiverPhoto,
-        uploadOlderAdultPhoto, changeOlderAdultPhoto, removeOlderAdultPhoto, updateFamilyMemberProfile, fetchResponsibleCaregiver
+        uploadOlderAdultPhoto, changeOlderAdultPhoto, removeOlderAdultPhoto, changeFamilyMemberPhoto, removeFamilyMemberPhoto, updateFamilyMemberProfile, fetchResponsibleCaregiver
     };
 });
 
